@@ -66,6 +66,13 @@
       "source": "emilkowalski/skills",
       "sourceType": "github"
     },
+    "landing-page-conversion-audit": {
+      "commit": "11d0fc793562413c9506e635297552b841bdf0a2",
+      "computedHash": "1e046376acd2798b92ae506b243e472c938223047a5d69f2845b29888f26e674",
+      "skillPath": "landing-page-conversion-audit/SKILL.md",
+      "source": "autonnel/autonnel-skills",
+      "sourceType": "github"
+    },
     "mobile-native": {
       "computedHash": "",
       "skillPath": "skills/mobile-native/SKILL.md",
@@ -101,6 +108,12 @@
       "computedHash": "5f678a8c5dc6cd73668cb1b69631dd0fd5b3d34570019d835bc60315f128ecaf",
       "skillPath": ".claude/skills/ui-ux-pro-max/SKILL.md",
       "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    },
+    "web-design-guidelines": {
+      "computedHash": "5994e4cfd86144903d2ba750f862b9e36af15e3297aac983679e347b99f6cb71",
+      "skillPath": "skills/web-design-guidelines/SKILL.md",
+      "source": "vercel-labs/agent-skills",
       "sourceType": "github"
     },
     "write-swift": {
