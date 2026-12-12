@@ -1,6 +1,6 @@
 # Alle foto's voor de Nederdam-mock
 
-Eén bestand met alle 41 fotoplekken op de site. Elke fotoplek toont op de site een code, bijvoorbeeld **Foto B-10**. Die code staat hieronder bij de prompt. Zolang je mij de code bij de foto geeft, weet ik precies waar hij komt.
+Eén bestand met alle 46 fotoplekken op de site. Elke fotoplek toont op de site een code, bijvoorbeeld **Foto B-10**. Die code staat hieronder bij de prompt. Zolang je mij de code bij de foto geeft, weet ik precies waar hij komt.
 
 Site: https://claude.ai/artifact/7oagu7VkWvAzJkh3FGHo9Y
 
@@ -47,6 +47,7 @@ Vraagt een prompt om ander licht (avond, bouwplaats, werkplaats), dan gaat de pr
 
 ## Afvinklijst
 
+- **Eerst maken, vervangt foto's die er nu staan:** H-02, H-01, H-03, P4-01, P3-01
 - **Verbouwing:** B-10, B-11
 - **Aanbouw en opbouw:** B-20, B-22
 - **Badkamers:** B-30, B-31
@@ -68,6 +69,57 @@ Vraagt een prompt om ander licht (avond, bouwplaats, werkplaats), dan gaat de pr
 - **Artikel: maatwerk of standaard:** K3-01
 
 ## De prompts
+
+### Eerst maken: vervangers voor foto's die er nu staan
+
+Deze vijf vervangen beelden die nu op de site staan maar niet overtuigen: de woonkamer in de hero ziet eruit als een showroom, de uitbouw op Bouw lijkt een Brits huis, en de kastenwand toont een kledingkast terwijl de tekst over een bureau gaat. Ze hebben voorrang op alle andere codes.
+
+**Belangrijk voor H-01 en H-02:** die twee liggen op de site over elkaar heen (de schuif tussen Tijdens en Na). Ze moeten dus exact hetzelfde standpunt hebben. Maak eerst H-02. Vraag daarna **in hetzelfde gesprek** om H-01 met de zin die bij H-01 staat. Dan houdt ChatGPT de camera op dezelfde plek.
+
+#### H-02 · Hero, Na: de afgewerkte benedenverdieping in Utrecht
+- **Waar:** homepage, hero (rechterhelft van de schuif), en de projectpagina open benedenverdieping
+- **Maken als:** liggend 1536 × 1024, bijgesneden tot 3:2.
+
+```
+Wide eye-level view through the full depth of a renovated 1930s Dutch terraced house (jaren-dertigwoning) in Utrecht, looking from the street side towards the garden. The front room, dining area and kitchen are now one continuous space. Two dark coated steel I-beams cross a flat white ceiling where walls were removed; a rectangular roof light with a black frame sits above the dining table. At the far end a black steel glazed door set with French doors opens to a small green city garden with a brick wall. Original 1930s details are kept: a stained-glass transom (glas-in-lood) above the door to the hall on the left, a painted panelled door, a plaster ceiling rose in the front room. The joinery is the focus: a built-in cabinet in light oak around the chimney breast on the right, with lit open niches, closed lower doors and vertical oak slats; a low oak bench seat under the front window. Light oak herringbone floor. A plain oak dining table with simple chairs; a few books and one ceramic vase, nothing staged. No sofa in the foreground, no flowers in vases, no candles. Late afternoon sun from the garden side. No people, no text, no logos.
+Image format: landscape, 1536 × 1024 pixels.
+```
+
+#### H-01 · Hero, Tijdens: dezelfde ruimte halverwege de verbouwing
+- **Waar:** homepage, hero (linkerhelft van de schuif)
+- **Maken als:** liggend 1536 × 1024, bijgesneden tot 3:2. **In hetzelfde gesprek als H-02.**
+
+```
+Show exactly the same room from exactly the same camera position, lens and framing as the previous image, but halfway through the renovation. The two steel I-beams are in place, primed red-brown, resting on temporary adjustable steel props on timber boards. The ceiling is open: timber joists and new electrical cables visible. The roof light opening is framed in timber with plastic sheeting over it. Walls are bare plaster and old brick where the walls were removed. The chimney breast on the right has the new cabinet carcass in raw oak plywood, without doors. Cement screed floor with dust, a trestle table with a construction drawing and a tape measure, a work light on a tripod. The stained-glass transom on the left is covered with protective board. The black steel garden doors are already installed and taped at the edges. Daylight from the garden. No people, no text, no logos.
+Image format: landscape, 1536 × 1024 pixels.
+```
+
+#### H-03 · De wandkast rond de haard van dichtbij
+- **Waar:** homepage, blok met reviews (foto onder de grote quote), en het uitgelichte project
+- **Maken als:** liggend 1536 × 1024, bijgesneden tot 3:2.
+
+```
+Three-quarter view at eye level of a built-in cabinet in light oak around the chimney breast of a renovated 1930s Dutch house, the same house as the previous images. Open niches with warm concealed LED strips holding a few books and one stoneware jug; closed lower doors without handles, with a fine shadow gap; a column of vertical oak slats beside the chimney. The chimney breast itself is smooth warm off-white plaster with a simple linear fireplace. The oak grain and the precise joints between panels are clearly visible. Light oak herringbone floor at the bottom edge, the edge of a dining table in soft focus. Late afternoon sun raking across the oak. No people, no television, no text, no logos.
+Image format: landscape, 1536 × 1024 pixels.
+```
+
+#### P4-01 · Uitbouw: de achterkant van een Nederlands rijtjeshuis tijdens de bouw
+- **Waar:** Bouw, Aanbouw en opbouw, en de projectpagina uitbouw met lichtstraat
+- **Maken als:** liggend 1536 × 1024, bijgesneden tot 4:3.
+
+```
+The back of a typical Dutch 1970s terraced house (rijtjeswoning) during construction of a single-storey rear extension, seen from the garden at eye level. The house is red-brown brick on both floors, with white-painted wooden window frames upstairs and a dark grey roof of concrete tiles; the neighbouring houses on both sides are identical. The old back wall on the ground floor has been opened up: a grey steel beam spans the opening on adjustable steel props. The new extension walls stand at half height in pale grey sand-lime blocks (kalkzandsteen), with a strip of red-brown facing brick being laid along the outside. Wooden scaffolding boards, a stack of blocks on a pallet, a mortar tub. Small Dutch back garden with a wooden fence and a shed. Overcast sky, soft daylight. No render or pebbledash, no white plastic windows, no people, no text, no logos.
+Image format: landscape, 1536 × 1024 pixels.
+```
+
+#### P3-01 · Kastenwand met werkplek, het bureau open
+- **Waar:** Interieur, Maatwerkkasten, en de projectpagina kastenwand met werkplek
+- **Maken als:** liggend 1536 × 1024, bijgesneden tot 4:3.
+
+```
+A small bedroom-study in a modern Dutch apartment with a floor-to-ceiling built-in wall of matte warm greige lacquered cabinets without handles. In the middle, two pocket doors are folded back into the sides, revealing a desk: a solid oak desk top, a warm LED strip under the shelf above, two shelves with plain grey file boxes, a closed laptop. To the left closed wardrobe doors; to the right open niches with LED strips above a column of drawers with dark shadow gaps. The cabinets follow a wall that is slightly out of plumb, with a fitted filler strip at the side. A simple chair at the desk. Light oak-look floor, white walls, soft neutral daylight from a window on the side. No clothes rail visible, no people, no brands, no text.
+Image format: landscape, 1536 × 1024 pixels.
+```
 
 ### Verbouwing (`verbouwing.html`)
 

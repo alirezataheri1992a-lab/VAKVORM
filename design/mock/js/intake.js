@@ -13,14 +13,22 @@
     if(i===0){var any=f.querySelector('input[name="i-vak"]:checked');ok=err('e-1',any?'':'Kies waar u hulp bij wilt.');if(!ok)first=f.querySelector('input[name="i-vak"]')}
     if(i===1){var pc=f.querySelector('#i-pc'),st=f.querySelector('input[name="start"]:checked');
       var a=err('e-pc',/^[1-9][0-9]{3}\s?[a-zA-Z]{2}$/.test(pc.value.trim())?'':'Vul een postcode in zoals 1234 AB.',pc);
-      var c=err('e-start',st?'':'Kies wanneer u ongeveer wilt starten.');
+      var c=err('e-start',st?'':(isNb()?'Kies wanneer u ongeveer de sleutel krijgt.':'Kies wanneer u ongeveer wilt starten.'));
       ok=a&&c;first=!a?pc:!c?f.querySelector('input[name="start"]'):null}
     if(i===2){var vn=f.querySelector('#i-vn'),em=f.querySelector('#i-em');
       var x=err('e-vn',vn.value.trim()?'':'Vul uw voornaam in.',vn);
       var y=err('e-em',/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim())?'':'Vul een geldig e-mailadres in.',em);
       ok=x&&y;first=!x?vn:!y?em:null}
     if(first)first.focus();return ok}
+  /* step 2 asks a new-build buyer for the key date instead of a start date: that date is their real deadline */
+  var START={start:['Wanneer wilt u starten?',[['asap','Zo snel mogelijk'],['3m','Binnen 3 maanden'],['12m','Binnen een jaar'],['onbepaald','Weet ik nog niet']]],
+    sleutel:['Wanneer krijgt u de sleutel?',[['3m','Binnen 3 maanden'],['12m','Over 3 tot 12 maanden'],['later','Over meer dan een jaar'],['al','Ik heb de sleutel al']]]};
+  function isNb(){var v=f.querySelector('input[name="i-vak"]:checked');return !!v&&v.value==='nieuwbouw'}
+  function setStart(){var k=isNb()?'sleutel':'start',lb=document.getElementById('l-start'),box=lb&&lb.parentNode.querySelector('.pills');if(!box||box.dataset.k===k)return;
+    var was=(f.querySelector('input[name="start"]:checked')||{}).value;lb.textContent=START[k][0];box.dataset.k=k;box.innerHTML='';
+    START[k][1].forEach(function(o){var l=document.createElement('label'),r=document.createElement('input');l.className='pill';r.type='radio';r.name='start';r.value=o[0];r.checked=o[0]===was;l.append(r,o[1]);box.append(l)})}
   function show(i,dir){
+    if(i===1)setStart();
     var from=cur<steps.length?steps[cur]:null,to=i<steps.length?steps[i]:done;
     if(from)from.hidden=true;to.hidden=false;cur=i;
     if(!reduce.matches&&to.animate)to.animate([{opacity:0,transform:'translateX('+(dir*14)+'px)'},{opacity:1,transform:'none'}],{duration:240,easing:'cubic-bezier(.23,1,.32,1)'});
@@ -30,7 +38,7 @@
     next.innerHTML=(i===2?'Verstuur aanvraag':'Volgende')+AR;
     if(i>=3){try{sessionStorage.removeItem(KEY)}catch(_){}var vk=f.querySelector('input[name="i-vak"]:checked'),sp=f.querySelector('input[name="start"]:checked');
       document.getElementById('d-name').textContent=', '+f.querySelector('#i-vn').value.trim();
-      document.getElementById('d-recap').innerHTML='';[['Hulp bij',vk?vk.parentNode.querySelector('.t').textContent:''],['Postcode',f.querySelector('#i-pc').value.trim().toUpperCase()],['Start',sp?sp.parentNode.textContent:'']].forEach(function(r){
+      document.getElementById('d-recap').innerHTML='';[['Hulp bij',vk?vk.parentNode.querySelector('.t').textContent:''],['Postcode',f.querySelector('#i-pc').value.trim().toUpperCase()],[isNb()?'Sleutel':'Start',sp?sp.parentNode.textContent:'']].forEach(function(r){
         var dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=r[0];dd.textContent=r[1];document.getElementById('d-recap').append(dt,dd)})}
     var h=to.querySelector('legend,h3');if(h)h.focus({preventScroll:true});
   }

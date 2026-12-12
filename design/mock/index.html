@@ -570,6 +570,7 @@ html.rv-on .sd.in{opacity:1;transform:none;transition:opacity .7s var(--ease-out
 :root{--charcoal:#0E0E0E;--stone:#C9C2B8;--taupe:#3A3A36}
 .h2{font-size:clamp(32px,3.4vw,48px);line-height:1.06;letter-spacing:-.02em}
 .hero h1{font-size:clamp(40px,5.2vw,78px);line-height:1;letter-spacing:-.025em}
+@media (min-width:1181px){.hero-band{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px 56px}.hero h1{font-size:clamp(48px,4.6vw,68px);text-wrap:balance}}
 @media (max-width:420px){.hero h1{font-size:clamp(28px,9.2vw,40px)}}
 .lead{max-width:30em}
 /* header: the bronze button only takes over once the hero's own button has left the screen */
@@ -732,7 +733,18 @@ html.pw-on .plan2.in .ms{opacity:1;transition:opacity .4s ease calc(var(--d,0ms)
 .rev-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .rev-list li{border-bottom:1px solid var(--line);padding:24px 0}
 .rev-list blockquote p{font-size:17px;line-height:1.55;color:var(--ink);max-width:34em}
-.rev-note{margin:28px 0 0;font-size:13px;color:var(--ink-2)}
+.rev-head .rev-note{margin:10px 0 0;font-size:15px;color:var(--ink-2)}
+.nb3{padding:clamp(48px,5vw,72px) 0 0}
+.nb3-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px clamp(32px,5vw,96px);padding-top:clamp(28px,3vw,40px);border-top:1px solid var(--ink)}
+.nb3-h{margin:0;font:500 clamp(26px,2.4vw,34px)/1.15 var(--sans);letter-spacing:-.02em;text-wrap:balance}
+.nb3-head p{margin:14px 0 0;max-width:30em;color:var(--ink-2)}
+.nb3-head .more{margin-top:14px}
+.nb3-list{list-style:none;margin:0;padding:0}
+.nb3-list li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:6px 32px;padding:18px 0 20px;border-bottom:1px solid var(--line)}
+.nb3-list li:first-child{padding-top:4px}
+.nb3-list h3{margin:0;font:500 18px/1.35 var(--sans);letter-spacing:-.01em}
+.nb3-list p{margin:0;color:var(--ink-2)}
+@media (max-width:900px){.nb3-in{grid-template-columns:minmax(0,1fr)}.nb3-list li{grid-template-columns:minmax(0,1fr)}.nb3-list li:first-child{padding-top:18px;border-top:1px solid var(--line)}}
 @media (prefers-reduced-motion:reduce){.rq-pj img,.rq-pj svg,.rq-lnk svg{transition:none}}
 @media (max-width:900px){.rev-in{grid-template-columns:1fr;gap:40px}}
 /* optional files in the intake */
@@ -880,7 +892,7 @@ html.pw-on .plan2.in .ms{opacity:1;transition:opacity .4s ease calc(var(--d,0ms)
       </section>
       <section class="mg mg--i" data-k="interieur" aria-label="Nederdam Interieur" hidden>
         <img src="img/opt/vak-interieur-800.webp" alt="" width="800" height="533" loading="lazy" decoding="async">
-        <ul class="mg-list"><li><a href="maatwerkkasten.html"><span class="t">Maatwerkkasten</span><span class="d">Op maat gemaakt, van vloer tot plafond</span></a></li><li><a href="wandmeubels.html"><span class="t">Wandmeubels</span><span class="d">Tv, boeken en opbergruimte in één wand</span></a></li><li><a href="complete-interieurs.html"><span class="t">Complete interieurs</span><span class="d">Alle kasten en meubels voor een ruimte in één ontwerp</span></a></li></ul>
+        <ul class="mg-list"><li><a href="maatwerkkasten.html"><span class="t">Maatwerkkasten</span><span class="d">Precies passend in de nis of onder het dak</span></a></li><li><a href="wandmeubels.html"><span class="t">Wandmeubels</span><span class="d">Tv, boeken en opbergruimte in één wand</span></a></li><li><a href="complete-interieurs.html"><span class="t">Complete interieurs</span><span class="d">Alle kasten en meubels voor een ruimte in één ontwerp</span></a></li></ul>
         <div class="mg-end"><a class="mg-all" href="interieur.html">Alles over Nederdam Interieur<svg class="ar3" viewBox="0 0 22 12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a><p>Gemaakt in onze eigen werkplaats in Barneveld.</p></div>
       </section>
     </div>
@@ -913,14 +925,13 @@ html.pw-on .plan2.in .ms{opacity:1;transition:opacity .4s ease calc(var(--d,0ms)
   <div class="wrap">
     <p class="cap"><a href="#project">Jaren-dertigwoning in Utrecht · Zo verliep dit project</a></p>
     <div class="hero-band">
-      <h1 id="h1">Van verbouwing tot maatwerkinterieur</h1>
+      <h1 id="h1">Terwijl wij bouwen, maken we uw interieur</h1>
       <div>
-        <p class="lead">Wij verbouwen uw huis en maken het interieur in onze eigen werkplaats in Barneveld. Van het eerste gesprek tot de oplevering heeft u één aanspreekpunt.</p>
+        <p class="lead">Wij verbouwen uw huis en maken tegelijk de kasten in onze eigen werkplaats in Barneveld. Pouya leidt het project en staat zelf op de bouw.</p>
         <div class="acts">
           <a class="btn" href="#intake">Start uw project<svg class="ar" viewBox="0 0 18 10" aria-hidden="true"><path d="M0 5h16M12 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
           <a class="tl" href="tel:+31642241075">Bel <span class="nb">06 42241075</span></a>
         </div>
-        <p class="after">Vrijblijvend: drie korte vragen, en binnen 3 werkdagen hoort u van ons.</p>
       </div>
     </div>
   </div>
@@ -929,10 +940,24 @@ html.pw-on .plan2.in .ms{opacity:1;transition:opacity .4s ease calc(var(--d,0ms)
   <div class="wrap">
     <h2 class="vh" id="vak-h">Onze twee vakken</h2>
     <div class="vk-grid">
-      <a class="vk vk--b" href="bouw.html"><span class="vk-img"><img src="img/opt/vak-bouw-800.webp" srcset="img/opt/vak-bouw-800.webp 800w, img/opt/vak-bouw-1536.webp 1536w" sizes="(max-width:760px) 100vw, 50vw" alt="Aanbouw in afbouw, met open pui naar de tuin" width="1536" height="1024" loading="lazy" decoding="async"><video class="vk-vid" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="vid/vak-bouw.webm" type="video/webm"><source src="vid/vak-bouw.mp4" type="video/mp4"></video></span><span class="vk-txt"><span class="vk-nm">Nederdam Bouw<svg viewBox="0 0 22 12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span><span class="vk-sv">Verbouwing, aanbouw, badkamers en afbouw, met één aanspreekpunt van ontwerp tot oplevering.</span></span></a>
+      <a class="vk vk--b" href="bouw.html"><span class="vk-img"><img src="img/opt/vak-bouw-800.webp" srcset="img/opt/vak-bouw-800.webp 800w, img/opt/vak-bouw-1536.webp 1536w" sizes="(max-width:760px) 100vw, 50vw" alt="Aanbouw in afbouw, met open pui naar de tuin" width="1536" height="1024" loading="lazy" decoding="async"><video class="vk-vid" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="vid/vak-bouw.webm" type="video/webm"><source src="vid/vak-bouw.mp4" type="video/mp4"></video></span><span class="vk-txt"><span class="vk-nm">Nederdam Bouw<svg viewBox="0 0 22 12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span><span class="vk-sv">Verbouwing, aanbouw, badkamers en afbouw. We tekenen, bouwen en werken af.</span></span></a>
       <a class="vk vk--i" href="interieur.html"><span class="vk-img"><img src="img/opt/vak-interieur-800.webp" srcset="img/opt/vak-interieur-800.webp 800w, img/opt/vak-interieur-1536.webp 1536w" sizes="(max-width:760px) 100vw, 50vw" alt="Wandkast in donker eiken met open vakken" width="1536" height="1024" loading="lazy" decoding="async"><video class="vk-vid" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="vid/vak-interieur.webm" type="video/webm"><source src="vid/vak-interieur.mp4" type="video/mp4"></video></span><span class="vk-txt"><span class="vk-nm">Nederdam Interieur<svg viewBox="0 0 22 12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span><span class="vk-sv">Maatwerkkasten, wandmeubels en complete interieurs uit onze werkplaats in Barneveld.</span></span></a>
     </div>
-    <a class="nbb" href="nieuwbouw.html"><span class="nbb-t">Nieuwbouwhuis gekocht?</span><span class="nbb-d">Wij helpen van de optiekeuzes tot de verhuizing. Wat we niet zelf doen, regelen we met vakmensen uit ons netwerk.</span><svg viewBox="0 0 22 12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+  </div>
+</section>
+
+<section class="nb3" aria-labelledby="nb-h">
+  <div class="wrap nb3-in">
+    <div class="nb3-head">
+      <h2 class="nb3-h" id="nb-h">Een nieuwbouwhuis gekocht?</h2>
+      <p>Regel een paar dingen vóór de sluitingsdatum. Bij de ontwikkelaar is het dan goedkoop of gratis, later wordt het duur.</p>
+      <a class="more" href="nieuwbouw.html">Zo helpen we bij nieuwbouw<svg viewBox="0 0 22 12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+    </div>
+    <ul class="nb3-list">
+      <li><h3>Stopcontacten waar de kasten komen</h3><p>Achter een kast kunt u er niet bij. Op tekening schuiven we ze naar de goede plek.</p></li>
+      <li><h3>Een lege leiding naar de tv-wand</h3><p>Dan lopen er later geen kabels over de muur.</p></li>
+      <li><h3>Badkamer en toilet casco</h3><p>Vaak krijgt u daarvoor geld terug van de ontwikkelaar. Wij maken ze daarna af.</p></li>
+    </ul>
   </div>
 </section>
 
@@ -940,8 +965,8 @@ html.pw-on .plan2.in .ms{opacity:1;transition:opacity .4s ease calc(var(--d,0ms)
 <section class="ww2" id="werkwijze" aria-labelledby="ww-h">
   <div class="wrap">
     <div class="ww-head">
-      <h2 class="h2" id="ww-h">Terwijl wij bouwen, maken we uw interieur</h2>
-      <p class="lead">Nederdam Bouw en Nederdam Interieur werken in één planning. De werkplaats begint aan uw interieur terwijl er in uw huis nog gebouwd wordt, dus u wacht niet op een tweede bedrijf.</p>
+      <h2 class="h2" id="ww-h">Bouw en werkplaats in één planning</h2>
+      <p class="lead">De werkplaats begint aan uw kasten terwijl er bij u thuis nog gebouwd wordt. Na de verbouwing wacht u dus niet op een tweede bedrijf.</p>
     </div>
     <div class="plan2" id="plan">
       <p class="dim2" aria-hidden="true"><span class="dl">Bouw en werkplaats tegelijk</span><span class="ds2">Tegelijk</span></p>
@@ -949,7 +974,7 @@ html.pw-on .plan2.in .ms{opacity:1;transition:opacity .4s ease calc(var(--d,0ms)
       <a class="lane2 lane2--i" href="interieur.html"><span class="ln"><span class="nm">Nederdam Interieur<svg viewBox="0 0 22 12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span><span class="sv">Maatwerkkasten, wandmeubels en complete interieurs</span></span></a>
       <p class="lane2 lane2--u" aria-hidden="true"><span class="ln"><span class="nm">U</span><span class="sv">Momenten waarop u beslist</span></span></p>
       <span class="utrack" aria-hidden="true"></span>
-      <ol class="pbars" aria-label="Zo verloopt een project, van begin tot eind">
+      <ol class="pbars" aria-label="Zo verloopt een project">
         <li class="pb pb--s pb1" style="--d:0ms">Inmeten</li>
         <li class="pb pb--b pb2" style="--d:90ms"><span class="vh">Nederdam Bouw: </span>Ontwerp en vergunning</li>
         <li class="pb pb--i pb3" style="--d:140ms"><span class="vh">Nederdam Interieur: </span>Ontwerp van het interieur</li>
@@ -978,7 +1003,7 @@ html.pw-on .plan2.in .ms{opacity:1;transition:opacity .4s ease calc(var(--d,0ms)
       <h2 class="h2" id="case-h">Open benedenverdieping in een jaren-dertigwoning</h2>
       <p class="lead">Dit is het huis uit de foto bovenaan. We deden de bouw en het interieur, in veertien weken.</p>
     </div>
-    <dl class="c2-meta"><div><dt>Plaats</dt><dd>Utrecht</dd></div><div><dt>Woning</dt><dd>Jaren-dertigwoning</dd></div><div><dt>Doorlooptijd</dt><dd>14 weken</dd></div><div><dt>Onderdelen</dt><dd>Ontwerp, bouw, afbouw en interieur</dd></div></dl>
+    <dl class="c2-meta"><div><dt>Doorlooptijd</dt><dd>14 weken</dd></div><div><dt>Onderdelen</dt><dd>Ontwerp, bouw, afbouw en interieur</dd></div></dl>
     <ol class="c2-steps">
       <li><figure><img src="img/opt/hero-voor-800.webp" srcset="img/opt/hero-voor-800.webp 800w, img/opt/hero-voor-1536.webp 1536w" sizes="(max-width:760px) 100vw, 33vw" alt="De benedenverdieping tijdens de bouw, met de nieuwe stalen balken" loading="lazy" decoding="async"></figure><h3>De vraag</h3><p>De bewoners wilden keuken, eetkamer en zitkamer samenvoegen tot één ruimte met zicht op de tuin. Daarvoor moesten twee dragende muren weg, en de achtergevel kreeg een nieuwe pui.</p></li>
       <li><figure><img src="img/opt/int-frees-800.webp" alt="In de werkplaats wordt een eikenhouten rand gefreesd" loading="lazy" decoding="async"></figure><h3>De aanpak</h3><p>De stalen balken die de muren vervingen, lieten we in het zicht. Boven de eettafel kwam een lichtstraat. Terwijl op de bouw werd gestuct, maakten we in de werkplaats de wandkast rond de haard en de boekenkasten.</p></li>
@@ -1018,11 +1043,11 @@ html.pw-on .plan2.in .ms{opacity:1;transition:opacity .4s ease calc(var(--d,0ms)
 
 <section class="rev" id="ervaringen" aria-labelledby="rev-h">
   <div class="wrap">
-    <h2 class="h2" id="rev-h">Wat klanten zeggen na de oplevering</h2>
+    <div class="rev-head"><h2 class="h2" id="rev-h">Wat klanten zeggen na de oplevering</h2><p class="rev-note">Voorbeeldteksten in dit ontwerp. De echte reviews volgen.</p></div>
     <div class="rev-in">
       <div>
         <figure class="rq rq--lead">
-          <blockquote><p>We gingen ervan uit dat we na de verbouwing nog maanden op de kasten zouden wachten. Een week nadat de stukadoor klaar was, hingen ze er al. Pouya stond zelf mee te slopen, dus als we belden wist hij meteen waar het over ging.</p></blockquote>
+          <blockquote><p>We gingen ervan uit dat we na de verbouwing nog maanden op de kasten zouden wachten. Een week nadat de stukadoor klaar was, hingen ze er al.</p></blockquote>
           <figcaption><span class="who">Marieke en Joost</span><span class="ds ds--b">Nederdam Bouw en Interieur</span><span class="when">september 2026</span></figcaption>
         </figure>
         <a class="rq-pj" href="project-open-benedenverdieping.html"><span class="im"><img src="img/opt/hero-na-800.webp" srcset="img/opt/hero-na-800.webp 800w, img/opt/hero-na-1536.webp 1536w" sizes="(max-width:900px) 100vw, 55vw" alt="De woonkamer van Marieke en Joost na de verbouwing, met de wandkast rond de haard" width="1536" height="1024" loading="lazy" decoding="async"></span><span class="lb">Open benedenverdieping in Utrecht <span>Zo verliep dit project</span><svg viewBox="0 0 22 12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></a>
@@ -1033,7 +1058,6 @@ html.pw-on .plan2.in .ms{opacity:1;transition:opacity .4s ease calc(var(--d,0ms)
         <li><figure class="rq"><blockquote><p>De vergunning duurde langer dan gepland. Dat hoorden we ruim op tijd, en daarna liep alles volgens de planning. De lichtstraat boven de eettafel is het beste wat we aan dit huis hebben gedaan.</p></blockquote><figcaption><span class="who">Fatima en Rob</span><span class="ds ds--b">Nederdam Bouw</span><span class="when">februari 2026</span></figcaption></figure><a class="rq-lnk" href="project-uitbouw-lichtstraat.html">Uitbouw met lichtstraat<svg viewBox="0 0 22 12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></li>
       </ul>
     </div>
-    <p class="rev-note">Voorbeeldteksten in dit ontwerp.</p>
   </div>
 </section>
 
@@ -1058,11 +1082,11 @@ html.pw-on .plan2.in .ms{opacity:1;transition:opacity .4s ease calc(var(--d,0ms)
   <div class="wrap close-in">
     <div>
       <h2 class="h2" id="close-h">Vertel ons over uw plannen</h2>
-      <p class="lead">Beantwoord drie korte vragen. Binnen 3 werkdagen bellen of mailen we u voor een vrijblijvend gesprek.</p>
+      <p class="lead">Hoe meer u vertelt, hoe beter we het eerste gesprek kunnen voorbereiden.</p>
       <div class="next"><h3>Wat er daarna gebeurt</h3><ol><li>U beantwoordt drie korte vragen.</li><li>Binnen 3 werkdagen belt of mailt Pouya u.</li><li>In een vrijblijvend gesprek bespreken we uw plannen.</li></ol></div>
       <div class="cp">
         <img class="cp-ph" src="img/team/pouya-sq-160.webp" srcset="img/team/pouya-sq-160.webp 160w, img/team/pouya-sq-400.webp 400w" sizes="72px" alt="Pouya Ghasemi" width="160" height="160" loading="lazy" decoding="async">
-        <p><span class="cp-n">U spreekt met Pouya Ghasemi</span><span class="cp-r">Hij leidt uw project en werkt zelf mee. U heeft dus contact met iemand die weet hoe het er bij u thuis voor staat, van het eerste gesprek tot de oplevering.</span></p>
+        <p><span class="cp-n">U spreekt met Pouya Ghasemi</span><span class="cp-r">Hij werkt zelf mee op de bouw. Als u belt, hoeft hij niets na te vragen.</span></p>
       </div>
       <div class="close-act">
         <span class="pre">Liever direct contact? Pouya is bereikbaar op</span>
@@ -1076,10 +1100,10 @@ html.pw-on .plan2.in .ms{opacity:1;transition:opacity .4s ease calc(var(--d,0ms)
       <fieldset class="istep" data-step="1">
         <legend tabindex="-1">Waar wilt u hulp bij?</legend>
         <div class="picks">
-          <label class="pick"><input type="radio" name="i-vak" value="beide"><span class="t">Bouw en interieur</span><span class="h">Van de verbouwing tot het interieur op maat</span><span class="dot" aria-hidden="true"></span></label>
+          <label class="pick"><input type="radio" name="i-vak" value="beide"><span class="t">Bouw en interieur</span><span class="h">Eén planning voor de verbouwing en de kasten</span><span class="dot" aria-hidden="true"></span></label>
           <label class="pick"><input type="radio" name="i-vak" value="bouw"><span class="t">Alleen de bouw</span><span class="h">Verbouwing, aanbouw, badkamer of afbouw</span><span class="dot" aria-hidden="true"></span></label>
           <label class="pick"><input type="radio" name="i-vak" value="interieur"><span class="t">Alleen het interieur</span><span class="h">Kasten en wandmeubels uit onze werkplaats</span><span class="dot" aria-hidden="true"></span></label>
-          <label class="pick"><input type="radio" name="i-vak" value="nieuwbouw"><span class="t">Een nieuwbouwhuis afmaken</span><span class="h">Van de optiekeuzes tot de verhuizing</span><span class="dot" aria-hidden="true"></span></label>
+          <label class="pick"><input type="radio" name="i-vak" value="nieuwbouw"><span class="t">Een nieuwbouwhuis afmaken</span><span class="h">Optiekeuzes, afwerking, interieur en verhuizing</span><span class="dot" aria-hidden="true"></span></label>
         </div>
         <p class="err" id="e-1" role="alert"></p>
       </fieldset>
@@ -1352,14 +1376,22 @@ html.pw-on .plan2.in .ms{opacity:1;transition:opacity .4s ease calc(var(--d,0ms)
     if(i===0){var any=f.querySelector('input[name="i-vak"]:checked');ok=err('e-1',any?'':'Kies waar u hulp bij wilt.');if(!ok)first=f.querySelector('input[name="i-vak"]')}
     if(i===1){var pc=f.querySelector('#i-pc'),st=f.querySelector('input[name="start"]:checked');
       var a=err('e-pc',/^[1-9][0-9]{3}\s?[a-zA-Z]{2}$/.test(pc.value.trim())?'':'Vul een postcode in zoals 1234 AB.',pc);
-      var c=err('e-start',st?'':'Kies wanneer u ongeveer wilt starten.');
+      var c=err('e-start',st?'':(isNb()?'Kies wanneer u ongeveer de sleutel krijgt.':'Kies wanneer u ongeveer wilt starten.'));
       ok=a&&c;first=!a?pc:!c?f.querySelector('input[name="start"]'):null}
     if(i===2){var vn=f.querySelector('#i-vn'),em=f.querySelector('#i-em');
       var x=err('e-vn',vn.value.trim()?'':'Vul uw voornaam in.',vn);
       var y=err('e-em',/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim())?'':'Vul een geldig e-mailadres in.',em);
       ok=x&&y;first=!x?vn:!y?em:null}
     if(first)first.focus();return ok}
+  /* step 2 asks a new-build buyer for the key date instead of a start date: that date is their real deadline */
+  var START={start:['Wanneer wilt u starten?',[['asap','Zo snel mogelijk'],['3m','Binnen 3 maanden'],['12m','Binnen een jaar'],['onbepaald','Weet ik nog niet']]],
+    sleutel:['Wanneer krijgt u de sleutel?',[['3m','Binnen 3 maanden'],['12m','Over 3 tot 12 maanden'],['later','Over meer dan een jaar'],['al','Ik heb de sleutel al']]]};
+  function isNb(){var v=f.querySelector('input[name="i-vak"]:checked');return !!v&&v.value==='nieuwbouw'}
+  function setStart(){var k=isNb()?'sleutel':'start',lb=document.getElementById('l-start'),box=lb&&lb.parentNode.querySelector('.pills');if(!box||box.dataset.k===k)return;
+    var was=(f.querySelector('input[name="start"]:checked')||{}).value;lb.textContent=START[k][0];box.dataset.k=k;box.innerHTML='';
+    START[k][1].forEach(function(o){var l=document.createElement('label'),r=document.createElement('input');l.className='pill';r.type='radio';r.name='start';r.value=o[0];r.checked=o[0]===was;l.append(r,o[1]);box.append(l)})}
   function show(i,dir){
+    if(i===1)setStart();
     var from=cur<steps.length?steps[cur]:null,to=i<steps.length?steps[i]:done;
     if(from)from.hidden=true;to.hidden=false;cur=i;
     if(!reduce.matches&&to.animate)to.animate([{opacity:0,transform:'translateX('+(dir*14)+'px)'},{opacity:1,transform:'none'}],{duration:240,easing:'cubic-bezier(.23,1,.32,1)'});
@@ -1369,7 +1401,7 @@ html.pw-on .plan2.in .ms{opacity:1;transition:opacity .4s ease calc(var(--d,0ms)
     next.innerHTML=(i===2?'Verstuur aanvraag':'Volgende')+AR;
     if(i>=3){try{sessionStorage.removeItem(KEY)}catch(_){}var vk=f.querySelector('input[name="i-vak"]:checked'),sp=f.querySelector('input[name="start"]:checked');
       document.getElementById('d-name').textContent=', '+f.querySelector('#i-vn').value.trim();
-      document.getElementById('d-recap').innerHTML='';[['Hulp bij',vk?vk.parentNode.querySelector('.t').textContent:''],['Postcode',f.querySelector('#i-pc').value.trim().toUpperCase()],['Start',sp?sp.parentNode.textContent:'']].forEach(function(r){
+      document.getElementById('d-recap').innerHTML='';[['Hulp bij',vk?vk.parentNode.querySelector('.t').textContent:''],['Postcode',f.querySelector('#i-pc').value.trim().toUpperCase()],[isNb()?'Sleutel':'Start',sp?sp.parentNode.textContent:'']].forEach(function(r){
         var dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=r[0];dd.textContent=r[1];document.getElementById('d-recap').append(dt,dd)})}
     var h=to.querySelector('legend,h3');if(h)h.focus({preventScroll:true});
   }

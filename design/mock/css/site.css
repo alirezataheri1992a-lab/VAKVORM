@@ -567,6 +567,7 @@ html.rv-on .sd.in{opacity:1;transform:none;transition:opacity .7s var(--ease-out
 :root{--charcoal:#0E0E0E;--stone:#C9C2B8;--taupe:#3A3A36}
 .h2{font-size:clamp(32px,3.4vw,48px);line-height:1.06;letter-spacing:-.02em}
 .hero h1{font-size:clamp(40px,5.2vw,78px);line-height:1;letter-spacing:-.025em}
+@media (min-width:1181px){.hero-band{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px 56px}.hero h1{font-size:clamp(48px,4.6vw,68px);text-wrap:balance}}
 @media (max-width:420px){.hero h1{font-size:clamp(28px,9.2vw,40px)}}
 .lead{max-width:30em}
 /* header: the bronze button only takes over once the hero's own button has left the screen */
@@ -729,7 +730,18 @@ html.pw-on .plan2.in .ms{opacity:1;transition:opacity .4s ease calc(var(--d,0ms)
 .rev-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .rev-list li{border-bottom:1px solid var(--line);padding:24px 0}
 .rev-list blockquote p{font-size:17px;line-height:1.55;color:var(--ink);max-width:34em}
-.rev-note{margin:28px 0 0;font-size:13px;color:var(--ink-2)}
+.rev-head .rev-note{margin:10px 0 0;font-size:15px;color:var(--ink-2)}
+.nb3{padding:clamp(48px,5vw,72px) 0 0}
+.nb3-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px clamp(32px,5vw,96px);padding-top:clamp(28px,3vw,40px);border-top:1px solid var(--ink)}
+.nb3-h{margin:0;font:500 clamp(26px,2.4vw,34px)/1.15 var(--sans);letter-spacing:-.02em;text-wrap:balance}
+.nb3-head p{margin:14px 0 0;max-width:30em;color:var(--ink-2)}
+.nb3-head .more{margin-top:14px}
+.nb3-list{list-style:none;margin:0;padding:0}
+.nb3-list li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:6px 32px;padding:18px 0 20px;border-bottom:1px solid var(--line)}
+.nb3-list li:first-child{padding-top:4px}
+.nb3-list h3{margin:0;font:500 18px/1.35 var(--sans);letter-spacing:-.01em}
+.nb3-list p{margin:0;color:var(--ink-2)}
+@media (max-width:900px){.nb3-in{grid-template-columns:minmax(0,1fr)}.nb3-list li{grid-template-columns:minmax(0,1fr)}.nb3-list li:first-child{padding-top:18px;border-top:1px solid var(--line)}}
 @media (prefers-reduced-motion:reduce){.rq-pj img,.rq-pj svg,.rq-lnk svg{transition:none}}
 @media (max-width:900px){.rev-in{grid-template-columns:1fr;gap:40px}}
 /* optional files in the intake */
