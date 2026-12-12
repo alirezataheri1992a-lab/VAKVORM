@@ -107,6 +107,51 @@ a half-finished cabinet carcass on trestles in the middle, fine sawdust in the l
 coming through high windows. Concrete floor, steel roof trusses. Square format, wide shot at eye level.
 ```
 
+## De twee vakken (sectie "Twee vakken in één bedrijf")
+
+Deze sectie heeft twee grote foto's naast elkaar: één voor Nederdam Bouw en één voor Nederdam Interieur. De huidige foto's passen niet bij de huisstijl. De bouwfoto is een Engels rijtjeshuis met grijze B-blokken in vlak daglicht, en de kastfoto is koel wit. De huisstijl (`docs/huisstijl.md`, "Beeld") vraagt architectuur en materiaal, sober en donker: hout, donkere natuursteen en beton, daglicht dat een ruimte binnenvalt, groen door een opening, en details die vakmanschap laten zien.
+
+Zet bij deze twee prompts naast de stijlregels hierboven ook deze extra regel:
+
+```
+Mood: sober and dark, low-key exposure with deep blacks, one direction of daylight falling into the space.
+Warm, muted colours only. It should feel like an architecture magazine, not a real-estate listing.
+```
+
+Beide foto's staan op de site liggend (3:2 op desktop, 4:3 op mobiel). Houd het onderwerp in het midden, zodat het bijsnijden niets belangrijks wegneemt.
+
+### 6. Nederdam Bouw
+
+- **Waar op de site:** linkerfoto in "Twee vakken in één bedrijf", de deur naar alles over bouwen.
+- **Wat hij moet laten zien:** de bouw zelf: een woning midden in de verbouwing, met de constructie in beeld.
+- **Formaat:** liggend, 1536 × 1024
+- **Bestandsnaam:** `vak-bouw.png`
+
+```
+Inside a 1930s Dutch brick terraced house in the middle of a renovation, seen from the back of the room.
+The rear wall has just been opened up: a new black steel beam rests on brick piers above a wide opening,
+temporary steel props and timber still in place. Through the opening, the green of a small garden.
+Bare red-brown brick walls, a fresh concrete floor, a stack of oak floorboards waiting under a dust sheet,
+a work lamp on the floor. Late-afternoon daylight falls in through the opening and casts long shadows.
+Orderly building site, no mess, no people, no visible brand names. Landscape format, eye level, straight verticals.
+```
+
+### 7. Nederdam Interieur
+
+- **Waar op de site:** rechterfoto in "Twee vakken in één bedrijf", de deur naar alles over maatwerk.
+- **Wat hij moet laten zien:** vakmanschap van dichtbij: maatwerk uit eigen werkplaats, met hout, naden en verbindingen in beeld.
+- **Formaat:** liggend, 1536 × 1024
+- **Bestandsnaam:** `vak-interieur.png`
+
+```
+A close, three-quarter view of a custom built-in cabinet wall in smoked oak in a Dutch living room.
+Handleless doors with a fine shadow groove, a perfectly mitred corner where the cabinet meets an open shelf,
+the grain of the wood running continuously across the doors. A dark natural stone top on the lower section,
+one ceramic vase and two books, nothing else. Low daylight from a window on the left grazes across the wood
+so the grain and the joints catch the light; the rest of the room falls into soft shadow.
+Landscape format, slightly below eye level, straight verticals.
+```
+
 ## Al aanwezig, geen prompt nodig
 
 Het uitgelichte project ("Open benedenverdieping met lichtstraat", Utrecht) gebruikt de foto's die al in het ontwerp staan: de hero-foto tijdens en na de verbouwing, en de werkplaatsfoto. Daarvoor hoef je niets te maken.
