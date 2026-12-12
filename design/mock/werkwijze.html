@@ -55,12 +55,20 @@
 <main id="main" tabindex="-1">
 
 <style>
+.pg--werkwijze .fz-k,.pg--werkwijze .fz > li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,4fr);column-gap:clamp(24px,3vw,48px)}
+.pg--werkwijze .fz-k{font-size:15px;font-weight:600;line-height:1.3;color:var(--ink)}
+.pg--werkwijze .fz-k span{padding:16px 0 14px}
+.pg--werkwijze .fz-k span:last-child,.pg--werkwijze .fz .u{background:var(--paper);padding-left:clamp(20px,2vw,28px);padding-right:clamp(20px,2vw,28px)}
+.pg--werkwijze .fz-k span:first-child{grid-column:2}
 .pg--werkwijze .fz{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.pg--werkwijze .fz > li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr);gap:8px 48px;padding:22px 0 24px;border-bottom:1px solid var(--line)}
-.pg--werkwijze .fz h3{margin:0;font:500 20px/1.35 var(--sans);letter-spacing:-.01em}
-.pg--werkwijze .fz p{margin:0;color:var(--ink-2);max-width:40em}
-.pg--werkwijze .fz .u{color:var(--ink)}
-.pg--werkwijze .fz > li.dm > p{grid-column:2 / -1;color:var(--ink)}
+.pg--werkwijze .fz > li{border-bottom:1px solid var(--line)}
+.pg--werkwijze .fz > li > *{padding-top:22px;padding-bottom:24px}
+.pg--werkwijze .fz h3{margin:0;font:500 20px/1.35 var(--sans);letter-spacing:-.01em;text-wrap:balance}
+.pg--werkwijze .fz p{margin:0;color:var(--ink);max-width:40em}
+.pg--werkwijze .fz .u--niets{color:var(--ink-2)}
+.pg--werkwijze .fz > li.dm .u{background:color-mix(in srgb,var(--stone) 45%,var(--paper))}
+.pg--werkwijze .fz .u strong{font-weight:600}
+.pg--werkwijze .fz .lb{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .pg--werkwijze .wb{margin:0;padding:clamp(22px,2.4vw,32px);background:var(--paper);border:1px solid var(--line);border-radius:2px}
 .pg--werkwijze .wb-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding-bottom:16px;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink-2)}
 .pg--werkwijze .wb-h strong{font-weight:500;color:var(--ink)}
@@ -75,9 +83,12 @@
 .pg--werkwijze .of td:last-child{white-space:nowrap}
 .pg--werkwijze .fz-h{margin:0 0 clamp(28px,3vw,40px)}
 @media (max-width:900px){
-  .pg--werkwijze .fz > li{grid-template-columns:minmax(0,1fr)}
-  .pg--werkwijze .fz > li.dm > p{grid-column:auto}
-  .pg--werkwijze .fz .u{margin-top:4px}
+  .pg--werkwijze .fz-k{display:none}
+  .pg--werkwijze .fz > li{grid-template-columns:minmax(0,1fr);padding:22px 0 24px}
+  .pg--werkwijze .fz > li > *{padding-top:0;padding-bottom:0}
+  .pg--werkwijze .fz h3{margin-bottom:12px}
+  .pg--werkwijze .fz .u{margin-top:14px;padding:14px 16px 16px}
+  .pg--werkwijze .fz .lb{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal;display:block;margin-bottom:4px;font-size:15px;font-weight:600;line-height:1.3;color:var(--ink)}
 }
 @media (max-width:420px){.pg--werkwijze .of td:last-child{white-space:normal}}
 </style>
@@ -96,53 +107,57 @@
 <section class="sec sec--alt" aria-labelledby="fz-h">
   <div class="wrap">
     <h2 class="h2 fz-h" id="fz-h">Wat er per fase gebeurt</h2>
+    <div class="fz-k" aria-hidden="true"><span>Wat Nederdam doet</span><span>Wat u doet</span></div>
     <ol class="fz">
       <li>
         <h3>Kennismaken en inmeten</h3>
-        <p>Pouya loopt met u door het huis, kijkt naar de constructie en de leidingen en meet alles op. Tekeningen van een architect neemt hij mee.</p>
-        <p class="u">U vertelt wat u wilt veranderen. Foto's van wat u mooi vindt helpen.</p>
+        <p><span class="lb">Wat Nederdam doet</span>Pouya loopt met u door het huis, kijkt naar de constructie en de leidingen en meet alles op. Tekeningen van een architect neemt hij mee.</p>
+        <p class="u"><span class="lb">Wat u doet</span>U vertelt wat u wilt veranderen. Foto's van wat u mooi vindt helpen.</p>
       </li>
       <li>
         <h3>Ontwerp en vergunning</h3>
-        <p>We tekenen de nieuwe indeling. Moet er een dragende muur weg of komt er een aanbouw, dan rekent een constructeur mee en vragen wij de vergunning aan als die nodig is.</p>
-        <p class="u">U bekijkt de tekeningen. Meestal volgen er een paar versies.</p>
+        <p><span class="lb">Wat Nederdam doet</span>We tekenen de nieuwe indeling. Moet er een dragende muur weg of komt er een aanbouw, dan rekent een constructeur mee en vragen wij de vergunning aan als die nodig is.</p>
+        <p class="u"><span class="lb">Wat u doet</span>U bekijkt de tekeningen. Meestal volgen er een paar versies.</p>
       </li>
       <li>
         <h3>Ontwerp van het interieur</h3>
-        <p>Tegelijk tekent de werkplaats de kasten op dezelfde bouwtekening, zodat de kast in de nis past en het stopcontact goed zit.</p>
-        <p class="u">U kiest de indeling: planken, laden, een kledingroede of een bureau.</p>
+        <p><span class="lb">Wat Nederdam doet</span>Tegelijk tekent de werkplaats de kasten op dezelfde bouwtekening, zodat de kast in de nis past en het stopcontact goed zit.</p>
+        <p class="u"><span class="lb">Wat u doet</span>U kiest de indeling: planken, laden, een kledingroede of een bureau.</p>
       </li>
       <li class="dm">
-        <h3>U: akkoord op het ontwerp</h3>
-        <p>U krijgt de tekeningen en de offerte samen. Na uw akkoord zetten we de planning vast en bestelt de werkplaats het materiaal. Wilt u later iets veranderen, dan hoort u eerst wat het kost en wat het met de planning doet.</p>
+        <h3>Akkoord op het ontwerp</h3>
+        <p><span class="lb">Wat Nederdam doet</span>We sturen u de tekeningen en de offerte samen. Na uw akkoord zetten we de planning vast en bestelt de werkplaats het materiaal.</p>
+        <p class="u"><span class="lb">Wat u doet</span><strong>U geeft akkoord.</strong> Wilt u later iets veranderen, dan hoort u eerst wat het kost en wat het met de planning doet.</p>
       </li>
       <li>
         <h3>Slopen en bouwen</h3>
-        <p>Na de stofschotten volgen slopen, stempelen, balken, wanden en leidingen. Pouya werkt zelf mee. Installatie en vloeren doen vaste vakmensen uit ons netwerk, en wij zijn verantwoordelijk voor hun werk.</p>
-        <p class="u">We spreken vooraf af welke ruimtes u kunt gebruiken en wanneer water of stroom af is.</p>
+        <p><span class="lb">Wat Nederdam doet</span>Na de stofschotten volgen slopen, stempelen, balken, wanden en leidingen. Pouya werkt zelf mee. Installatie en vloeren doen vaste vakmensen uit ons netwerk, en wij zijn verantwoordelijk voor hun werk.</p>
+        <p class="u"><span class="lb">Wat u doet</span>U weet vooraf welke ruimtes u kunt gebruiken en wanneer water of stroom af is.</p>
       </li>
       <li>
         <h3>Maken in de werkplaats</h3>
-        <p>Ondertussen maakt de werkplaats in Barneveld de kasten. Zodra de wanden staan, meten ze na, zodat de kast ook past als een muur niet recht staat.</p>
-        <p class="u">U kiest op tijd uw materialen.</p>
+        <p><span class="lb">Wat Nederdam doet</span>Ondertussen maakt de werkplaats in Barneveld de kasten. Zodra de wanden staan, meten ze na, zodat de kast ook past als een muur niet recht staat.</p>
+        <p class="u u--niets"><span class="lb">Wat u doet</span>Hier hoeft u niets te doen.</p>
       </li>
       <li class="dm">
-        <h3>U: keuze van materialen en fronten</h3>
-        <p>Tegels, vloer, kranen, de houtsoort of kleur van de kasten, fronten en grepen. U kiest uit monsters, en we zeggen ruim vooraf wanneer we uw keuze nodig hebben. Wat in de offerte een stelpost was, krijgt dan een vaste prijs.</p>
+        <h3>Keuze van materialen en fronten</h3>
+        <p><span class="lb">Wat Nederdam doet</span>We zeggen ruim vooraf wanneer we uw keuze nodig hebben. Wat in de offerte een stelpost was, krijgt daarna een vaste prijs.</p>
+        <p class="u"><span class="lb">Wat u doet</span><strong>U kiest uit monsters:</strong> tegels, vloer, kranen, de houtsoort of kleur van de kasten, fronten en grepen.</p>
       </li>
       <li>
         <h3>Afbouw</h3>
-        <p>Stucwerk, plafonds, vloeren, tegelwerk en schilderwerk. Daarna gaan de stofschotten weg.</p>
-        <p class="u">Valt u iets op, zeg het nu. Een stopcontact verplaatsen gaat makkelijker vóór het schilderen.</p>
+        <p><span class="lb">Wat Nederdam doet</span>Stucwerk, plafonds, vloeren, tegelwerk en schilderwerk. Daarna gaan de stofschotten weg.</p>
+        <p class="u"><span class="lb">Wat u doet</span>Valt u iets op, zeg het nu. Een stopcontact verplaatsen gaat makkelijker vóór het schilderen.</p>
       </li>
       <li>
         <h3>Interieur plaatsen</h3>
-        <p>Wie de kasten maakte, plaatst ze ook en stelt deuren en laden af.</p>
-        <p class="u">U zorgt dat de ruimte leeg is. Moeten er meubels tijdelijk weg, dan regelen we een verhuizer uit ons netwerk.</p>
+        <p><span class="lb">Wat Nederdam doet</span>Wie de kasten maakte, plaatst ze ook en stelt deuren en laden af.</p>
+        <p class="u"><span class="lb">Wat u doet</span>U zorgt dat de ruimte leeg is. Moeten er meubels tijdelijk weg, dan regelen we een verhuizer uit ons netwerk.</p>
       </li>
       <li class="dm">
-        <h3>U: samen alles nalopen</h3>
-        <p>We lopen ruimte voor ruimte met u door het huis. Wat nog niet goed is, zoals een deur die aanloopt of een kitnaad, komt op een lijst met wie het oplost en wanneer. Is die lijst af, dan is het project klaar en geldt de garantie uit uw offerte.</p>
+        <h3>Samen alles nalopen</h3>
+        <p><span class="lb">Wat Nederdam doet</span>Wat nog niet goed is, zoals een deur die aanloopt of een kitnaad, zetten we op een lijst met wie het oplost en wanneer. Is die lijst af, dan is het project klaar en geldt de garantie uit uw offerte.</p>
+        <p class="u"><span class="lb">Wat u doet</span><strong>U loopt mee</strong>, ruimte voor ruimte, en wijst aan wat u opvalt.</p>
       </li>
     </ol>
   </div>
