@@ -19,6 +19,24 @@ one small edit) once the real content is supplied.
 | **Söhne / Canela** | `src/lib/fonts.ts` | Licensed fonts not in the repo; Hanken Grotesk and Newsreader stand in | Add the licensed files and switch to `next/font/local` in that one file. |
 | **Contact details** | `src/lib/site.ts` / Sanity `siteSettings` | `info@nederdambouw.nl`, `06 42241075` | Make sure the mailbox exists (also `INQUIRY_TO` in the host); add an address only if confirmed. |
 
+## Fictional demo content in the homepage design mock
+
+Owner's decision (2026-12-12): the homepage design mock (https://claude.ai/artifact/7oagu7VkWvAzJkh3FGHo9Y)
+shows fictional demo projects and AI-generated photos without labels, so the experience can be judged
+with realistic content. **None of this may go live.** Before launch every item below is replaced by a
+real project with real photos, or removed. Production `src/` keeps the rule above.
+
+| Demo item | Where in the mock | Photo |
+|---|---|---|
+| Open benedenverdieping met lichtstraat, Utrecht (jaren-dertigwoning, 14 weken) | "Het laatste project" | AI images already in the mock: hero tijdens/na and the workshop photo |
+| Badkamer in een bovenwoning, Amsterdam | "Meer van ons werk", card 1 | To generate: `docs/foto-prompts.md` |
+| Kastenwand met werkplek, Rotterdam | "Meer van ons werk", card 2 | To generate: `docs/foto-prompts.md` |
+| Uitbouw met lichtstraat, Houten | "Meer van ons werk", card 3 | To generate: `docs/foto-prompts.md` |
+| Inloopkast op zolder, Utrecht | "Meer van ons werk", card 4 | To generate: `docs/foto-prompts.md` |
+| AI photos without "Sfeerbeeld"/"Studiebeeld" labels | hero, discipline tiles, werkplaats | Replace with real Nederdam photos before launch |
+
+No reviews or client quotes were invented, not even in the mock.
+
 ## Testimonial — important
 
 `homeTestimonial` is **not a real customer review**. While `placeholder: true` the homepage
