@@ -41,11 +41,45 @@ real project with real photos, or removed. Production `src/` keeps the rule abov
 | Answers in "Vragen die we vaak krijgen": pricing (offerte per onderdeel, vaste prijs plus stelposten), vergunning (Nederdam arranges it), architect (Nederdam draws the design itself), living at home during the work, garantie (term and conditions "in de offerte") | questions block before the intake | Draft copy written for the mock. The owner confirms or corrects each answer; the warranty term is still not supplied and is not stated |
 | Stock hover films (Mixkit, Mixkit License): clip 1459 "Construction workers at a house under construction" on Nederdam Bouw, clip 39684 "Hand of a carpenter leveling a wooden board" on Nederdam Interieur | Bouw/Interieur band, plays on hover (desktop only) | Not Nederdam work. Replace with own footage from a building site and from the werkplaats in Barneveld before launch |
 
-No reviews or client quotes were invented, not even in the mock.
+Example reviews: see "Clickable mock with all pages" below. Until 2026-12-12 the mock had no invented reviews; the owner then asked for example reviews on the homepage and on the project pages.
 
 Homepage v2 is the main version of the mock since 2026-12-12 (artifact version 37). v36 stays in the artifact's version history. v2 order: hero, Bouw/Interieur band with photos (and hover films), werkwijze planning, featured project, "Meer van ons werk" list, intake, footer with Instagram/TikTok icons. Audit report: https://claude.ai/artifact/U5HxeBKaUkWC2XgB6Bw9fG
 
 The separate werkplaats section and the "U kiest wat wij doen" chooser were removed from the mock (2026-12-12). The two trust lines (erkend and verzekerd bouwbedrijf, garantie) now sit beside the intake form; the keurmerk name and warranty terms are still missing.
+
+## Clickable mock with all pages (2026-12-12)
+
+The mock now has 27 pages besides the homepage, published in the same artifact (version 55). Source and build: `design/mock/` (see its README). The rules of the previous section apply to all of it: none of the items below may go live before they are replaced by real content or confirmed by the owner.
+
+### Owner-confirmed facts used in the mock
+
+| Fact | Where | Source |
+|---|---|---|
+| Pouya Ghasemi has worked in the trade for 23 years | Over ons, BRIEF | Owner, 2026-12-12 |
+| Nederdam has a network of qualified tradespeople; Nederdam arranges them and is responsible for their work | Nieuwbouw, verbouwing, over ons, FAQ | Owner, 2026-12-12 |
+| Nederdam supports the whole new-build route: option choices, attending the handover, floors, kitchen, the move | Nieuwbouw page ("Van nieuwbouw tot thuis"), homepage band, intake option, nav | Owner, 2026-12-12 ("alles") |
+| Pouya's personal story on Over ons, including that he holds the first conversation himself at the client's home and is only done once the punch list is finished | over-ons.html | Owner approved the text, 2026-12-12 ("Verhaal is goed") |
+| Photo of Pouya | contact block on the homepage, Over ons (`img/team/`) | Supplied by the owner, 2026-12-12 |
+
+### Example and concept content (replace or confirm before launch)
+
+| Item | Where | Status |
+|---|---|---|
+| Four example reviews (Marieke en Joost, Sandra, Thomas, Fatima en Rob) with dates | homepage "Wat klanten zeggen na de oplevering", the four project pages | Invented for the mock at the owner's request. Each carries the small line "Voorbeeldteksten in dit ontwerp." / "Voorbeeldtekst in dit ontwerp." (the artifact may not present invented reviews as genuine). Replace with real reviews, with permission, before launch |
+| Five project pages and the projects overview | projecten.html, project-*.html | Fictional projects. All details are invented: the 14-week planning in Utrecht, lead pipes, 60 by 60 tiles, four punch-list items, two days of fitting, the permit reason for the extension, the drawers behind the knee wall. The inloopkast project has no client quote |
+| Two existing AI photos fit their project less well | kastenwand (looks like a walk-in wardrobe), bouw-uitbouw (looks British, decorative render) | Replace in the next photo round |
+| Practice promises on the service pages | bouw, interieur, verbouwing, aanbouw-en-opbouw, badkamers, afbouw, maatwerkkasten, wandmeubels, complete-interieurs | Concept: inspecting the waterproofing before tiling, moisture measurement, re-measuring after plastering, samples, "Alleen afbouw kan ook". Owner confirms each |
+| Contact page sentences | contact.html | Concept: "Kan hij niet opnemen, dan belt hij u terug", "Kantoor: voor algemene vragen, offertes en facturen", "Het eerste gesprek is meestal bij u thuis" |
+| Privacy statement and terms | privacy.html, voorwaarden.html | Concept text, not reviewed by a lawyer |
+| Werkwijze example weekly update and offer table | werkwijze.html | Examples with a dev label |
+| Kennisbank articles (dragende muur, vergunning aanbouw, maatwerk of standaard) | kennisbank-*.html | Concept, about 3 minutes each; general information, links to the Omgevingsloket. Check before launch |
+| Nieuwbouw page assumptions | nieuwbouw.html | Furniture = made to measure from the workshop plus loose furniture via the network; the first conversation is free and advice is part of the project; page aimed at buyers only; the six-item "before the closing date" checklist and the phase texts are concept |
+| Mijn Nederdam | mijn-nederdam.html, header icon, menu, footer | Login page only; the form does not log in. The client portal (planning, offers, invoices, drawings) is a later feature |
+| AI photo M-01 | Mijn Nederdam login | AI image, not Nederdam work |
+| Photo placeholders with codes (B-, I-, P-, W-, O-, K-, C-, N-) | all subpages | Prompts in `docs/foto-prompts.md`, section "Prompts voor alle pagina's" |
+| Company number 06 42241075 next to Pouya's 06 44052905 | header, footer, action bar | Owner to confirm whether the company number stays |
+
+No werkgebied pages in the mock (owner, 2026-12-12).
 
 ## Testimonial — important
 

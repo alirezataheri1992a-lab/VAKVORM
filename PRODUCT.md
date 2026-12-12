@@ -33,6 +33,8 @@ The website of Nederdam Bouw (brand: NEDERDAM — Bouw & Interieur), a Dutch con
 - Visitors research and compare online, frequently on mobile, before calling or sending a request.
 - Routes: home, Bouw and Interieur discipline pages with service pages, Projecten, Werkwijze, Kennisbank, Werkgebied (+ Utrecht, Rotterdam, Amsterdam), Over ons, Contact, the project intake, privacy and terms.
 - **Nieuwbouw afwerken is a service under Bouw** (owner, 2026-10-31), reached via Bouw and via the combined Bouw + Interieur path. There is no separate nieuwbouw route or route builder.
+- **Update (owner, 2026-12-12): "Van nieuwbouw tot thuis" gets its own page and menu item** in the design mock (`design/mock/nieuwbouw.html`): Nederdam supports the whole new-build route, from option choices and the handover to finishing, interior and the move, with its network of tradespeople under its own responsibility. This supersedes the line above once the design is built into `src/`.
+- **Design mock routes (2026-12-12):** home, Bouw and Interieur with six service pages, Nieuwbouw, Werkwijze, Projecten with project pages, Kennisbank with articles, Over ons, Contact, Aanvraag, Mijn Nederdam (login only), Privacy, Voorwaarden. No werkgebied pages. Source in `design/mock/`.
 - Contact: info@nederdambouw.nl, 06 42241075. No public address until confirmed.
 - Project requests are sent by e-mail (Resend); they are not stored in the CMS.
 
