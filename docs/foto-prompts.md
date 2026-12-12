@@ -1,6 +1,6 @@
 # Foto-prompts voor het homepage-ontwerp
 
-Dit document hoort bij het homepage-ontwerp (https://claude.ai/artifact/7oagu7VkWvAzJkh3FGHo9Y). De sectie **Meer van ons werk** toont vier voorbeeldprojecten. Die hebben nu nog bouwtekeningen als beeld; met deze prompts maak je er foto's voor.
+Dit document hoort bij het homepage-ontwerp (https://claude.ai/artifact/7oagu7VkWvAzJkh3FGHo9Y). De sectie **Meer van ons werk** toont vier voorbeeldprojecten. Die hebben nu nog bouwtekeningen als beeld; met prompt 1 tot 4 maak je er foto's voor. Prompt 5 is voor de sectie over de werkplaats, die nu dezelfde foto gebruikt als het uitgelichte project.
 
 De projecten zijn fictief. Ze laten zien hoe het portfolio werkt zolang er nog geen echte projecten zijn, en blijven alleen in het ontwerp. Voor de lancering komen er echte projecten met eigen foto's voor in de plaats (zie `docs/content-status.md`).
 
@@ -8,7 +8,7 @@ De projecten zijn fictief. Ze laten zien hoe het portfolio werkt zolang er nog g
 
 1. Open ChatGPT en start voor elke foto een nieuw gesprek. Dan neemt het model niets mee van een vorige foto.
 2. Plak de stijlregels en daarna de prompt van één project in hetzelfde bericht.
-3. Vraag het formaat dat bij de prompt staat: liggend (1536 × 1024) of staand (1024 × 1536).
+3. Vraag het formaat dat bij de prompt staat: staand (1024 × 1536) of vierkant (1024 × 1024).
 4. Klopt iets niet, vraag dan een aanpassing in hetzelfde gesprek, bijvoorbeeld "less clutter" of "warmer light". Let vooral op tekst, logo's, rare handgrepen en kromme lijnen.
 5. Download de foto en upload hem hier in de chat, met de bestandsnaam of het projectnummer erbij.
 
@@ -16,7 +16,7 @@ Daarna snijd ik elke foto bij op het juiste formaat, comprimeer ik hem voor het 
 
 ## Stijlregels (zet deze boven elke prompt)
 
-Deze regels houden de vier foto's in dezelfde stijl als de hero-foto's die al op de site staan: warm daglicht, Nederlandse woningen, eerlijke materialen.
+Deze regels houden de foto's in dezelfde stijl als de hero-foto's die al op de site staan: warm daglicht, Nederlandse woningen, eerlijke materialen.
 
 ```
 Photorealistic interior photograph for the portfolio of a Dutch renovation and joinery company.
@@ -29,13 +29,13 @@ A typical Dutch house: brick, tall windows, herringbone or wide-plank oak floors
 No people, no text, no logos, no watermarks, no brand names on appliances.
 ```
 
-## De vier foto's
+## De foto's
 
 ### 1. Badkamer in een bovenwoning, Amsterdam
 
-- **Waar op de site:** eerste kaart in "Meer van ons werk", brede kaart links bovenaan.
+- **Waar op de site:** "Meer van ons werk", eerste kaart in de rij (op mobiel de eerste kaart om door te vegen).
 - **Discipline:** Nederdam Bouw
-- **Formaat:** liggend, 1536 × 1024 (wordt bijgesneden tot 4:3)
+- **Formaat:** staand, 1024 × 1536 (wordt bijgesneden tot 4:5)
 - **Bestandsnaam:** `project-badkamer.png`
 
 ```
@@ -44,12 +44,12 @@ Walk-in shower behind a single clear glass panel with a slim matte black frame,
 walls in warm off-white tadelakt-style lime plaster, floor in large honed limestone tiles.
 A floating oak vanity with a stone countertop and a round mirror,
 brushed brass taps, a small sloped roof window letting in warm daylight.
-One folded linen towel, a ceramic cup. Wide shot from the doorway, landscape format.
+One folded linen towel, a ceramic cup. Shot from the doorway, portrait format.
 ```
 
 ### 2. Kastenwand met werkplek, Rotterdam
 
-- **Waar op de site:** tweede kaart, hoge kaart rechts bovenaan.
+- **Waar op de site:** "Meer van ons werk", tweede kaart.
 - **Discipline:** Nederdam Interieur
 - **Formaat:** staand, 1024 × 1536 (wordt bijgesneden tot 4:5)
 - **Bestandsnaam:** `project-kastenwand.png`
@@ -64,7 +64,7 @@ a large window on the left with sheer linen curtains. Portrait format, frontal v
 
 ### 3. Uitbouw met lichtstraat, Houten
 
-- **Waar op de site:** derde kaart, hoge kaart links onderaan.
+- **Waar op de site:** "Meer van ons werk", derde kaart.
 - **Discipline:** Nederdam Bouw
 - **Formaat:** staand, 1024 × 1536 (wordt bijgesneden tot 4:5)
 - **Bestandsnaam:** `project-uitbouw.png`
@@ -80,9 +80,9 @@ Portrait format, looking from the kitchen side towards the garden.
 
 ### 4. Inloopkast op zolder, Utrecht
 
-- **Waar op de site:** vierde kaart, brede kaart rechts onderaan.
+- **Waar op de site:** "Meer van ons werk", vierde kaart.
 - **Discipline:** Nederdam Interieur
-- **Formaat:** liggend, 1536 × 1024 (wordt bijgesneden tot 4:3)
+- **Formaat:** staand, 1024 × 1536 (wordt bijgesneden tot 4:5)
 - **Bestandsnaam:** `project-inloopkast.png`
 
 ```
@@ -90,7 +90,21 @@ A custom walk-in wardrobe built under the sloping roof of an attic in an Utrecht
 Oak cabinets follow the roof slope exactly, with open hanging sections, drawers with leather pulls
 and a low bench with a linen cushion. Exposed timber roof beams painted warm white,
 a dormer window with daylight, soft warm LED lines inside the cabinets.
-A few garments on hangers, a pair of shoes. Landscape format, wide shot showing how the cabinets fit the slope.
+A few garments on hangers, a pair of shoes. Portrait format, showing how the cabinets follow the roof slope.
+```
+
+### 5. De werkplaats
+
+- **Waar op de site:** de sectie "Gemaakt in onze eigen werkplaats", vierkante foto links.
+- **Waarom:** die sectie gebruikt nu dezelfde freesfoto als "De aanpak" in het uitgelichte project, zodat je hem twee keer kort na elkaar ziet.
+- **Formaat:** vierkant, 1024 × 1024
+- **Bestandsnaam:** `werkplaats.png`
+
+```
+The interior of a small Dutch joinery workshop in an industrial unit, late afternoon.
+Oak boards stacked on a rack, a panel saw and a workbench with hand tools, clamps on the wall,
+a half-finished cabinet carcass on trestles in the middle, fine sawdust in the light
+coming through high windows. Concrete floor, steel roof trusses. Square format, wide shot at eye level.
 ```
 
 ## Al aanwezig, geen prompt nodig
