@@ -37,6 +37,8 @@ real project with real photos, or removed. Production `src/` keeps the rule abov
 | AI photos without "Sfeerbeeld"/"Studiebeeld" labels | hero, Bouw/Interieur band under the hero (prompts 6 and 7), project chapters, row 1 | Replace with real Nederdam photos before launch |
 | Example planning (two lanes, Bouw and Interieur side by side) | "Terwijl wij bouwen, maken we uw interieur" (werkwijze, with the three client decision moments) | No photo. Phases only, no durations. Phases and the three client decision moments confirmed by the owner (2026-12-12) |
 
+| Contact person "Sanne Visser, projectleider" (fictional) with a monogram tile instead of a photo | beside the intake form, the "Wat er daarna gebeurt" steps, the thank-you screen and the questions block | Supply the real name, role and photo (or generate an AI portrait for the mock). Never go live with the fictional name |
+| Answers in "Vragen die we vaak krijgen": pricing (offerte per onderdeel, vaste prijs plus stelposten), vergunning (Nederdam arranges it), architect (Nederdam draws the design itself), living at home during the work, garantie (term and conditions "in de offerte") | questions block before the intake | Draft copy written for the mock. The owner confirms or corrects each answer; the warranty term is still not supplied and is not stated |
 | Stock hover films (Mixkit, Mixkit License): clip 1459 "Construction workers at a house under construction" on Nederdam Bouw, clip 39684 "Hand of a carpenter leveling a wooden board" on Nederdam Interieur | Bouw/Interieur band, plays on hover (desktop only) | Not Nederdam work. Replace with own footage from a building site and from the werkplaats in Barneveld before launch |
 
 No reviews or client quotes were invented, not even in the mock.
