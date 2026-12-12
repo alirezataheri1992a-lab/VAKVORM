@@ -6,7 +6,7 @@
   var steps=[].slice.call(f.querySelectorAll('.istep')),cur=0,done=document.getElementById('i-done');
   var next=document.getElementById('i-next'),back=document.getElementById('i-back'),cnt=document.getElementById('i-cnt'),bars=[].slice.call(f.querySelectorAll('.prog li'));
   var reduce=matchMedia('(prefers-reduced-motion:reduce)');
-  var AR='';
+  var AR=next.querySelector('svg').outerHTML;
   function err(id,msg,input){var e=document.getElementById(id);e.textContent=msg||'';if(input)input.setAttribute('aria-invalid',msg?'true':'false');return !msg}
   function check(i){
     var ok=true,first=null;
