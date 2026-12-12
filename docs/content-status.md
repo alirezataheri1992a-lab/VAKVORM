@@ -35,7 +35,7 @@ real project with real photos, or removed. Production `src/` keeps the rule abov
 | Uitbouw met lichtstraat | "Meer van ons werk", row 3 | To generate: `docs/foto-prompts.md` |
 | Inloopkast op zolder | "Meer van ons werk", row 4 | To generate: `docs/foto-prompts.md` |
 | AI photos without "Sfeerbeeld"/"Studiebeeld" labels | hero, Bouw/Interieur band under the hero (prompts 6 and 7), project chapters, row 1 | Replace with real Nederdam photos before launch |
-| Example planning (two lanes, Bouw and Interieur side by side) | "Terwijl wij bouwen, maken we uw interieur" (werkwijze, with the three client decision moments) | No photo. Phases only, no durations. Check with the owner that the phases match how Nederdam really plans a project |
+| Example planning (two lanes, Bouw and Interieur side by side) | "Terwijl wij bouwen, maken we uw interieur" (werkwijze, with the three client decision moments) | No photo. Phases only, no durations. Phases and the three client decision moments confirmed by the owner (2026-12-12) |
 
 | Stock hover films (Mixkit, Mixkit License): clip 1459 "Construction workers at a house under construction" on Nederdam Bouw, clip 39684 "Hand of a carpenter leveling a wooden board" on Nederdam Interieur | Bouw/Interieur band, plays on hover (desktop only) | Not Nederdam work. Replace with own footage from a building site and from the werkplaats in Barneveld before launch |
 
