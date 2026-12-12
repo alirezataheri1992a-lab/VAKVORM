@@ -16,7 +16,7 @@ In order of importance (confirmed by the owner):
 
 Business clients (developers, property owners, architects) are not a primary audience for the website.
 
-Service area: Utrecht, Rotterdam, Amsterdam and the rest of the Netherlands.
+Service area: the whole of the Netherlands. Nederdam is based in Utrecht; the interior workshop (werkplaats) is in Barneveld. Owner's decision (2026-12-12): do not name other cities as service areas ("ook in Rotterdam, Amsterdam…" is dropped everywhere).
 
 ## Product Purpose
 

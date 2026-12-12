@@ -13,11 +13,12 @@ one small edit) once the real content is supplied.
 | **Warranty / insurance** | footer line | Confirmed; terms and cover not supplied | Add the terms to /over-ons once known. |
 | **Own workshop** | homepage, footer | Confirmed | — |
 | **Instagram account** | `instagram` in `src/lib/site.ts` (or Sanity) | Not supplied — every Instagram link is hidden | Set the account name (without @); links and `sameAs` switch on. |
+| **TikTok account** | not yet in `src/lib/site.ts` | Not supplied — the v2 mock shows a TikTok icon in the footer and menu with `href="#"` | Supply the handle; until then production hides the icon. |
 | **KvK number** | footer | **Supplied by the owner: 09180197** (2026-12-12). Shown in the homepage design mock; not yet in the production footer | Add `KvK 09180197` to the footer bottom row when the design is built into `src/`. |
 | **Response time** | hero line under the CTA, intake confirmation, closing lead | **Supplied by the owner: binnen 3 werkdagen** (2026-12-12). Used in the homepage design mock | Use the same wording in the production intake confirmation and contact page. |
 | **Verhuizing (nieuwbouw)** | `src/lib/nieuwbouw.ts` (step "Verhuizen & thuis", trade list, intake option) | **Idea in development** — on the site at the owner's request | Confirm before launch that Nederdam (or a partner) arranges the move; otherwise remove the step, trade and intake option. |
 | **Söhne / Canela** | `src/lib/fonts.ts` | Licensed fonts not in the repo; Hanken Grotesk and Newsreader stand in | Add the licensed files and switch to `next/font/local` in that one file. |
-| **Contact details** | `src/lib/site.ts` / Sanity `siteSettings` | `info@nederdambouw.nl`, `06 42241075` | Make sure the mailbox exists (also `INQUIRY_TO` in the host); add an address only if confirmed. |
+| **Contact details** | `src/lib/site.ts` / Sanity `siteSettings` | `info@nederdambouw.nl`, `06 42241075` | Make sure the mailbox exists (also `INQUIRY_TO` in the host); add an address only if confirmed. Confirmed locations (2026-12-12): based in Utrecht, interior workshop in Barneveld; street addresses not supplied. |
 
 ## Fictional demo content in the homepage design mock
 
@@ -44,3 +45,5 @@ The separate werkplaats section and the "U kiest wat wij doen" chooser were remo
 
 `homeTestimonial` is **not a real customer review**. While `placeholder: true` the homepage
 does not render it at all. Nederdam Bouw never publishes fabricated reviews.
+
+Service area (owner, 2026-12-12): Nederdam works throughout the Netherlands. The line "Vanuit Utrecht, ook in Rotterdam, Amsterdam en de rest van Nederland" is removed from the mock. Production `src/` still names Rotterdam and Amsterdam (werkgebied pages, JSON-LD, page copy) and must be brought in line before launch.
