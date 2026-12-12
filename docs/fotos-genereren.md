@@ -1,6 +1,6 @@
 # Alle foto's voor de Nederdam-mock
 
-Eén bestand met alle 46 fotoplekken op de site. Elke fotoplek toont op de site een code, bijvoorbeeld **Foto B-10**. Die code staat hieronder bij de prompt. Zolang je mij de code bij de foto geeft, weet ik precies waar hij komt.
+Eén bestand met alle 45 fotoplekken op de site. Elke fotoplek toont op de site een code, bijvoorbeeld **Foto B-10**. Die code staat hieronder bij de prompt. Zolang je mij de code bij de foto geeft, weet ik precies waar hij komt.
 
 Site: https://claude.ai/artifact/7oagu7VkWvAzJkh3FGHo9Y
 
@@ -47,6 +47,8 @@ Vraagt een prompt om ander licht (avond, bouwplaats, werkplaats), dan gaat de pr
 
 ## Afvinklijst
 
+De kopfoto's B-10, B-20, B-30, B-40, I-20, I-30, I-40, N-01 en P5-01 (alleen op de projectpagina) staan voorlopig uit: de pagina opent dan met tekst. Zodra de foto er is, zet ik het vak weer aan.
+
 - **Eerst maken, vervangt foto's die er nu staan:** H-02, H-01, H-03, P4-01, P3-01
 - **Verbouwing:** B-10, B-11
 - **Aanbouw en opbouw:** B-20, B-22
@@ -57,7 +59,6 @@ Vraagt een prompt om ander licht (avond, bouwplaats, werkplaats), dan gaat de pr
 - **Wandmeubels:** I-30, I-31
 - **Complete interieurs:** I-40, I-41
 - **Van nieuwbouw tot thuis:** N-01, N-03, N-04, N-05, N-06, N-07
-- **Werkwijze:** W-01
 - **Projecten (overzicht):** P5-01
 - **Project: open benedenverdieping, Utrecht:** P1-04, P1-06
 - **Project: badkamer in een bovenwoning:** P2-03, P2-05, P2-06
@@ -334,17 +335,6 @@ Image format: landscape, 1536 × 1024 pixels.
 
 ```
 Moving day in a finished Dutch new-build living room. A few closed cardboard moving boxes on a wide-plank light oak floor, the built-in oak wall unit complete behind them, linen curtains, a plant still in its pot by the window. Warm late-afternoon sun. Calm, almost done, a home about to be lived in. No people, no text, no logos.
-Image format: landscape, 1536 × 1024 pixels.
-```
-
-### Werkwijze (`werkwijze.html`)
-
-#### W-01 · Werkwijze: inmeten bij de klant thuis
-- **Waar:** Werkwijze, kop van de pagina
-- **Maken als:** liggend 1536 × 1024, bijgesneden tot 3:2.
-
-```
-Interior of an older Dutch terraced house, empty living room with a plastered interior wall, oak floorboards partly covered with protective paper. A red laser distance meter rests against the wall, its dot visible on the opposite side. On the white-painted windowsill lies an A4 sketch pad with a hand-drawn floor plan and handwritten dimensions in pencil, a folding carpenter's rule beside it. Soft overcast daylight from a tall window on the left. Eye-level view, calm and documentary. No people, no furniture, no text that can be read.
 Image format: landscape, 1536 × 1024 pixels.
 ```
 

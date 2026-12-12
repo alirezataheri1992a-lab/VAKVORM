@@ -81,6 +81,10 @@ The mock now has 27 pages besides the homepage, published in the same artifact (
 | Company number 06 42241075 next to Pouya's 06 44052905 | header, footer, action bar | Confirmed by the owner (2026-12-12): both numbers stay |
 | Contact page without the "Kantoor" block (owner, 2026-12-12) | contact.html | The office number and info@nederdambouw.nl are no longer on the contact page; they stay in the header, footer and action bar. Check before launch that general questions, quotes and invoices still have a clear route (the contact form) |
 | Replacement photos H-01, H-02, H-03, P4-01, P3-01 | hero, reviews, case, Bouw, Interieur, project pages | Prompts in `docs/fotos-genereren.md`, section "Eerst maken". The current images stay until the new ones arrive |
+| Hidden hero photo slots (fase 2, 2026-12-12) | verbouwing, aanbouw-en-opbouw, afbouw, badkamers, maatwerkkasten, wandmeubels, complete-interieurs, nieuwbouw, project-inloopkast-zolder | The empty photo box at the top is hidden (`hidden` on `.ph-media`); the page opens with text. Turn it back on when B-10, B-20, B-30, B-40, I-20, I-30, I-40, N-01 or P5-01 arrives |
+| Example weekbericht on the homepage and werkwijze | index.html (section "Elke week hoort u van Pouya"), werkwijze.html hero | The week 6 message is an example of the format, not a real project update. Labelled "Zo ziet een weekbericht eruit." Check with Pouya that this is how he reports before launch |
+| Interieur I-05 uses the workshop photo | interieur.html | Shows `img/opt/int-frees-800.webp` (AI-generated demo image) in place of the placeholder. Replace with a real workshop photo before launch |
+| Werkwijze photo W-01 dropped | werkwijze.html | The weekbericht replaced the "Zo blijft u op de hoogte" section and its photo slot |
 | WhatsApp link to Pouya's 06 44052905 (wa.me/31644052905), added on the owner's request (2026-12-12) | homepage contact block ("Stuur een WhatsApp") and the mobile action bar on every page | Confirmed by the owner (2026-12-12): WhatsApp goes to Pouya's number |
 
 No werkgebied pages in the mock (owner, 2026-12-12).

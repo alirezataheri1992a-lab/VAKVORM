@@ -730,6 +730,21 @@ html.pw-on .plan2.in .ms{opacity:1;transition:opacity .4s ease calc(var(--d,0ms)
 .rev-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .rev-list li{border-bottom:1px solid var(--line);padding:24px 0}
 .rev-list blockquote p{font-size:17px;line-height:1.55;color:var(--ink);max-width:34em}
+.pw{padding:0 0 var(--sec)}
+.pw-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px clamp(40px,6vw,104px);align-items:center}
+.pw-ph{margin:0;aspect-ratio:4/5;overflow:hidden;background:var(--paper-2)}
+.pw-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.pw-txt .lead{margin:20px 0 0;color:var(--ink-2)}
+.pw .wb{margin:32px 0 0;padding:clamp(22px,2.4vw,32px);background:var(--paper);border:1px solid var(--line);border-radius:2px;max-width:560px}
+.pw .wb-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding-bottom:16px;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink-2)}
+.pw .wb-h strong{font-weight:500;color:var(--ink)}
+.pw .wb dl{margin:0}
+.pw .wb dl div{padding:14px 0;border-bottom:1px solid var(--line)}
+.pw .wb dl div:last-child{border-bottom:0;padding-bottom:0}
+.pw .wb dt{font-size:15px;font-weight:500;color:var(--ink)}
+.pw .wb dd{margin:4px 0 0;color:var(--ink-2);font-size:16px}
+.pw .wb figcaption{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--ink-2)}
+@media (max-width:900px){.pw-in{grid-template-columns:minmax(0,1fr)}.pw-ph{aspect-ratio:4/3;max-height:420px}.pw-ph img{object-position:50% 22%}}
 .rev-head .rev-note{margin:10px 0 0;font-size:15px;color:var(--ink-2)}
 .nb3{padding:clamp(48px,5vw,72px) 0 0}
 .nb3-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px clamp(32px,5vw,96px);padding-top:clamp(28px,3vw,40px);border-top:1px solid var(--ink)}

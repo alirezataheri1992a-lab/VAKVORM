@@ -26,6 +26,17 @@ main{display:block}
 .ph-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:40px 72px;align-items:end}
 .ph-grid .ph-media{align-self:stretch}
 .ph--tight{padding-bottom:32px}
+/* hero whose photo has not arrived: the slot stays in the source (hidden) and the text takes the homepage's two-column band */
+.ph-media[hidden]{display:none!important}
+.ph-grid:has(> .ph-media[hidden]){grid-template-columns:minmax(0,1fr)}
+.ph:has(.ph-media[hidden]){padding-bottom:clamp(8px,1.5vw,24px)}
+.ph:has(.ph-media[hidden]) .ph-grid > div:first-child > h1{margin-top:-.08em}
+@media (min-width:901px){
+  .ph-grid:has(> .ph-media[hidden]) > div:first-child{display:grid!important;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:56px;align-items:start}
+  .ph-grid:has(> .ph-media[hidden]) > div:first-child > h1{grid-row:1 / span 2;max-width:none}
+  .ph-grid:has(> .ph-media[hidden]) > div:first-child > .lead{grid-column:2;margin-top:0}
+  .ph-grid:has(> .ph-media[hidden]) > div:first-child > .acts{grid-column:2;margin-top:24px}
+}
 
 /* the maatlijn: a dimension line with end ticks, the house's graphic element. It draws once when the page opens. */
 @media (prefers-reduced-motion:no-preference){
