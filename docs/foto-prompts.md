@@ -95,8 +95,8 @@ A few garments on hangers, a pair of shoes. Portrait format, showing how the cab
 
 ### 5. De werkplaats
 
-- **Waar op de site:** de sectie "Gemaakt in onze eigen werkplaats", vierkante foto links.
-- **Waarom:** die sectie gebruikt nu dezelfde freesfoto als "De aanpak" in het uitgelichte project, zodat je hem twee keer kort na elkaar ziet.
+- **Status:** voorlopig niet nodig. De aparte werkplaatssectie is uit de homepage gehaald; de werkplaats komt nu terug in de planning ("Maken in de werkplaats"). Bewaar de prompt voor de pagina Over ons of Interieur.
+- **Waar op de site:** eerder de sectie "Gemaakt in onze eigen werkplaats", vierkante foto links.
 - **Formaat:** vierkant, 1024 × 1024
 - **Bestandsnaam:** `werkplaats.png`
 

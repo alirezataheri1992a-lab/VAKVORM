@@ -29,13 +29,16 @@ real project with real photos, or removed. Production `src/` keeps the rule abov
 | Demo item | Where in the mock | Photo |
 |---|---|---|
 | Open benedenverdieping met lichtstraat, Utrecht (jaren-dertigwoning, 14 weken) | "Het laatste project" | AI images already in the mock: hero tijdens/na and the workshop photo |
-| Badkamer in een bovenwoning, Amsterdam | "Meer van ons werk", card 1 | To generate: `docs/foto-prompts.md` |
+| Badkamer in een bovenwoning, Amsterdam | "Meer van ons werk", card 1 | AI photo in the mock (prompt 1) |
 | Kastenwand met werkplek, Rotterdam | "Meer van ons werk", card 2 | To generate: `docs/foto-prompts.md` |
 | Uitbouw met lichtstraat, Houten | "Meer van ons werk", card 3 | To generate: `docs/foto-prompts.md` |
 | Inloopkast op zolder, Utrecht | "Meer van ons werk", card 4 | To generate: `docs/foto-prompts.md` |
-| AI photos without "Sfeerbeeld"/"Studiebeeld" labels | hero, discipline tiles, werkplaats | Replace with real Nederdam photos before launch |
+| AI photos without "Sfeerbeeld"/"Studiebeeld" labels | hero, discipline tiles (prompts 6 and 7), project chapters, card 1 | Replace with real Nederdam photos before launch |
+| Example planning (two lanes, Bouw and Interieur side by side) | "Terwijl wij bouwen, maken we de kasten." (werkwijze) | No photo. Phases only, no durations. Check with the owner that the phases match how Nederdam really plans a project |
 
 No reviews or client quotes were invented, not even in the mock.
+
+The separate werkplaats section and the "U kiest wat wij doen" chooser were removed from the mock (2026-12-12). The two trust lines (erkend and verzekerd bouwbedrijf, garantie) now sit beside the intake form; the keurmerk name and warranty terms are still missing.
 
 ## Testimonial — important
 
