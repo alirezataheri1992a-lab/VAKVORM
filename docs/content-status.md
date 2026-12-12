@@ -14,6 +14,7 @@ one small edit) once the real content is supplied.
 | **Own workshop** | homepage, footer | Confirmed | — |
 | **Instagram account** | `instagram` in `src/lib/site.ts` (or Sanity) | Not supplied — every Instagram link is hidden | Set the account name (without @); links and `sameAs` switch on. |
 | **KvK number** | footer | **Supplied by the owner: 09180197** (2026-12-12). Shown in the homepage design mock; not yet in the production footer | Add `KvK 09180197` to the footer bottom row when the design is built into `src/`. |
+| **Response time** | hero line under the CTA, intake confirmation, closing lead | **Supplied by the owner: binnen 3 werkdagen** (2026-12-12). Used in the homepage design mock | Use the same wording in the production intake confirmation and contact page. |
 | **Verhuizing (nieuwbouw)** | `src/lib/nieuwbouw.ts` (step "Verhuizen & thuis", trade list, intake option) | **Idea in development** — on the site at the owner's request | Confirm before launch that Nederdam (or a partner) arranges the move; otherwise remove the step, trade and intake option. |
 | **Söhne / Canela** | `src/lib/fonts.ts` | Licensed fonts not in the repo; Hanken Grotesk and Newsreader stand in | Add the licensed files and switch to `next/font/local` in that one file. |
 | **Contact details** | `src/lib/site.ts` / Sanity `siteSettings` | `info@nederdambouw.nl`, `06 42241075` | Make sure the mailbox exists (also `INQUIRY_TO` in the host); add an address only if confirmed. |
