@@ -70,7 +70,7 @@ parts['vak'] = sub_links(parts['vak'])
 parts['intake'] = parts['intake'].replace('href="#"', 'href="privacy.html"')
 
 ARROW = '<svg viewBox="0 0 22 12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
-ARROW_BTN = '<svg class="ar" viewBox="0 0 18 10" aria-hidden="true"><path d="M0 5h16M12 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>'
+ARROW_BTN = ''  # buttons carry no arrow (owner: no decorative arrows)
 
 NAV = {'nieuwbouw': 'nieuwbouw.html', 'werkwijze': 'werkwijze.html', 'projecten': 'projecten.html', 'over-ons': 'over-ons.html'}
 

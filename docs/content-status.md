@@ -76,7 +76,8 @@ The mock now has 27 pages besides the homepage, published in the same artifact (
 | Nieuwbouw page assumptions | nieuwbouw.html | Furniture = made to measure from the workshop plus loose furniture via the network; the first conversation is free and advice is part of the project; page aimed at buyers only; the six-item "before the closing date" checklist and the phase texts are concept |
 | Mijn Nederdam | mijn-nederdam.html, header icon, menu, footer | Login page only; the form does not log in. The client portal (planning, offers, invoices, drawings) is a later feature |
 | AI photo M-01 | Mijn Nederdam login | AI image, not Nederdam work |
-| Photo placeholders with codes (B-, I-, P-, W-, O-, K-, C-, N-) | all subpages | Prompts in `docs/foto-prompts.md`, section "Prompts voor alle pagina's" |
+| Photo placeholders with codes (B-, I-, P-, W-, K-, N-) | all subpages | 41 places after the compacting round (2026-12-12); prompts in `docs/fotos-genereren.md`. Removed with the cut sections: B-02..B-05, B-21, B-32, B-42, I-02..I-04, I-22, I-32, I-42, N-02, W-02, P1-03, P1-05, P1-07..P1-09, P2-02, P2-04, P2-07, P3-02, P3-04, P3-07, P4-02, P4-04, P4-07, P5-02, P5-04, P5-07, O-05..O-08, C-01. Project galleries are now 4:5 |
+| Privacy page cookie statement | privacy.html | The line that the site uses no tracking cookies is unconfirmed; check against the real analytics setup before launch |
 | Company number 06 42241075 next to Pouya's 06 44052905 | header, footer, action bar | Owner to confirm whether the company number stays |
 | WhatsApp link to Pouya's 06 44052905 (wa.me/31644052905), added on the owner's request (2026-12-12) | homepage contact block ("Stuur een WhatsApp") and the mobile action bar on every page | Confirmed by the owner (2026-12-12): WhatsApp goes to Pouya's number |
 

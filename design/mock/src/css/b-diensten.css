@@ -1,0 +1,31 @@
+/* Group B: Bouw, Interieur and their seven service pages (body class pg--svc).
+   Appended after pages.css by build.py, so same-specificity rules here win. */
+
+/* Services as a hairline list: the title is the link, the whole row is the target. */
+.scope--go li{position:relative}
+.scope--go h3 a{color:var(--ink);text-decoration:none}
+.scope--go h3 a::after{content:"";position:absolute;inset:0}
+.scope--go h3 a:focus-visible{outline:none}
+.scope--go li:has(a:focus-visible){outline:2px solid var(--bronze);outline-offset:4px}
+@media (hover:hover) and (pointer:fine){
+  .scope--go li:hover h3 a{color:var(--bronze-text)}
+  .pg--interieur .scope--go li:hover h3 a{color:var(--olive)}
+}
+
+/* One project pattern: image 7 / text 5, vertically centred, the project title as the h2. */
+@media (min-width:901px){
+  .split.pj{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:center}
+}
+.pj .txt .h2{text-wrap:balance}
+.pg--interieur .pj .pic img,.pg--maatwerkkasten .pj .pic img{object-position:50% 38%}
+.pg--complete-interieurs .pj .pic img{object-position:50% 55%}
+.pg--badkamers .pj .pic img{object-position:50% 60%}
+
+/* Phone: hero and closing buttons full width, like the homepage hero. */
+@media (max-width:560px){
+  .pg--svc .ph .acts{flex-direction:column;align-items:stretch;gap:18px;margin-top:28px}
+  .pg--svc .ph .acts .btn{min-height:54px}
+  .pg--svc .ph .acts .tl{align-self:center}
+  .pg--svc .endcta .acts{flex-direction:column;align-items:stretch;gap:24px}
+  .pg--svc .endcta .btn{min-height:54px}
+}

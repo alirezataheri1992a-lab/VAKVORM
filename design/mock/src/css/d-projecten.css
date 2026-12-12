@@ -1,0 +1,97 @@
+/* Group D: the projects overview and the five project pages.
+   Project pages carry body class pg--pj (meta "body"). Replaces the five identical inline <style> blocks. */
+
+/* ---------- page head: h1 and intro sit on the photo's bottom edge, one 4/3 photo ---------- */
+.pg--pj .ph-grid > div{min-width:0}
+.pg--pj .ph--side .ph-grid{align-items:end}
+.pg--pj .ph--side .ph-grid > div:first-child{display:block}
+.pg--pj .ph--side .ph-media{align-self:end}
+.pg--pj .ph + .pj-story{padding-top:clamp(24px,3vw,40px)}
+
+/* ---------- story: chapters, the one photo in "De aanpak", and who worked on it as the last row ---------- */
+.pg--pj .chap .plh,.pg--pj .chap .pic{margin-top:20px}
+.pg--pj .team{display:grid;gap:20px;margin:0}
+.pg--pj .team dt{font:500 17px/1.3 var(--sans);color:var(--ink)}
+.pg--pj .team dd{margin:4px 0 0;color:var(--ink-2);max-width:38em}
+
+/* ---------- two-up gallery: two equal 4/5 photos, the heading is for screen readers ---------- */
+.pg--pj .pj-gal{align-items:stretch}
+.pg--pj .pj-gal > *{grid-column:span 6;min-width:0}
+
+/* ---------- quote: the only tinted band ---------- */
+.pg--pj .pj-quote figcaption{margin-top:20px}
+.pg--pj .pj-quote + .rev-note{margin:16px 0 0}
+
+/* ---------- onward links: a small heading, titles only ---------- */
+.pg--pj .pj-on .h3{margin:0 0 16px}
+.pg--pj .pj-on .go{margin-bottom:clamp(48px,5vw,72px)}
+.pg--pj .pj-on .go a{align-items:center}
+
+@media (max-width:900px){
+  .pg--pj .pj-gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .pg--pj .pj-gal > *{grid-column:auto}
+  .pg--pj .chap .plh,.pg--pj .chap .pic{margin-top:12px}
+}
+
+/* ---------- flagship: one-column head, before/after pair, planning chart ---------- */
+.pg--project-open-benedenverdieping .ph{padding-bottom:clamp(32px,3.6vw,48px)}
+.pg--project-open-benedenverdieping .ph h1{max-width:16em}
+.pg--project-open-benedenverdieping .ph .lead{max-width:40em}
+.pg--project-open-benedenverdieping .ph + .sec{padding-top:0}
+.pg--project-open-benedenverdieping .vn-h{margin:0 0 20px}
+.pg--project-open-benedenverdieping .vn > *{grid-column:span 6}
+.pg--project-open-benedenverdieping .vn-i{margin:0}
+.pg--project-open-benedenverdieping .pl-sec .h2{margin:0 0 20px}
+.pg--project-open-benedenverdieping .pl-pre{margin:0 0 28px;max-width:44em;color:var(--ink-2)}
+.pg--project-open-benedenverdieping .pl{border-bottom:1px solid var(--line)}
+.pg--project-open-benedenverdieping .pl-wk,.pg--project-open-benedenverdieping .pl-row{display:grid;grid-template-columns:150px minmax(0,1fr);column-gap:16px}
+.pg--project-open-benedenverdieping .pl-wk div,.pg--project-open-benedenverdieping .pl-row ol{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));column-gap:4px}
+.pg--project-open-benedenverdieping .pl-wk{padding:0 0 8px;font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.pg--project-open-benedenverdieping .pl-wk div span{padding-left:6px;border-left:1px solid #A69D91}
+.pg--project-open-benedenverdieping .pl-row{padding:14px 0;border-top:1px solid var(--line)}
+.pg--project-open-benedenverdieping .pl-lb{margin:0;padding-top:10px;font:500 15px/1.3 var(--sans)}
+.pg--project-open-benedenverdieping .pl-row--b .pl-lb{color:var(--bronze-text)}
+.pg--project-open-benedenverdieping .pl-row--i .pl-lb{color:var(--olive)}
+.pg--project-open-benedenverdieping .pl-row ol{list-style:none;margin:0;padding:0;grid-auto-flow:row dense;row-gap:6px}
+.pg--project-open-benedenverdieping .pl-row li{grid-column:var(--s)/var(--e);min-width:0;padding:9px 8px 10px;background:var(--paper);box-shadow:inset 0 2px 0 var(--c),inset 0 0 0 1px var(--line);font:500 14px/1.3 var(--sans)}
+.pg--project-open-benedenverdieping .pl-row--b{--c:var(--bronze)}
+.pg--project-open-benedenverdieping .pl-row--i{--c:var(--olive)}
+.pg--project-open-benedenverdieping .pl-row--u{--c:var(--ink)}
+/* on wide screens the week row above the chart carries the weeks; the label stays for screen readers */
+@media (min-width:1280px){
+  .pg--project-open-benedenverdieping .pl-row li .w{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+@media (max-width:1279px){
+  .pg--project-open-benedenverdieping .pl-wk{display:none}
+  .pg--project-open-benedenverdieping .pl-row{grid-template-columns:minmax(0,1fr);row-gap:10px}
+  .pg--project-open-benedenverdieping .pl-lb{padding-top:0}
+  .pg--project-open-benedenverdieping .pl-row ol{grid-template-columns:minmax(0,1fr)}
+  .pg--project-open-benedenverdieping .pl-row li{grid-column:auto;display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr);gap:12px;padding:10px 12px}
+  .pg--project-open-benedenverdieping .pl-row li .w{display:block;font-weight:400;font-size:14px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+}
+@media (max-width:900px){
+  .pg--project-open-benedenverdieping .vn{grid-template-columns:minmax(0,1fr);gap:28px}
+  .pg--project-open-benedenverdieping .vn > *{grid-column:auto}
+}
+
+/* ---------- projects overview: the flagship row, then the other four as a quiet hairline list ---------- */
+.pg--projecten .pgrid > li.wide .pc{align-items:end}
+.pj-list{list-style:none;margin:clamp(56px,6vw,88px) 0 0;padding:0;border-top:1px solid var(--line)}
+.pj-list a{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr) 22px;column-gap:40px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.pj-list .tt{display:block;font:500 26px/1.2 var(--sans);letter-spacing:-.015em}
+.pj-list .ds{display:block;margin-top:6px;font-size:15px}
+.pj-list .ex{color:var(--ink-2);max-width:30em}
+.pj-list svg{width:22px;height:12px;transition:transform .2s var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.pj-list a:hover .tt{color:var(--bronze-text)}.pj-list a:hover svg{transform:translateX(4px)}}
+.pj-list a:focus-visible{outline:2px solid var(--bronze);outline-offset:4px}
+.pg--projecten .pj-ig{margin:clamp(40px,4vw,56px) 0 0}
+@media (max-width:760px){
+  .pj-list a{grid-template-columns:minmax(0,1fr) 22px;column-gap:16px;padding:20px 0}
+  .pj-list .tt{font-size:20px}
+  .pj-list .ex{grid-column:1;margin-top:6px;font-size:16px}
+  .pj-list svg{grid-column:2;grid-row:1 / 3}
+}
+@media (prefers-reduced-motion:reduce){.pj-list svg{transition:none}}
+.pg--projecten .ph--tight + .sec{padding-top:16px}
+.pg--projecten .pgrid > li.wide .tt{font-size:clamp(24px,2.1vw,30px);line-height:1.2;letter-spacing:-.015em}
+.pg--projecten .pj-list{margin-top:clamp(48px,4.4vw,64px)}

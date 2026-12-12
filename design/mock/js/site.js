@@ -66,16 +66,6 @@
   document.addEventListener('focusout',function(){bar.style.visibility=''});
 })();
 
-/* Projecten: filter by discipline. Radios, so it works with arrow keys; the count is announced. */
-(function(){
-  var f=document.getElementById('flt');if(!f)return;
-  var items=[].slice.call(document.querySelectorAll('.pgrid > li')),out=document.getElementById('flt-n');
-  function run(){var v=(f.querySelector('input:checked')||{}).value||'alle',n=0;
-    items.forEach(function(li){var ok=v==='alle'||(li.dataset.vak||'').indexOf(v)>-1;li.hidden=!ok;if(ok)n++});
-    if(out)out.textContent=n===1?'1 project':n+' projecten'}
-  f.addEventListener('change',run);run();
-})();
-
 /* Mijn Nederdam: sign-in form. Checks the fields on submit, names the problem next to the field, and shows
    the password on request. In this design nothing is sent. */
 (function(){
@@ -121,30 +111,5 @@
     t.addEventListener('keydown',function(e){var k=e.key,n=null;if(k==='ArrowRight'||k==='ArrowDown')n=tabs[(i+1)%tabs.length];else if(k==='ArrowLeft'||k==='ArrowUp')n=tabs[(i-1+tabs.length)%tabs.length];else if(k==='Home')n=tabs[0];else if(k==='End')n=tabs[tabs.length-1];
       if(n){e.preventDefault();pick(n,true)}})});
   try{var s=sessionStorage.getItem('nd-fase');if(s&&document.getElementById(s))pick(document.getElementById(s))}catch(_){}
-  /* previous/next buttons open a phase */
-  [].forEach.call(document.querySelectorAll('.fz-go[data-to]'),function(b){b.addEventListener('click',function(){var t=document.getElementById(b.getAttribute('data-to'));if(!t)return;pick(t,true);
-    var top=list.getBoundingClientRect().top;if(top<0)list.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})});
 })();
 
-/* Nieuwbouw: the lanes draw in once when they come into view. */
-(function(){
-  var els=[].slice.call(document.querySelectorAll('.nb-lanes'));if(!els.length)return;
-  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.35});
-  els.forEach(function(e){io.observe(e)});
-})();
-
-/* Nieuwbouw: checklist ticks are remembered for this visit. */
-(function(){
-  var list=document.getElementById('chk');if(!list)return;
-  var boxes=[].slice.call(list.querySelectorAll('input[type=checkbox]'));
-  try{var s=JSON.parse(sessionStorage.getItem('nd-chk')||'[]');boxes.forEach(function(b){b.checked=s.indexOf(b.value)>-1})}catch(_){}
-  boxes.forEach(function(b){b.addEventListener('change',function(){try{sessionStorage.setItem('nd-chk',JSON.stringify(boxes.filter(function(x){return x.checked}).map(function(x){return x.value})))}catch(_){}})});
-})();
-
-/* Nieuwbouw: before/after slider. The range input does the work, so keyboard and screen readers get it for free. */
-(function(){
-  var f=document.getElementById('tf');if(!f)return;var r=f.querySelector('.tf-in');
-  function set(){var v=+r.value;f.style.setProperty('--x',v+'%');r.setAttribute('aria-valuetext',v<15?'Vooral het huis bij de oplevering':v>85?'Vooral het huis na ons werk':'Half opgeleverd, half af')}
-  r.addEventListener('input',set);set();
-})();
