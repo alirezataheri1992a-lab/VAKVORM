@@ -29,6 +29,9 @@ os.makedirs(os.path.join(ROOT, 'css'), exist_ok=True)
 os.makedirs(os.path.join(ROOT, 'js'), exist_ok=True)
 open(os.path.join(ROOT, 'css/site.css'), 'w', encoding='utf-8').write('/* generated from index.html by src/build.py; edit the homepage, not this file */\n' + css)
 pcss = open(os.path.join(SRC, 'pages.css'), encoding='utf-8').read()
+import glob as _glob
+for _f in sorted(_glob.glob(os.path.join(SRC, 'css', '*.css'))):
+    pcss += '\n/* ---- ' + os.path.basename(_f) + ' ---- */\n' + open(_f, encoding='utf-8').read()
 pcss += '\n/* current page in the header */\n.nav a[aria-current=page]{text-decoration:underline;text-decoration-color:var(--bronze);text-decoration-thickness:2px;text-underline-offset:8px}\n.nav-t.is-cur::after{transform:scaleX(1)}\n'
 open(os.path.join(ROOT, 'css/pages.css'), 'w', encoding='utf-8').write(pcss)
 
