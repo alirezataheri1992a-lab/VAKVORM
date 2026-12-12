@@ -710,6 +710,7 @@ html.pw-on .plan2.in .ms{opacity:1;transition:opacity .4s ease calc(var(--d,0ms)
 .rev{padding-block:var(--sec);background:var(--paper-2)}
 .rev-in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px 80px;margin-top:40px;align-items:start}
 .rq{margin:0}.rq blockquote{margin:0}.rq blockquote p{margin:0}
+.rq blockquote p::before{content:"\201C";margin-left:-.42em}.rq blockquote p::after{content:"\201D"}
 .rq--lead blockquote p{font:400 clamp(23px,2.2vw,32px)/1.32 var(--sans);letter-spacing:-.012em;text-wrap:pretty;max-width:23em}
 .rq figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin-top:14px;font-size:14px;line-height:1.45;color:var(--ink-2)}
 .rq .who{font-weight:500;color:var(--ink)}
