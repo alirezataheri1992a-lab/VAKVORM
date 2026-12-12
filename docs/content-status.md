@@ -78,7 +78,7 @@ The mock now has 27 pages besides the homepage, published in the same artifact (
 | AI photo M-01 | Mijn Nederdam login | AI image, not Nederdam work |
 | Photo placeholders with codes (B-, I-, P-, W-, O-, K-, C-, N-) | all subpages | Prompts in `docs/foto-prompts.md`, section "Prompts voor alle pagina's" |
 | Company number 06 42241075 next to Pouya's 06 44052905 | header, footer, action bar | Owner to confirm whether the company number stays |
-| WhatsApp link to Pouya's 06 44052905 (wa.me/31644052905), added on the owner's request (2026-12-12) | homepage contact block ("Stuur een WhatsApp") and the mobile action bar on every page | Owner to confirm that this number is on WhatsApp, or name another number |
+| WhatsApp link to Pouya's 06 44052905 (wa.me/31644052905), added on the owner's request (2026-12-12) | homepage contact block ("Stuur een WhatsApp") and the mobile action bar on every page | Confirmed by the owner (2026-12-12): WhatsApp goes to Pouya's number |
 
 No werkgebied pages in the mock (owner, 2026-12-12).
 
