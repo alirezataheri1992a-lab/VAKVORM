@@ -106,8 +106,8 @@ figcaption.cap2{margin-top:10px;font-size:14px;line-height:1.45;color:var(--ink-
 .go a:focus-visible{outline:2px solid var(--bronze);outline-offset:4px}
 
 /* an inline text link with an arrow */
-.more{display:inline-flex;align-items:center;gap:10px;min-height:44px;font:500 17px/1.3 var(--sans);color:var(--ink);text-decoration:none}
-.more svg{width:22px;height:12px;transition:transform .25s var(--ease-out)}
+.more{display:inline-flex;align-items:center;gap:12px;min-height:44px;font:500 17px/1.3 var(--sans);color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;text-decoration-color:var(--line);transition:text-decoration-color .15s ease}
+.more svg{width:22px;height:12px;flex:none;transition:transform .25s var(--ease-out)}
 @media (hover:hover) and (pointer:fine){.more:hover{text-decoration-color:currentColor}.more:hover svg{transform:translateX(4px)}}
 
 /* ---------- discipline pages: the hover film in a large frame ---------- */
@@ -326,3 +326,8 @@ figcaption.cap2{margin-top:10px;font-size:14px;line-height:1.45;color:var(--ink-
 
 /* phones: the hero and closing buttons run full width, as on the homepage */
 @media (max-width:560px){.ph .acts .btn,.endcta .acts .btn{width:100%;justify-content:center;min-height:54px}}
+
+/* Touch targets: standalone phone links are at least 44px tall */
+.pg-tel a,.art-tel,.pg--contact .big{min-height:44px;display:inline-flex;align-items:center}
+.pg--contact .big{margin-top:4px}
+.pg-tel{gap:0}

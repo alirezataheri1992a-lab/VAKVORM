@@ -389,6 +389,12 @@ html.cs-on .case-media.in{opacity:1;clip-path:inset(0 0 0 0);transition:opacity 
   .tile-ph{aspect-ratio:4/3}
   .tile h3{font-size:26px}
   .close-in{grid-template-columns:1fr}
+  /* Phone: the form follows the heading directly; the next steps and Pouya come after it */
+  .close-in{row-gap:0}
+  .close-in > div:first-child{display:contents}
+  .close-in .intake{order:1;margin-top:28px}
+  .close-in .next,.close-in .cp,.close-in .close-act,.close-in .close-facts{order:2}
+  .close-in .next{margin-top:48px}
   .case{padding-block:8px 88px}
   .case-grid{grid-template-columns:1fr;gap:0;margin-top:40px}
   .case-media{display:none}
@@ -570,10 +576,8 @@ html.rv-on .sd.in{opacity:1;transform:none;transition:opacity .7s var(--ease-out
 @media (min-width:1181px){.hero-band{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px 56px}.hero h1{font-size:clamp(48px,4.6vw,68px);text-wrap:balance}}
 @media (max-width:420px){.hero h1{font-size:clamp(28px,9.2vw,40px)}}
 .lead{max-width:30em}
-/* header: the bronze button only takes over once the hero's own button has left the screen */
+/* header: the button is always the bronze primary button, on every page and at every scroll position */
 @media (min-width:1181px){
-  html:not(.abar-on) .hd .btn{background:transparent;box-shadow:inset 0 0 0 1.5px var(--ink)}
-  .hd .btn{transition:background-color .2s ease,box-shadow .2s ease}
   .nav a.is-cur{text-decoration:underline;text-decoration-color:var(--bronze);text-decoration-thickness:2px;text-underline-offset:8px}
 }
 /* hero: the two states named on the photo itself, fading out as their side closes */
@@ -859,14 +863,13 @@ html.pw-on .plan2.in .ms{opacity:1;transition:opacity .4s ease calc(var(--d,0ms)
 .ft2 .soc svg{width:18px;height:18px;fill:currentColor}
 @media (hover:hover) and (pointer:fine){.ft2 .soc a:hover{background:var(--paper);color:var(--taupe);text-decoration:none}}
 .ft2 .legal{margin-top:48px;padding-top:20px;border-top:1px solid rgba(244,240,232,.16);display:flex;flex-wrap:wrap;gap:8px 28px;font-size:14px}
-.ft2 .legal a{min-height:0}
 @media (max-width:1180px){.ft2 .f2-top{grid-template-columns:1fr 1fr}.ft2 .f2-cols{grid-column:1 / -1;order:3}}
 @media (max-width:760px){
   .ft2{padding-top:48px}
   .ft2 .f2-top{grid-template-columns:1fr}
   .ft2 .f2-cols{grid-template-columns:1fr 1fr;order:0}
   .ft2 .f2-cols ul{grid-template-columns:1fr}
-  .ft2 .f2-cols a{min-height:44px}
+  .ft2 .f2-cols a,.ft2 .f2-contact a,.ft2 .legal a{min-height:44px}
 }
 /* phones: the hero is no longer pinned, its photo is shorter, the action bar arrives on the first scroll,
    and the space kept for that bar moves into the footer so no paper strip shows under it */
@@ -878,3 +881,10 @@ html.pw-on .plan2.in .ms{opacity:1;transition:opacity .4s ease calc(var(--d,0ms)
   body{padding-bottom:0}
   .ft2{padding-bottom:calc(108px + env(safe-area-inset-bottom,0px))}
 }
+/* Touch targets: standalone links are at least 44px tall */
+.more,.ig,.rq-lnk,.close .bigtel{min-height:44px;display:inline-flex;align-items:center}
+.ft2 .f2-contact a{gap:.3em}
+.rq-lnk{margin-top:2px}
+.ft2 .legal{align-items:center;row-gap:0;padding-top:12px}
+.cap a{display:inline-block;padding:11px 0;margin:-11px 0}
+.skip{min-height:44px;display:inline-flex;align-items:center}

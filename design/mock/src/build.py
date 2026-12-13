@@ -97,6 +97,8 @@ def endcta(title, text):
 
 def expand(body):
     body = body.replace('{{arrow}}', ARROW).replace('{{arrow_btn}}', ARROW_BTN)
+    # text links to another page (class more) carry the arrow, like on the homepage
+    body = re.sub(r'(<a class="more"[^>]*>)([^<]+)</a>', lambda m: m.group(1)+m.group(2)+ARROW+'</a>', body)
     for k, v in parts.items():
         body = body.replace('{{' + k + '}}', v)
     body = re.sub(r'\{\{plh\|([^|}]+)\|([^|}]+)\|([^}]+)\}\}', lambda m: plh(*m.groups()), body)

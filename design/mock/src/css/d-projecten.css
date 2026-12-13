@@ -42,7 +42,7 @@
 .pg--project-open-benedenverdieping .vn > *{grid-column:span 6}
 .pg--project-open-benedenverdieping .vn-i{margin:0}
 .pg--project-open-benedenverdieping .pl-sec .h2{margin:0 0 20px}
-.pg--project-open-benedenverdieping .pl-pre{margin:0 0 28px;max-width:44em;color:var(--ink-2)}
+.pg--project-open-benedenverdieping .pl-pre{margin:0 0 28px;max-width:36em;color:var(--ink-2)}
 .pg--project-open-benedenverdieping .pl{border-bottom:1px solid var(--line)}
 .pg--project-open-benedenverdieping .pl-wk,.pg--project-open-benedenverdieping .pl-row{display:grid;grid-template-columns:150px minmax(0,1fr);column-gap:16px}
 .pg--project-open-benedenverdieping .pl-wk div,.pg--project-open-benedenverdieping .pl-row ol{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));column-gap:4px}
