@@ -1,6 +1,6 @@
 # Alle foto's voor de Nederdam-mock
 
-Eén bestand met alle 45 fotoplekken op de site. Elke fotoplek toont op de site een code, bijvoorbeeld **Foto B-10**. Die code staat hieronder bij de prompt. Zolang je mij de code bij de foto geeft, weet ik precies waar hij komt.
+Eén bestand met alle 40 fotoplekken op de site. Elke fotoplek toont op de site een code, bijvoorbeeld **Foto B-10**. Die code staat hieronder bij de prompt. Zolang je mij de code bij de foto geeft, weet ik precies waar hij komt.
 
 Site: https://claude.ai/artifact/7oagu7VkWvAzJkh3FGHo9Y
 
@@ -58,7 +58,7 @@ De kopfoto's B-10, B-20, B-30, B-40, I-20, I-30, I-40, N-01 en P5-01 (alleen op 
 - **Maatwerkkasten:** I-20, I-21
 - **Wandmeubels:** I-30, I-31
 - **Complete interieurs:** I-40, I-41
-- **Van nieuwbouw tot thuis:** N-01, N-03, N-04, N-05, N-06, N-07
+- **Van nieuwbouw tot thuis:** N-01
 - **Projecten (overzicht):** P5-01
 - **Project: open benedenverdieping, Utrecht:** P1-04, P1-06
 - **Project: badkamer in een bovenwoning:** P2-03, P2-05, P2-06
@@ -290,51 +290,6 @@ Image format: landscape, 1536 × 1024 pixels.
 
 ```
 Empty living room of a newly built Dutch terraced house on the day of handover. Smooth grey concrete screed floor, walls of white gypsum blocks that have not yet been plastered, visible electrical boxes and a few loose wires, a large aluminium sliding door to a fresh garden of bare sand. Soft overcast daylight, eye-level view from the front of the room towards the garden. One folded floor plan and a set of keys lie on the windowsill. Clean, honest, a little bare; nothing staged. No people, no furniture, no text.
-Image format: landscape, 1536 × 1024 pixels.
-```
-
-#### N-03 · Nieuwbouw, fase Koop: de optielijst op tafel
-- **Waar:** Van nieuwbouw tot thuis, "Waar staat u nu?", fase 1
-- **Maken als:** liggend 1536 × 1024, bijgesneden tot 3:2.
-
-```
-Top-down view of a kitchen table in a rented Dutch apartment. A printed floor plan of a new-build terraced house and a stapled options list from the developer, some lines ticked and annotated in pencil, a yellow folding ruler, a pencil and a cup of coffee at the edge. Soft daylight from the side, light oak table. Calm, real, slightly lived-in. No people, no readable brand names, no legible text.
-Image format: landscape, 1536 × 1024 pixels.
-```
-
-#### N-04 · Nieuwbouw, fase Bouw: kijkdag op de bouw
-- **Waar:** Van nieuwbouw tot thuis, fase 2
-- **Maken als:** liggend 1536 × 1024, bijgesneden tot 3:2.
-
-```
-Inside a Dutch new-build terraced house under construction on a viewing day. Grey concrete floor, unplastered sand-lime block walls, an open window frame, cables hanging from the ceiling. A steel tape measure held against the wall by a hand in a work jacket sleeve, the rest of the person out of frame. Overcast daylight, honest building-site atmosphere. No faces, no text, no logos.
-Image format: landscape, 1536 × 1024 pixels.
-```
-
-#### N-05 · Nieuwbouw, fase Oplevering: de opleverlijst
-- **Waar:** Van nieuwbouw tot thuis, fase 3
-- **Maken als:** liggend 1536 × 1024, bijgesneden tot 3:2.
-
-```
-A clipboard with a handover checklist resting on the windowsill of a newly completed Dutch house, next to a fresh white window frame. Behind it a smooth plastered wall and a light grey screed floor. A pencil and a roll of blue masking tape with a few small tape marks on the wall where defects are noted. Soft morning daylight. No people, no legible text, no logos.
-Image format: landscape, 1536 × 1024 pixels.
-```
-
-#### N-06 · Nieuwbouw, fase Afwerken: de kastenwand gaat erin
-- **Waar:** Van nieuwbouw tot thuis, fase 4
-- **Maken als:** liggend 1536 × 1024, bijgesneden tot 3:2.
-
-```
-Living room of a Dutch new-build house during finishing work. A built-in light oak wall unit is being installed, one door still leaning against a sawhorse, a cordless drill and a spirit level on top. Freshly plastered walls, protective cardboard on the floor. Warm afternoon light through a large window. Tidy, skilled, in progress. No faces, no text, no logos.
-Image format: landscape, 1536 × 1024 pixels.
-```
-
-#### N-07 · Nieuwbouw, fase Verhuizen: de verhuisdag
-- **Waar:** Van nieuwbouw tot thuis, fase 5
-- **Maken als:** liggend 1536 × 1024, bijgesneden tot 3:2.
-
-```
-Moving day in a finished Dutch new-build living room. A few closed cardboard moving boxes on a wide-plank light oak floor, the built-in oak wall unit complete behind them, linen curtains, a plant still in its pot by the window. Warm late-afternoon sun. Calm, almost done, a home about to be lived in. No people, no text, no logos.
 Image format: landscape, 1536 × 1024 pixels.
 ```
 

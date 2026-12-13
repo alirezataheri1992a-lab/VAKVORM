@@ -1,0 +1,64 @@
+/* ===== Nieuwbouw: one room drawing that builds up per phase while the text scrolls ===== */
+.rm-in{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:32px 72px;align-items:start}
+.rm-fig{position:sticky;top:calc(var(--hd,64px) + 24px);margin:0}
+.rm-rail{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line)}
+.rm-rail a{display:flex;align-items:center;min-height:44px;padding-top:8px;font-size:15px;color:var(--ink-2);text-decoration:none;border-top:2px solid transparent;margin-top:-1px;transition:color .2s ease,border-color .2s ease}
+.rm-rail a[aria-current=step]{color:var(--ink);font-weight:500;border-top-color:var(--bronze)}
+.rm-box{background:var(--paper);border:1px solid var(--line);padding:clamp(10px,1.6vw,20px)}
+.rm-box svg{display:block;width:100%;height:auto}
+.rm-steps{list-style:none;margin:0;padding:0}
+.rm-step{min-height:min(76vh,720px);display:flex;flex-direction:column;justify-content:center;padding:32px 0;border-top:1px solid var(--line)}
+.rm-step:first-child{border-top:0}
+.rm-step .k{margin:0 0 10px;font-size:15px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.rm-step h3{margin:0;font:500 clamp(24px,2.4vw,32px)/1.15 var(--sans);letter-spacing:-.01em}
+.rm-step .now{margin:14px 0 0;font-size:18px;line-height:1.5}
+.rm-step dl{margin:24px 0 0;display:grid;gap:16px}
+.rm-step dt{font-weight:500}
+.rm-step dd{margin:4px 0 0;color:var(--ink-2)}
+.rm-step dl div{padding-left:16px;border-left:2px solid var(--bronze)}
+.rm-step dl div + div{border-left-color:var(--stone)}
+/* drawing layers: phase n shows layers 1..n */
+.rm-svg .base{fill:none;stroke:var(--ink);stroke-width:2}
+.rm-svg .l{opacity:0;transition:opacity .45s ease}
+.rm-svg .dim{fill:none;stroke:var(--bronze-text);stroke-width:1}
+.rm-svg .dimt{font:500 13px/1 var(--sans);fill:var(--bronze-text)}
+.rm-svg .pipe{fill:none;stroke:var(--bronze-text);stroke-width:1.5;stroke-dasharray:5 4}
+.rm-svg .box{fill:var(--paper);stroke:var(--bronze-text);stroke-width:1.5}
+.rm-svg .stud{stroke:var(--stone);stroke-width:1}
+.rm-svg .plaster{fill:var(--paper-2)}
+.rm-svg .mark circle{fill:var(--paper);stroke:var(--ink);stroke-width:1.5}
+.rm-svg .mark text{font:600 12px/1 var(--sans);fill:var(--ink);text-anchor:middle}
+.rm-svg .oak{fill:color-mix(in srgb,var(--olive) 16%,var(--paper));stroke:var(--olive);stroke-width:1.5}
+.rm-svg .oakl{stroke:var(--olive);stroke-width:1}
+.rm-svg .tv{fill:var(--taupe)}
+.rm-svg .cab{clip-path:inset(100% 0 0 0);transition:clip-path .9s var(--ease-in-out)}
+.rm-svg .glow{fill:var(--bronze);opacity:0;transition:opacity .8s ease .3s}
+.rm-svg .thing{fill:var(--paper);stroke:var(--ink-2);stroke-width:1.5}
+.rm-svg .leaf{fill:color-mix(in srgb,var(--olive) 30%,var(--paper));stroke:var(--olive);stroke-width:1.2}
+.rm-fig[data-p="1"] .l1,.rm-fig[data-p="2"] .l1,.rm-fig[data-p="3"] .l1,.rm-fig[data-p="4"] .l1,.rm-fig[data-p="5"] .l1{opacity:1}
+.rm-fig[data-p="2"] .l2,.rm-fig[data-p="3"] .l2,.rm-fig[data-p="4"] .l2,.rm-fig[data-p="5"] .l2{opacity:1}
+.rm-fig[data-p="3"] .l3,.rm-fig[data-p="4"] .l3,.rm-fig[data-p="5"] .l3{opacity:1}
+.rm-fig[data-p="4"] .l4,.rm-fig[data-p="5"] .l4{opacity:1}
+.rm-fig[data-p="4"] .cab,.rm-fig[data-p="5"] .cab{clip-path:inset(0 0 0 0)}
+.rm-fig[data-p="5"] .l5{opacity:1}
+.rm-fig[data-p="5"] .glow{opacity:.22}
+/* later phases quiet the earlier annotations */
+.rm-fig[data-p="3"] .l1,.rm-fig[data-p="4"] .l1,.rm-fig[data-p="5"] .l1{opacity:.25}
+.rm-fig[data-p="4"] .l2,.rm-fig[data-p="5"] .l2{opacity:0}
+.rm-svg .mark{transition:opacity .3s ease}
+.rm-fig[data-p="4"] .mark,.rm-fig[data-p="5"] .mark{opacity:0}
+.rm-fig[data-p="3"] .l3 .plaster,.rm-fig[data-p="4"] .plaster,.rm-fig[data-p="5"] .plaster{opacity:1}
+.rm-cap{margin:12px 0 0;font-size:15px;color:var(--ink-2);min-height:3em}
+@media (max-width:900px){
+  .rm-in{grid-template-columns:1fr;gap:0}
+  .rm-fig{top:var(--hd,64px);z-index:2;background:var(--paper);padding:8px 0 12px;margin:0 calc(var(--m) * -1);padding-inline:var(--m);border-bottom:1px solid var(--line)}
+  .rm-rail{margin-bottom:8px}
+  .rm-rail a{font-size:13px;min-height:40px}
+  .rm-box{padding:6px}
+  .rm-box svg{max-height:30vh;margin:0 auto;width:auto;max-width:100%}
+  .rm-cap{display:none}
+  .rm-step{min-height:62vh}
+}
+@media (prefers-reduced-motion:reduce){
+  .rm-svg .l,.rm-svg .cab,.rm-svg .glow,.rm-svg .mark{transition:none!important}
+}
