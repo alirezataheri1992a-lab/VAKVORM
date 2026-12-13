@@ -5,12 +5,12 @@ One professional partner for complete bouw-, renovatie- and maatwerk interieur p
 
 ## Stack
 
-- **Next.js (App Router) + TypeScript**, React Server Components
-- **Custom CSS architecture** (CSS Modules + design tokens) — deliberately no Tailwind/
-  shadcn/component-library visual system
-- Font (Hanken Grotesk, standing in for Söhne) via `next/font`
-- **Sanity** content studio in `/sanity` (see its README to provision)
-- SEO built in: metadata, canonical, sitemap, robots, JSON-LD, breadcrumbs
+- **Next.js (App Router) + TypeScript**, server components, static pages
+- The pages are generated from the design mock in `design/mock` by `node scripts/port-mock.mjs`
+  (HTML to JSX, shared header and footer, the mock's CSS and scripts). Edit the mock, then re-run the port.
+- Hand-written: `src/app/werkgebied/*`, `src/app/not-found.tsx`, `src/app/api/aanvraag` (form endpoint, Resend)
+- Font: Hanken Grotesk from Google Fonts
+- The site is `noindex` while it shows demo content: `SITE_INDEXABLE` in `src/lib/site.ts` and `next.config.mjs`
 
 Brand identity and rules: **[`/docs/brand-identity.md`](docs/brand-identity.md)**.
 Strategy & architecture: **[`/DISCOVERY.md`](DISCOVERY.md)**.
@@ -71,28 +71,25 @@ Putting the site on a real URL, and the branch-per-preview workflow that goes wi
 
 ## Content
 
-The site currently reads typed seed data from `src/lib/*` (so it runs before Sanity is
-provisioned). All project/testimonial surfaces render honest placeholders until real
-content is added — nothing is fabricated. To go live on the CMS, follow
-[`/sanity/README.md`](sanity/README.md).
+The site shows the mock's demo projects, AI photos and labelled example texts (owner's decision,
+2026-12-13). Every demo item is listed in [`/docs/content-status.md`](docs/content-status.md) and
+is replaced as real content arrives.
 
 ## Environment
 
-Copy `.env.example` → `.env.local` and fill in as services are provisioned (Resend for
-the contact form; Sanity for content). See comments in `.env.example`.
+Copy `.env.example` → `.env.local`. RESEND_API_KEY, INQUIRY_FROM and INQUIRY_TO make the intake and
+contact form send email; without them the forms show the phone number and email instead. Set the same variables in Vercel.
 
 ## Project structure
 
 ```
+design/mock/      the design mock (source of the pages), with its own build and Vercel preview
+scripts/port-mock.mjs   mock -> Next.js port
 src/
-  app/            routes (home, bouw, interieur, projecten, werkwijze, over-ons, contact, start-uw-project, legal)
-  components/
-    chrome/       Logo, header, footer, scroll reveal
-    primitives/   SectionMarker (datum line), ProjectMedia, Breadcrumbs, Reveal
-    sections/     ServiceIndex, ContactPanel, ContactForm
-    pages/        DisciplineView (Bouw / Interieur), ServicePageView (service template)
-    seo/          JSON-LD (Organization, LocalBusiness, WebSite, BreadcrumbList)
-  lib/            site settings, services, projects, types, fonts, inquiry action
-sanity/           content studio (config + schemas)
-docs/             brand-identity.md, deploy.md, cms-architecture.md, project-journey.md, …
+  app/            routes (generated pages, werkgebied, 404, api/aanvraag, sitemap, robots)
+  components/site Shell, Header, MobileMenu, Footer, ActionBar (generated), PageParts
+  lib/            site settings, areas (werkgebied), routes
+  styles/         site.css, pages.css (generated from the mock)
+public/           img, vid, js (generated), brand (supplied logo files)
+sanity/           content studio, not connected to the pages at the moment
 ```

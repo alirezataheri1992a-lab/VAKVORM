@@ -1,146 +1,18 @@
-import Link from 'next/link';
+// Generated from design/mock by scripts/port-mock.mjs. Edit the mock and re-run, or edit here and stop re-running.
+import type React from 'react';
 import type { Metadata } from 'next';
-import { journey, tradesYourself, nieuwbouwFaq } from '@/lib/nieuwbouw';
-import { Breadcrumbs } from '@/components/primitives/Breadcrumbs';
-import { NieuwbouwPlan } from '@/components/nieuwbouw/NieuwbouwPlan';
-import { NieuwbouwCompare } from '@/components/nieuwbouw/NieuwbouwCompare';
-import { NieuwbouwJourney } from '@/components/nieuwbouw/NieuwbouwJourney';
-import { ContactPanel } from '@/components/sections/ContactPanel';
-import styles from './nieuwbouw.module.css';
+import Shell from '@/components/site/Shell';
 
 export const metadata: Metadata = {
-  title: 'Nieuwbouwwoning afwerken — van sleutel tot thuis',
-  description:
-    'Kale nieuwbouwwoning? Nederdam Bouw neemt het hele traject over: meekijken met meer- en minderwerk, ontwerp, afbouw, badkamer en keuken, interieur op maat en oplevering. Eén aanspreekpunt.',
-  alternates: { canonical: '/nieuwbouw' },
+  title: { absolute: "Van nieuwbouw tot thuis | Nederdam Bouw & Interieur" },
+  description: "Nieuwbouwhuis gekocht? Nederdam begeleidt u van de optiekeuzes en de oplevering tot de afwerking, het interieur en de verhuizing, ook voor het werk van vakmensen uit ons netwerk.",
+  alternates: { canonical: "/nieuwbouw" },
 };
 
-export const revalidate = 60;
-
-const BUILDER = '/nieuwbouw/traject-samenstellen';
-
-export default function NieuwbouwPage() {
-  const layers = journey.map((s) => ({ layer: s.layer, discipline: s.discipline }));
-
-  // FAQ as structured data — the same questions and answers as on the page
-  const faqLd = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: nieuwbouwFaq.map((f) => ({
-      '@type': 'Question',
-      name: f.q,
-      acceptedAnswer: { '@type': 'Answer', text: f.a },
-    })),
-  };
-
+export default function Page() {
   return (
-    <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
-
-      {/* ---------------------------------------------------------------- opening */}
-      <section className={`on-dark ${styles.open}`}>
-        <div className={`container ${styles.openGrid}`}>
-          <div className={styles.openText}>
-            <Breadcrumbs items={[{ name: 'Nieuwbouw', path: '/nieuwbouw' }]} />
-            <p className={`label ${styles.kicker}`}>Nieuwbouw · afwerken & inrichten</p>
-            <h1 className={`display ${styles.title}`}>Nieuwbouwwoning afwerken. Van sleutel tot thuis.</h1>
-            <p className={`lede ${styles.lede}`}>
-              Een nieuwbouwwoning wordt vaak kaal opgeleverd. Daarna begint het zoeken: een stukadoor,
-              een vloerlegger, een tegelzetter, een keukenmonteur. Nederdam neemt dat hele traject van u
-              over — van de tekening tot de dag dat u erin woont. U kiest zelf wat u bij ons afneemt:
-              één onderdeel, een paar stappen of het hele traject.
-            </p>
-            <div className={styles.actions}>
-              <Link href={BUILDER} className="btn btn--primary">
-                Stel uw traject samen
-                <span className="btn-arrow" aria-hidden="true">
-                  →
-                </span>
-              </Link>
-              <Link href="/start-uw-project?type=nieuwbouw" className={styles.direct}>
-                Of vraag direct een offerte aan
-              </Link>
-            </div>
-          </div>
-          {/* the empty shell the buyer receives — the journey below fills it in */}
-          <div className={styles.openPlan}>
-            <NieuwbouwPlan layers={layers} active={0} />
-            <p className={`label ${styles.openCaption}`}>Zo krijgt u de sleutel</p>
-          </div>
-        </div>
-      </section>
-
-      {/* ---------------------------------------------------------------- the problem */}
-      <section className={`container ${styles.section}`}>
-        <div className={styles.head}>
-          <h2 className="heading">{tradesYourself.length} vakmensen zelf zoeken — of één partij die het regelt.</h2>
-          <p className={styles.headText}>
-            Wie zelf afwerkt, stemt iedere vakman apart af: elk een eigen offerte, eigen planning en
-            eigen telefoonnummer. Zet de schakelaar om en zie het verschil.
-          </p>
-        </div>
-        <NieuwbouwCompare trades={tradesYourself} />
-      </section>
-
-      {/* ---------------------------------------------------------------- the journey */}
-      <section className={`container ${styles.section}`} aria-labelledby="traject">
-        <div className={styles.head}>
-          <h2 id="traject" className="heading">
-            Het traject, stap voor stap
-          </h2>
-          <p className={styles.headText}>
-            Scroll door de stappen: de woning wordt afgewerkt terwijl u leest. Inmeten en oplevering
-            horen bij elk project; al het andere is los te kiezen.
-          </p>
-        </div>
-        <NieuwbouwJourney steps={journey} />
-
-        {/* from reading to choosing: the route builder is its own page */}
-        <div className={styles.next}>
-          <div>
-            <p className="label">Uw traject</p>
-            <h2 className={`heading ${styles.nextTitle}`}>Welke stappen wilt u?</h2>
-          </div>
-          <div className={styles.nextBody}>
-            <p>
-              Kies een startpunt — afbouw, instapklaar of van sleutel tot thuis — en pas het per stap
-              aan. Daarna vraagt u in één keer een offerte aan voor precies die stappen.
-            </p>
-            <Link href={BUILDER} className="btn btn--primary">
-              Stel uw traject samen
-              <span className="btn-arrow" aria-hidden="true">
-                →
-              </span>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* ---------------------------------------------------------------- questions */}
-      <section className={`on-sand ${styles.faq}`}>
-        <div className={`container ${styles.faqGrid}`}>
-          <h2 className="heading">Veelgestelde vragen over nieuwbouw</h2>
-          <div className={styles.faqList}>
-            {nieuwbouwFaq.map((f) => (
-              <details key={f.q} className={styles.faqItem}>
-                <summary>{f.q}</summary>
-                <p>{f.a}</p>
-              </details>
-            ))}
-            <p className={styles.faqMore}>
-              Meer over hoe we elk project aanpakken leest u bij onze{' '}
-              <Link href="/werkwijze">werkwijze</Link>.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <ContactPanel
-        heading="Wanneer krijgt u de sleutel?"
-        body="Stel uw traject samen en vertel ons uw sleuteldatum. Dan plannen we terug vanaf die dag."
-        href={BUILDER}
-        cta="Stel uw traject samen"
-      />
-    </>
+    <Shell className="pg pg--nieuwbouw" nav="nieuwbouw" script="/js/p/nieuwbouw.js">
+      {" "}<section className="ph wrap nb-ph">{" "}<nav className="bc" aria-label="Kruimelpad"><ol><li><a href="/">Home</a></li><li><span aria-current="page">Van nieuwbouw tot thuis</span></li></ol></nav>{" "}<div className="ph-grid">{" "}<div>{" "}<h1>Van nieuwbouw tot thuis</h1>{" "}<p className="lead">Na de koop krijgt u met veel partijen te maken: de ontwikkelaar, installateurs, een keukenzaak, de verhuizer. Wij begeleiden u tot de verhuisdag. Wat we niet zelf doen, laten we doen door vakmensen uit ons netwerk, en daar staan we voor in.</p>{" "}<div className="acts"><a className="btn" href="/start-uw-project">Start uw project</a><a className="tl" href="tel:+31644052905">Bel Pouya: 06 44052905</a></div>{" "}</div>{" "}<div className="ph-media" hidden><figure className="plh" style={{ "--ar": "3/2" } as React.CSSProperties} data-ph="N-01"><span className="plh-in"><span className="code">Foto N-01</span><span className="what">Lege woonkamer in een nieuwbouwhuis vlak na de oplevering: kale wanden, betonvloer, daglicht door een grote pui</span></span></figure></div>{" "}</div>{" "}</section>{" "}<section className="sec sec--alt nb-reg" aria-labelledby="sl-h">{" "}<div className="wrap">{" "}<div className="sec-head sec-head--solo"><h2 className="h2" id="sl-h">Regel dit vóór de sluitingsdatum</h2><p className="lead">Bij de ontwikkelaar is dit goedkoop of gratis, later wordt het duur. Vink af wat al geregeld is en neem de lijst mee naar het volgende gesprek.</p></div>{" "}<ul className="nb-list" id="nb-list">{" "}<li><svg className="nb-sym" viewBox="0 0 64 40" aria-hidden="true"><path className="w" d="M4 36H60"></path><rect className="oak" x="8" y="10" width="26" height="26"></rect><path className="p" d="M46 36V25"></path><rect className="b" x="41" y="17" width="10" height="10"></rect></svg><div className="nb-tx"><label htmlFor="nb-c1">Stopcontacten waar de kasten komen</label><p id="nb-d1">Achter een kast kunt u er niet bij. Op tekening schuiven we ze naar de goede plek.</p></div><input type="checkbox" className="nb-ck" id="nb-c1" aria-describedby="nb-d1" /></li>{" "}<li><svg className="nb-sym" viewBox="0 0 64 40" aria-hidden="true"><path className="w" d="M4 36H60"></path><rect className="tv" x="22" y="6" width="32" height="18"></rect><path className="p" d="M12 36V15H22"></path><rect className="b" x="7" y="27" width="10" height="9"></rect></svg><div className="nb-tx"><label htmlFor="nb-c2">Een lege leiding naar de tv-wand</label><p id="nb-d2">Een lege buis naar een kast of de meterkast, dan lopen er later geen kabels over de muur.</p></div><input type="checkbox" className="nb-ck" id="nb-c2" aria-describedby="nb-d2" /></li>{" "}<li><svg className="nb-sym" viewBox="0 0 64 40" aria-hidden="true"><path className="s" d="M12 4V36M32 4V36M52 4V36"></path><rect className="pl" x="12" y="14" width="40" height="12"></rect><path className="h" d="M18 14L12 20M28 14L16 26M38 14L26 26M48 14L36 26M52 20L46 26"></path><path className="w" d="M4 36H60"></path></svg><div className="nb-tx"><label htmlFor="nb-c3">Versterking in de wand</label><p id="nb-d3">Een zwevend meubel of een tv heeft houvast nodig. In een metal-stud wand moet dat erin voordat de wand dichtgaat.</p></div><input type="checkbox" className="nb-ck" id="nb-c3" aria-describedby="nb-d3" /></li>{" "}<li><svg className="nb-sym" viewBox="0 0 64 40" aria-hidden="true"><path className="s" d="M4 12H60M4 24H60M20 4V36M40 4V36"></path><path className="w" d="M4 36H60"></path><path className="b2" d="M14 36V28M14 28H22M46 36V22"></path><circle className="b" cx="46" cy="20" r="3"></circle><rect className="b" x="22" y="25" width="4" height="6"></rect></svg><div className="nb-tx"><label htmlFor="nb-c4">Badkamer en toilet casco</label><p id="nb-d4">Veel ontwikkelaars leveren ze zonder afwerking, vaak met geld terug. Wij maken ze daarna af.</p></div><input type="checkbox" className="nb-ck" id="nb-c4" aria-describedby="nb-d4" /></li>{" "}<li><svg className="nb-sym" viewBox="0 0 64 40" aria-hidden="true"><path className="w" d="M4 6H60"></path><path className="p" d="M8 10H40"></path><circle className="b" cx="44" cy="12" r="5"></circle><path className="d" d="M44 17V22M37 21L34 25M51 21L54 25"></path></svg><div className="nb-tx"><label htmlFor="nb-c5">Licht in het plafond</label><p id="nb-d5">Lichtpunten in een betonplafond kunnen alleen tijdens de bouw.</p></div><input type="checkbox" className="nb-ck" id="nb-c5" aria-describedby="nb-d5" /></li>{" "}<li><svg className="nb-sym" viewBox="0 0 64 40" aria-hidden="true"><path className="w" d="M4 22H60"></path><path className="s" d="M4 36H60M18 22V18M32 22V18M46 22V18M4 18H60"></path><path className="p" d="M8 29C8 25 14 25 14 29S20 33 20 29 26 25 26 29 32 33 32 29 38 25 38 29 44 33 44 29 50 25 50 29 56 33 56 29"></path></svg><div className="nb-tx"><label htmlFor="nb-c6">Vloer en vloerverwarming</label><p id="nb-d6">De vloer moet bij de vloerverwarming passen. We stemmen de keuze af voordat de dekvloer erin gaat.</p></div><input type="checkbox" className="nb-ck" id="nb-c6" aria-describedby="nb-d6" /></li>{" "}</ul>{" "}<div className="nb-foot"><p className="nb-count" aria-live="polite"><span id="nb-n">0</span>{" van 6 geregeld"}</p><button type="button" className="nb-print" id="nb-print">Print de lijst</button></div>{" "}</div>{" "}</section>{" "}<section className="sec wrap rm" aria-labelledby="rm-h">{" "}<div className="sec-head"><h2 className="h2" id="rm-h">Waar staat u nu?</h2><p className="lead">Van kale woning tot verhuisdag in vijf fases. De tekening loopt mee.</p></div>{" "}<div className="rm-in">{" "}<figure className="rm-fig" id="rm-fig" data-p="1">{" "}<ol className="rm-rail" aria-label="Fases"><li><a href="#rm-1" aria-current="step">Koop</a></li><li><a href="#rm-2">Bouw</a></li><li><a href="#rm-3">Oplevering</a></li><li><a href="#rm-4">Afwerken</a></li><li><a href="#rm-5">Verhuizen</a></li></ol>{" "}<div className="rm-box"><svg className="rm-svg" viewBox="0 0 640 470" role="img" aria-labelledby="rm-t"><title id="rm-t">Tekening van een woonkamer die per fase verder af is</title>{" "}<g className="l l3"><rect x="41" y="61" width="558" height="358" className="plaster" opacity="1"></rect></g>{" "}<g className="l l2"><path d="M70,62 V418" className="stud"></path><path d="M100,62 V418" className="stud"></path><path d="M130,62 V418" className="stud"></path><path d="M160,62 V418" className="stud"></path><path d="M190,62 V418" className="stud"></path><path d="M220,62 V418" className="stud"></path><path d="M250,62 V418" className="stud"></path><path d="M280,62 V418" className="stud"></path><path d="M310,62 V418" className="stud"></path><path d="M340,62 V418" className="stud"></path>{" "}<path d="M200,418 V250 M120,418 V380 M300,418 V380 M200,250 V62 M220,62 V40" className="pipe"></path>{" "}<path d="M220,62 H470" className="pipe"></path>{" "}<rect x="113" y="372" width="14" height="14" className="box"></rect><rect x="293" y="372" width="14" height="14" className="box"></rect><rect x="193" y="243" width="14" height="14" className="box"></rect><circle cx="470" cy="66" r="7" className="box"></circle>{" "}</g>{" "}{" "}<path d="M40,60 H600 M40,60 V420 M600,60 V420 M20,420 H620" className="base"></path>{" "}<rect x="390" y="120" width="170" height="300" className="base" fill="var(--paper)"></rect><path d="M475,120 V420" className="base" strokeWidth="1.2"></path>{" "}<g className="l l1">{" "}<path d="M40,36 H600 M40,30 V42 M600,30 V42 M390,106 H560 M390,100 V112 M560,100 V112 M18,60 V420 M12,60 H24 M12,420 H24" className="dim"></path>{" "}<text x="320" y="28" textAnchor="middle" className="dimt">5,40 m</text><text x="475" y="98" textAnchor="middle" className="dimt">2,10 m</text>{" "}<text x="0" y="0" className="dimt" textAnchor="middle" transform="translate(12,240) rotate(-90)">2,60 m</text>{" "}</g>{" "}<g className="l l3">{" "}<g className="mark"><circle cx="560" cy="120" r="11"></circle><text x="560" y="124">1</text></g>{" "}<g className="mark"><circle cx="110" cy="200" r="11"></circle><text x="110" y="204">2</text></g>{" "}<g className="mark"><circle cx="300" cy="420" r="11"></circle><text x="300" y="424">3</text></g>{" "}</g>{" "}<g className="l l4"><g className="cab">{" "}<rect x="60" y="130" width="290" height="290" className="oak"></rect>{" "}<path d="M132,130 V420 M278,130 V420 M60,250 H132 M278,250 H350 M60,330 H350" className="oakl"></path>{" "}<rect x="150" y="262" width="110" height="62" className="tv"></rect>{" "}<path d="M40,412 H600" className="oakl"></path>{" "}</g></g>{" "}<g className="l l5">{" "}<path d="M470,62 V150" className="base" strokeWidth="1"></path>{" "}<circle cx="470" cy="176" r="70" className="glow"></circle>{" "}<path d="M452,150 H488 L500,172 H440 Z" className="thing"></path>{" "}<rect x="404" y="350" width="70" height="70" className="thing"></rect><rect x="420" y="300" width="54" height="50" className="thing"></rect><rect x="484" y="370" width="56" height="50" className="thing"></rect>{" "}<path d="M404,372 H474 M420,318 H474 M484,388 H540" stroke="var(--stone)" strokeWidth="1.2"></path>{" "}<path d="M566,420 L570,388 H592 L596,420 Z" className="thing"></path>{" "}<path d="M581,388 C570,360 560,350 556,334 C570,340 580,354 581,388 M581,388 C590,360 600,352 608,340 C604,358 594,372 581,388 M581,388 C580,362 584,346 590,326" className="leaf"></path>{" "}</g>{" "}</svg></div>{" "}<figcaption className="rm-cap" id="rm-cap">Op tekening: de maten van de kamer en de pui.</figcaption>{" "}</figure>{" "}<ol className="rm-steps">{" "}<li className="rm-step" id="rm-1" data-p="1" data-cap="Op tekening: de maten van de kamer en de pui."><p className="k">1 van 5 · Koop</p><h3>Optiekeuzes voor de sluitingsdatum</h3><p className="now">Na de sluitingsdatum voor meer- en minderwerk wordt elke wijziging lastiger en duurder.</p><dl><div><dt>Nederdam</dt><dd>We kijken mee op de plattegrond en de optielijst: welke opties neemt u bij de ontwikkelaar, en wat laat u beter later bij ons doen?</dd></div><div><dt>Ons netwerk</dt><dd>Een installateur kijkt mee als er extra werk nodig is, zoals een aansluiting voor een warmtepompboiler of extra groepen in de meterkast.</dd></div></dl></li>{" "}<li className="rm-step" id="rm-2" data-p="2" data-cap="In de wand: leidingen, dozen en het lichtpunt in het plafond."><p className="k">2 van 5 · Bouw</p><h3>Voorbereiden tijdens de bouw</h3><p className="now">Op een kijkdag meten we na of de maten op de tekening kloppen met wat er staat.</p><dl><div><dt>Nederdam</dt><dd>We ontwerpen de badkamer, de keuken en de kasten op de bouwtekening, en de werkplaats in Barneveld begint al aan uw interieur.</dd></div><div><dt>Ons netwerk</dt><dd>U kiest nu de vloer, en de raambekleding als u die via ons regelt, zodat de vakmensen op tijd kunnen plannen.</dd></div></dl></li>{" "}<li className="rm-step" id="rm-3" data-p="3" data-cap="De opleverpunten, genummerd op de wand en bij de pui."><p className="k">3 van 5 · Oplevering</p><h3>Meelopen bij de oplevering</h3><p className="now">U mag een deskundige meenemen naar de oplevering. Dat kunnen wij zijn.</p><dl><div><dt>Nederdam</dt><dd>We kijken als de bouwer die daarna verdergaat: zijn de wanden vlak genoeg voor stucwerk, sluiten de kozijnen goed aan, zitten de stopcontacten waar de kasten komen? De punten zetten we samen op de opleverlijst, want wat daar niet op staat, is later moeilijker te claimen.</dd></div><div><dt>Ons netwerk</dt><dd>Wilt u de installaties laten nakijken, dan komt daar een vakman uit ons netwerk voor mee.</dd></div></dl></li>{" "}<li className="rm-step" id="rm-4" data-p="4" data-cap="De eiken kastenwand uit de werkplaats in Barneveld."><p className="k">4 van 5 · Afwerken</p><h3>Afwerken na de sleutel</h3><p className="now">Dit is de drukste fase, en bij ons staat die in één planning.</p><dl><div><dt>Nederdam</dt><dd>Wanden en plafonds, badkamer en toilet, de keuken en de kasten uit onze werkplaats. Die begon al tijdens de bouw, dus de kasten hangen er kort na het stucwerk.</dd></div><div><dt>Ons netwerk</dt><dd>De vloer, de raambekleding en schilder- of installatiewerk dat een specialist vraagt. U spreekt alleen ons, ook over hun werk.</dd></div></dl></li>{" "}<li className="rm-step" id="rm-5" data-p="5" data-cap="Dozen bij de pui, de lamp aan."><p className="k">5 van 5 · Verhuizen</p><h3>Verhuizen naar een huis dat af is</h3><p className="now">We plannen de verhuisdatum pas als we weten wanneer het werk klaar is.</p><dl><div><dt>Nederdam</dt><dd>We lopen het werk samen met u na, ruimen op en maken schoon. Meubels op maat uit onze werkplaats staan er dan al.</dd></div><div><dt>Ons netwerk</dt><dd>De verhuizers en losse meubels, gepland op de dag dat het huis klaar is.</dd></div></dl></li>{" "}</ol>{" "}</div>{" "}</section>{" "}<section className="faq sec" aria-labelledby="fq-h">{" "}<div className="wrap faq-in">{" "}<div className="faq-side"><h2 className="h2" id="fq-h">Vragen over nieuwbouw</h2></div>{" "}<div className="faq-list">{" "}<details className="qa"><summary>Wanneer kan ik het beste contact opnemen?<svg className="pm" viewBox="0 0 16 16" aria-hidden="true"><path className="h" d="M1 8h14"></path><path className="v" d="M8 1v14"></path></svg></summary><p>Zo vroeg mogelijk, liefst voor de sluitingsdatum van het meer- en minderwerk. Dan regelen we stopcontacten, leidingen en de badkamer nog via de ontwikkelaar. Later instappen kan ook, bijvoorbeeld net voor de oplevering.</p></details>{" "}<details className="qa"><summary>Wie is verantwoordelijk voor het werk van uw netwerk?<svg className="pm" viewBox="0 0 16 16" aria-hidden="true"><path className="h" d="M1 8h14"></path><path className="v" d="M8 1v14"></path></svg></summary><p>Wij. De vakmensen werken in onze planning en onder onze afspraken. Gaat er iets mis, dan belt u ons en lossen wij het op.</p></details>{" "}<details className="qa"><summary>Wat als de opleverdatum verschuift?<svg className="pm" viewBox="0 0 16 16" aria-hidden="true"><path className="h" d="M1 8h14"></path><path className="v" d="M8 1v14"></path></svg></summary><p>Dat gebeurt bij nieuwbouw vaak. Wij schuiven de planning mee, ook die van ons netwerk en de verhuizers.</p></details>{" "}<details className="qa"><summary>Moet ik alles bij jullie laten doen?<svg className="pm" viewBox="0 0 16 16" aria-hidden="true"><path className="h" d="M1 8h14"></path><path className="v" d="M8 1v14"></path></svg></summary><p>Nee. U kiest per fase wat u ons geeft, van alleen advies over de opties tot het hele traject.</p></details>{" "}</div>{" "}</div>{" "}</section>{" "}<section className="endcta" aria-labelledby="end-h"><div className="wrap endcta-in"><div><h2 className="h2" id="end-h">Nieuwbouwhuis gekocht?</h2><p>Vertel ons wanneer uw huis wordt opgeleverd. Binnen 3 werkdagen belt of mailt Pouya u voor een vrijblijvend gesprek.</p></div><div className="acts"><a className="btn" href="/start-uw-project">Start uw project</a><p className="pg-tel">Of bel Pouya direct<a href="tel:+31644052905">06 44052905</a></p></div></div></section>{" "}{" "}{" "}
+    </Shell>
   );
 }

@@ -1,7 +1,0 @@
-/* The logo files carry their own clear space inside the viewBox; the component only
-   sizes them. Callers give the lockup room around it — never a tight box. */
-.logo {
-  display: block;
-  flex: none;
-  user-select: none;
-}

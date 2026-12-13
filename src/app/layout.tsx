@@ -1,61 +1,35 @@
 import type { Metadata, Viewport } from 'next';
-import { sans, serif } from '@/lib/fonts';
-import { getSiteSettings, getServiceGroups } from '@/lib/content';
-import { SiteHeader } from '@/components/chrome/SiteHeader';
-import { SiteFooter } from '@/components/chrome/SiteFooter';
-import { ScrollReveal } from '@/components/chrome/ScrollReveal';
-import './globals.css';
+import { site, SITE_INDEXABLE } from '@/lib/site';
+import '@/styles/site.css';
+import '@/styles/pages.css';
 
-export async function generateMetadata(): Promise<Metadata> {
-  const site = await getSiteSettings();
-  return {
-    metadataBase: new URL(site.baseUrl),
-    title: {
-      default: `Aannemer Utrecht, Rotterdam & Amsterdam | ${site.name}`,
-      template: `%s — ${site.name}`,
-    },
-    description:
-      'Verbouw, renovatie, badkamers, aanbouw en maatwerk interieur uit eigen werkplaats. In Utrecht, Rotterdam, Amsterdam en heel Nederland. Vraag een offerte aan.',
-    applicationName: site.name,
-    authors: [{ name: site.name }],
-    openGraph: {
-      type: 'website',
-      locale: 'nl_NL',
-      siteName: site.name,
-      title: `${site.name} — ${site.descriptor}`,
-      description:
-        'Verbouw, renovatie en maatwerk interieur in Utrecht, Rotterdam, Amsterdam en heel Nederland.',
-      url: site.baseUrl,
-    },
-    robots: { index: true, follow: true },
-    alternates: { canonical: '/' },
-  };
-}
+export const metadata: Metadata = {
+  metadataBase: new URL(site.baseUrl),
+  title: { default: 'Nederdam Bouw & Interieur', template: '%s | Nederdam Bouw & Interieur' },
+  applicationName: 'Nederdam Bouw & Interieur',
+  openGraph: { type: 'website', locale: 'nl_NL', siteName: 'Nederdam Bouw & Interieur', url: site.baseUrl },
+  // The site still shows demo content (see docs/content-status.md), so search engines stay out until it is replaced.
+  robots: SITE_INDEXABLE ? { index: true, follow: true } : { index: false, follow: false },
+};
 
 export const viewport: Viewport = {
-  themeColor: '#0e0e0e',
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: '#F4F0E8',
   colorScheme: 'light',
 };
 
-export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const [site, groups] = await Promise.all([getSiteSettings(), getServiceGroups()]);
-
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="nl" className={`${sans.variable} ${serif.variable}`}>
-      <body>
-        <a href="#main" className="visually-hidden">
-          Naar hoofdinhoud
-        </a>
-        <SiteHeader
-          settings={site}
-          bouwServices={groups.bouw}
-          interieurService={groups.interieurHub}
-          interieurSubServices={groups.interieurSubs}
-        />
-        <main id="main">{children}</main>
-        <ScrollReveal />
-        <SiteFooter />
-      </body>
+    <html lang="nl">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" />
+      </head>
+      <body>{children}</body>
     </html>
   );
 }

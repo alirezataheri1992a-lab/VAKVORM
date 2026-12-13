@@ -1,111 +1,18 @@
+// Generated from design/mock by scripts/port-mock.mjs. Edit the mock and re-run, or edit here and stop re-running.
+import type React from 'react';
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import { Breadcrumbs } from '@/components/primitives/Breadcrumbs';
-import { SectionMarker } from '@/components/primitives/SectionMarker';
-import { ProjectMedia } from '@/components/primitives/ProjectMedia';
-import { ContactPanel } from '@/components/sections/ContactPanel';
-import styles from './over.module.css';
+import Shell from '@/components/site/Shell';
 
 export const metadata: Metadata = {
-  title: 'Over ons',
-  description:
-    'Nederdam Bouw is één professionele partij voor bouw, renovatie en maatwerk interieurbouw in Utrecht, Rotterdam, Amsterdam en heel Nederland. Over de naam, de filosofie en de manier van werken.',
-  alternates: { canonical: '/over-ons' },
+  title: { absolute: "Over ons | Nederdam Bouw & Interieur" },
+  description: "Pouya Ghasemi werkt al 23 jaar in het vak, leidt elk project van Nederdam en staat zelf op de bouw. Over hem, de bouwploeg en de werkplaats in Barneveld.",
+  alternates: { canonical: "/over-ons" },
 };
 
-export const revalidate = 60;
-
-export default async function OverPage() {
+export default function Page() {
   return (
-    <>
-      <section className={`container ${styles.open}`}>
-        <Breadcrumbs items={[{ name: 'Over ons', path: '/over-ons' }]} />
-        <div className={`grid12 ${styles.openGrid}`}>
-          <h1 className={`display ${styles.title}`}>Eén partij die het hele project draagt.</h1>
-          <p className={`lede ${styles.lede}`}>
-            Nederdam Bouw bundelt bouw, renovatie en maatwerk interieurbouw onder één naam en één
-            verantwoordelijkheid — in Utrecht, Rotterdam, Amsterdam en de rest van Nederland.
-          </p>
-        </div>
-      </section>
-
-      <section className={styles.heroSec}>
-        <ProjectMedia
-          media={{ alt: 'Nederdam Bouw aan het werk', ratio: '21:9', slot: 'Werkplaats — team' }}
-          tone="linen"
-          drawing="joinery"
-          priority
-          sizes="100vw"
-        />
-      </section>
-
-      <section className={`container ${styles.story}`}>
-        <div className="grid12">
-          <div className={styles.storyMark}>
-            <SectionMarker label="De gedachte" />
-          </div>
-          <div className={styles.storyBody}>
-            <p className={`heading ${styles.storyLead}`}>
-              De meeste verbouwingen lopen vast op afstemming: veel partijen, weinig regie. Nederdam
-              draait dat om.
-            </p>
-            <p className="body">
-              Wij organiseren en realiseren complete projecten met eigen vakmensen en een vast netwerk
-              van specialisten. De klant heeft één aanspreekpunt en één partij die verantwoordelijk is —
-              van planning en coördinatie tot de laatste afwerking.
-            </p>
-            <p className="body">
-              Nederdam Bouw is de nieuwe naam waaronder dit werk wordt voortgezet. Dezelfde vakmensen,
-              een scherpere focus: bouw én interieur, professioneel op elkaar afgestemd.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* the two disciplines, as two columns on one hairline */}
-      <section className={`container ${styles.disciplines}`}>
-        <div className={styles.discGrid}>
-          <Link href="/bouw" className={styles.disc} data-pillar="bouw">
-            <span className={`label ${styles.discMark}`}>01 · Bouw</span>
-            <span className={`heading ${styles.discTitle}`}>Bouwen aan wat blijft.</span>
-            <span className={styles.discText}>
-              Renovaties, verbouwingen, badkamers, aan- en uitbouw, opbouw en stucwerk.
-            </span>
-            <span className="textlink">Naar Bouw</span>
-          </Link>
-          <Link href="/interieur" className={styles.disc} data-pillar="interieur">
-            <span className={`label ${styles.discMark}`}>02 · Interieur</span>
-            <span className={`heading ${styles.discTitle}`}>Ruimte, tot in het detail gemaakt.</span>
-            <span className={styles.discText}>
-              Maatwerkkasten, wandmeubels en complete interieurs, in eigen beheer gemaakt.
-            </span>
-            <span className="textlink">Naar Interieur</span>
-          </Link>
-        </div>
-      </section>
-
-      <section className={`on-stone ${styles.values}`}>
-        <div className="container">
-          <div className="grid12">
-            <h2 className={`heading ${styles.valuesTitle}`}>Waar wij voor staan.</h2>
-            <ul className={styles.valuesList}>
-              {[
-                ['Eén aanspreekpunt', 'Geen los verzameld team dat u zelf moet aansturen — één partij, één contact.'],
-                ['Vakmanschap', 'Eigen vakmensen en een vast netwerk van specialisten, per project op maat samengesteld.'],
-                ['Verantwoordelijk tot oplevering', 'Wij bewaken kwaliteit, planning en afwerking tot het project echt klaar is.'],
-              ].map(([t, d], i) => (
-                <li key={t} className={styles.value}>
-                  <span className={`label ${styles.valueNum}`}>{String(i + 1).padStart(2, '0')}</span>
-                  <span className={`title ${styles.valueTitle}`}>{t}</span>
-                  <span className={styles.valueText}>{d}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <ContactPanel heading="Zullen we kennismaken?" />
-    </>
+    <Shell className="pg pg--over-ons" nav="over-ons" script="/js/p/over-ons.js">
+      {" "}<style dangerouslySetInnerHTML={{ __html: "\n.pg--over-ons .me{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px 72px;align-items:start}\n.pg--over-ons .me .pic{position:sticky;top:calc(var(--hd) + 32px)}\n.pg--over-ons .me .txt{max-width:62ch}\n.pg--over-ons .me .h2{margin:0 0 24px}\n.pg--over-ons .me .txt p{margin:0;color:var(--ink)}\n.pg--over-ons .me .txt p + p{margin-top:1.1em}\n.pg--over-ons .vk-h{margin:0 0 clamp(28px,3vw,40px)}\n.pg--over-ons .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 48px}\n.pg--over-ons .duo h3{margin:20px 0 0;font:500 24px/1.25 var(--sans);letter-spacing:-.01em}\n.pg--over-ons .duo p{margin:10px 0 0;color:var(--ink-2);max-width:34em}\n.pg--over-ons .duo-nw{margin:clamp(32px,3.4vw,48px) 0 0;font-size:19px;line-height:1.45;color:var(--ink);max-width:40em}\n@media (max-width:900px){\n  .pg--over-ons .me{grid-template-columns:minmax(0,1fr)}\n  .pg--over-ons .me .pic{position:relative;top:auto;max-width:420px}\n  .pg--over-ons .duo{grid-template-columns:minmax(0,1fr)}\n}\n" }} />{" "}<section className="ph wrap" aria-labelledby="ph-h">{" "}<nav className="bc" aria-label="Kruimelpad"><ol><li><a href="/">Home</a></li><li><span aria-current="page">Over ons</span></li></ol></nav>{" "}<h1 id="ph-h">Wie er bij u aan het werk is</h1>{" "}<p className="lead">Nederdam is een bouwbedrijf met een eigen werkplaats in Barneveld.</p>{" "}<div className="acts"><a className="btn" href="/start-uw-project">Start uw project</a><a className="tl" href="tel:+31644052905">Bel Pouya: 06 44052905</a></div>{" "}</section>{" "}<section className="sec sec--alt" aria-labelledby="me-h">{" "}<div className="wrap me">{" "}<figure className="pic" style={{ "--ar": "4/5" } as React.CSSProperties} data-ph="O-01"><img src="/img/team/pouya-800.webp" alt="Pouya Ghasemi" loading="lazy" decoding="async" /></figure>{" "}<div className="txt">{" "}<h2 className="h2" id="me-h">Ik ben Pouya Ghasemi</h2>{" "}<p>Wie gaat verbouwen, kent het zoeken naar een aannemer, zeker nu iedereen in de bouw een volle agenda heeft. U belt er een paar, en als er al één komt kijken, wacht u weken op de offerte. Is het dan eindelijk rond, dan geeft u de sleutel van uw huis aan mensen die u nauwelijks kent, en hoopt u maar dat het goed komt.</p>{" "}<p>Ik werk al 23 jaar in het vak. In die tijd heb ik veel verbouwingen zien vastlopen, en bijna nooit op het vakwerk zelf. Het gaat mis tussen twee bedrijven in. De aannemer is klaar, maar de kasten komen pas weken later. De stukadoor wacht op de installateur. En de klant belt rond om uit te zoeken wie er nu verantwoordelijk is.</p>{" "}<p>Met Nederdam doe ik dat anders. Bouw en werkplaats werken bij ons in één planning. Terwijl wij bij u slopen en bouwen, maken mijn mensen in Barneveld de kasten al. Als de stukadoor klaar is, kunnen ze erin.</p>{" "}<p>Het eerste gesprek voer ik zelf, bij u thuis. Ik wil zien hoe u woont: waar de zon binnenkomt, waar de leidingen lopen, welke muur dragend is en waar de jassen terechtkomen. Daarna meet ik op. Vaak komt er uit dat gesprek iets anders dan u vooraf dacht. Soms past de keuken beter op een andere plek, of geeft een goede kastenwand meer ruimte dan een extra kamer.</p>{" "}<p>Wat we niet zelf doen, laat ik doen door vakmensen uit mijn eigen netwerk: installateurs, vloerenleggers, en bij nieuwbouw ook de verhuizers. Ik weet wat ze kunnen en hoe ze werken. Ze werken in onze planning, en gaat er iets mis, dan los ik het op. U hoeft daar niemand voor te bellen.</p>{" "}<p>Ik leid elk project zelf en sta er ook zelf op. Dat is een keuze. Op de bouw zie je dingen die op tekening niet te zien zijn: een balk die anders ligt, een muur die uit het lood staat. Dan wil ik erbij zijn om te beslissen, en u meteen vertellen wat het betekent. Als u belt, weet ik hoe het er die dag bij u voor staat, want ik was erbij.</p>{" "}<p>Van mij krijgt u een offerte waarin per onderdeel staat wat het kost. Wat al vastligt, krijgt een vaste prijs. Voor wat u nog moet kiezen, zoals tegels of fronten, rekenen we met een stelpost, zodat u weet waar de ruimte zit. Tijdens het werk hoort u elke week wat er gedaan is en wat er komt. Zit er iets tegen, zoals een vergunning die langer duurt, dan hoort u dat van mij voordat het een probleem wordt.</p>{" "}<p>Bij de oplevering lopen we samen door het huis. Wat nog niet goed is, komt op een lijst, en die werken we af. Pas dan ben ik klaar.</p>{" "}<p>{"Twijfelt u of uw plan kan? Bel me gerust op "}<a className="nb" href="tel:+31644052905">06 44052905</a>. Ik kom graag kijken.</p>{" "}</div>{" "}</div>{" "}</section>{" "}<section className="sec wrap" aria-labelledby="vk-h">{" "}<h2 className="h2 vk-h" id="vk-h">Twee vakken onder één dak</h2>{" "}<div className="duo">{" "}<div>{" "}<figure className="pic" style={{ "--ar": "3/2" } as React.CSSProperties} data-ph="O-03"><img src="/img/opt/vak-bouw-1536.webp" alt="Een aanbouw in de afbouwfase, met een open pui naar de tuin" loading="lazy" decoding="async" /></figure>{" "}<h3 className="vk-hd">Nederdam Bouw<img className="vk-mk" src="/img/brand/nederdam-mark-bronze.svg" alt="" width="120" height="105" /></h3>{" "}<p>Timmerlieden die bij u op locatie slopen, stempelen, wanden zetten, kozijnen plaatsen en afbouwen.</p>{" "}</div>{" "}<div>{" "}<figure className="pic" style={{ "--ar": "3/2" } as React.CSSProperties} data-ph="O-04"><img src="/img/opt/int-frees-800.webp" alt="In de werkplaats wordt een eiken rand gefreesd" loading="lazy" decoding="async" /></figure>{" "}<h3 className="vk-hd">Nederdam Interieur<img className="vk-mk" src="/img/brand/nederdam-mark-olive.svg" alt="" width="120" height="105" /></h3>{" "}<p>In onze werkplaats in Barneveld maken we maatwerkkasten, wandmeubels en complete interieurs, van de tekening tot de laatste laklaag. Wie de kasten maakt, plaatst ze ook bij u.</p>{" "}</div>{" "}</div>{" "}<p className="duo-nw">Installatie, vloeren en verhuizen doen vaste vakmensen uit ons netwerk.</p>{" "}</section>{" "}<section className="sec wrap" aria-labelledby="mr-h">{" "}<h2 className="h2" id="mr-h" style={{ "marginBottom": "28px" } as React.CSSProperties}>Verder lezen</h2>{" "}<ul className="go" style={{ "--n": "3" } as React.CSSProperties}>{" "}<li><a href="/werkwijze"><span className="t">Werkwijze</span><span className="d">Hoe een project verloopt, fase voor fase</span><svg viewBox="0 0 22 12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.5"></path></svg></a></li>{" "}<li><a href="/projecten"><span className="t">Projecten</span><span className="d">Verbouwingen en interieurs van Nederdam</span><svg viewBox="0 0 22 12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.5"></path></svg></a></li>{" "}<li><a href="/contact"><span className="t">Contact</span><span className="d">Bellen of mailen met Nederdam</span><svg viewBox="0 0 22 12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.5"></path></svg></a></li>{" "}</ul>{" "}</section>{" "}<section className="endcta" aria-labelledby="end-h"><div className="wrap endcta-in"><div><h2 className="h2" id="end-h">Maak kennis met Pouya</h2><p>Vertel in drie korte vragen wat u van plan bent. Binnen 3 werkdagen belt of mailt hij u voor een vrijblijvend gesprek.</p></div><div className="acts"><a className="btn" href="/start-uw-project">Start uw project</a><p className="pg-tel">Of bel Pouya direct<a href="tel:+31644052905">06 44052905</a></p></div></div></section>{" "}
+    </Shell>
   );
 }

@@ -1,122 +1,18 @@
+// Generated from design/mock by scripts/port-mock.mjs. Edit the mock and re-run, or edit here and stop re-running.
+import type React from 'react';
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import { Breadcrumbs } from '@/components/primitives/Breadcrumbs';
-import { ProjectMedia } from '@/components/primitives/ProjectMedia';
-import { ContactPanel } from '@/components/sections/ContactPanel';
-import styles from './werkwijze.module.css';
+import Shell from '@/components/site/Shell';
 
 export const metadata: Metadata = {
-  title: 'Werkwijze — van ontwerp en vergunning tot oplevering',
-  description:
-    'Zo werkt Nederdam Bouw: advies en ontwerp, de vergunning waar nodig, één planning, uitvoering door eigen vakmensen en een vast netwerk, en oplevering met garantie.',
-  alternates: { canonical: '/werkwijze' },
+  title: { absolute: "Werkwijze | Nederdam Bouw & Interieur" },
+  description: "Zo verloopt een project bij Nederdam: inmeten, ontwerp, bouwen en de werkplaats tegelijk, en samen nalopen bij de oplevering. Met één aanspreekpunt en elke week een update.",
+  alternates: { canonical: "/werkwijze" },
 };
 
-// The method for every project — the one place the process is described. The homepage and
-// the other pages link here instead of repeating it; the nieuwbouw page tells the buyer's
-// own journey (see src/lib/nieuwbouw.ts), not this method again.
-const steps = [
-  {
-    n: '01',
-    title: 'Advies & ontwerp',
-    text: 'We bespreken uw plannen en wensen en werken ze uit tot een ontwerp: indeling, materialen, kleuren en maatwerk. Zo weet u vooraf precies hoe het wordt.',
-    slot: 'Ontwerp',
-    ratio: '4:5' as const,
-  },
-  {
-    n: '02',
-    title: 'Vergunning, waar nodig',
-    text: 'Is voor uw plan een vergunning nodig, bijvoorbeeld voor een uitbouw, dan verzorgen wij de aanvraag. U hoeft zelf niets uit te zoeken.',
-    slot: 'Vergunning',
-    ratio: '3:2' as const,
-  },
-  {
-    n: '03',
-    title: 'Voorbereiding & planning',
-    text: 'We meten in, bestellen de materialen en maken één planning voor alle vakmensen. U ontvangt een heldere offerte; alles is vooraf afgestemd.',
-    slot: 'Voorbereiding',
-    ratio: '4:5' as const,
-  },
-  {
-    n: '04',
-    title: 'Uitvoering',
-    text: 'Onze eigen vakmensen en ons vaste netwerk van specialisten — zoals vloerleggers en behangers — voeren het werk uit. Eén aanspreekpunt houdt kwaliteit, planning en communicatie in de hand.',
-    slot: 'Uitvoering',
-    ratio: '3:2' as const,
-  },
-  {
-    n: '05',
-    title: 'Oplevering & garantie',
-    text: 'We controleren het werk, werken de details af en leveren netjes op — met garantie op ons werk. Pas als het klopt, is het klaar.',
-    slot: 'Oplevering',
-    ratio: '4:5' as const,
-  },
-];
-
-export const revalidate = 60;
-
-export default async function WerkwijzePage() {
+export default function Page() {
   return (
-    <>
-      <section className={`container ${styles.open}`}>
-        <Breadcrumbs items={[{ name: 'Werkwijze', path: '/werkwijze' }]} />
-        <div className={`grid12 ${styles.openGrid}`}>
-          <h1 className={`display ${styles.title}`}>Van ontwerp tot oplevering. U heeft er geen omkijken naar.</h1>
-          <p className={`lede ${styles.lede}`}>
-            Eén partij regelt het hele traject: het ontwerp, de vergunning, de planning, alle vakmensen
-            en de oplevering. U heeft één aanspreekpunt en hoeft niet zelf losse partijen aan te sturen.
-          </p>
-        </div>
-      </section>
-
-      {/* the sequence: a numbered column of text; images alternate sides and sizes */}
-      <section className={`container ${styles.steps}`}>
-        <ol className={styles.list}>
-          {steps.map((s, i) => (
-            <li key={s.n} className={styles.step} data-flip={i % 2 === 1}>
-              <div className={styles.stepText}>
-                <span className={`label ${styles.stepNum}`}>{s.n}</span>
-                <h2 className={`heading ${styles.stepTitle}`}>{s.title}</h2>
-                <p className={styles.stepBody}>{s.text}</p>
-              </div>
-              <ProjectMedia
-                className={styles.stepMedia}
-                media={{ alt: `${s.title} — beeld volgt`, ratio: s.ratio, slot: s.slot }}
-                tone={i % 2 === 1 ? 'linen' : 'stone'}
-                sizes="(max-width: 900px) 100vw, 40vw"
-              />
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      {/* the nieuwbouw buyer's journey lives on its own page — link, don't repeat */}
-      <section className={`container ${styles.nieuwbouw}`}>
-        <div className={styles.nieuwbouwInner}>
-          <div>
-            <p className={`label ${styles.nieuwbouwKicker}`}>Nieuwbouw</p>
-            <h2 className="heading">Net de sleutel van uw nieuwbouwwoning?</h2>
-          </div>
-          <p className={styles.nieuwbouwText}>
-            Bekijk stap voor stap hoe we een kale woning afwerken en inrichten — van de tekening tot de
-            dag dat u erin woont.
-          </p>
-          <Link href="/nieuwbouw" className="textlink">
-            Van sleutel tot thuis
-          </Link>
-        </div>
-      </section>
-
-      <section className={`on-taupe ${styles.closing}`}>
-        <div className="container">
-          <p className={`display ${styles.closingText}`}>
-            Rust, overzicht en één verantwoordelijke partij.
-          </p>
-          <p className={styles.closingNote}>In Utrecht, Rotterdam, Amsterdam en heel Nederland.</p>
-        </div>
-      </section>
-
-      <ContactPanel />
-    </>
+    <Shell className="pg pg--werkwijze" nav="werkwijze" script="/js/p/werkwijze.js">
+      {" "}<style dangerouslySetInnerHTML={{ __html: "\n.pg--werkwijze .fz-k,.pg--werkwijze .fz > li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,4fr);column-gap:clamp(24px,3vw,48px)}\n.pg--werkwijze .fz-k{font-size:15px;font-weight:600;line-height:1.3;color:var(--ink)}\n.pg--werkwijze .fz-k span{padding:16px 0 14px}\n.pg--werkwijze .fz-k span:last-child,.pg--werkwijze .fz .u{background:var(--paper);padding-left:clamp(20px,2vw,28px);padding-right:clamp(20px,2vw,28px)}\n.pg--werkwijze .fz-k span:first-child{grid-column:2}\n.pg--werkwijze .fz{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}\n.pg--werkwijze .fz > li{border-bottom:1px solid var(--line)}\n.pg--werkwijze .fz > li > *{padding-top:22px;padding-bottom:24px}\n.pg--werkwijze .fz h3{margin:0;font:500 20px/1.35 var(--sans);letter-spacing:-.01em;text-wrap:balance}\n.pg--werkwijze .fz p{margin:0;color:var(--ink);max-width:40em}\n.pg--werkwijze .fz .u--niets{color:var(--ink-2)}\n.pg--werkwijze .fz > li.dm .u{background:color-mix(in srgb,var(--stone) 45%,var(--paper))}\n.pg--werkwijze .fz .u strong{font-weight:600}\n.pg--werkwijze .fz .lb{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}\n.pg--werkwijze .ph-wb{align-self:start}\n.pg--werkwijze .ph-wb .wbx{margin-top:0}\n.pg--werkwijze .of .prose{max-width:none}\n.pg--werkwijze .of table{margin-top:0}\n.pg--werkwijze .of caption{caption-side:top;text-align:left;padding-bottom:12px;font-size:15px;color:var(--ink-2)}\n.pg--werkwijze .of td:last-child{white-space:nowrap}\n.pg--werkwijze .fz-h{margin:0 0 clamp(28px,3vw,40px)}\n@media (max-width:900px){\n  .pg--werkwijze .fz-k{display:none}\n  .pg--werkwijze .fz > li{grid-template-columns:minmax(0,1fr);padding:22px 0 24px}\n  .pg--werkwijze .fz > li > *{padding-top:0;padding-bottom:0}\n  .pg--werkwijze .fz h3{margin-bottom:12px}\n  .pg--werkwijze .fz .u{margin-top:14px;padding:14px 16px 16px}\n  .pg--werkwijze .fz .lb{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal;display:block;margin-bottom:4px;font-size:15px;font-weight:600;line-height:1.3;color:var(--ink)}\n}\n@media (max-width:420px){.pg--werkwijze .of td:last-child{white-space:normal}}\n/* Progress line: a bronze line down the phases fills while scrolling; each phase lights up as it reaches the middle\n   of the screen, and the decision rows take their darker ground only then. Text stays readable throughout.\n   Without script or with reduced motion the line is full and every phase is on. */\n.pg--werkwijze .fz-k,.pg--werkwijze .fz{padding-left:40px}\n.pg--werkwijze .fz{position:relative;--p:1}\n.pg--werkwijze .fz::before,.pg--werkwijze .fz::after{content:\"\";position:absolute;left:11px;top:0;bottom:0;width:1px;background:var(--line)}\n.pg--werkwijze .fz::after{left:10px;width:3px;background:var(--bronze);transform-origin:50% 0;transform:scaleY(var(--p))}\n.pg--werkwijze .fz > li{position:relative}\n.pg--werkwijze .fz > li::before{content:\"\";position:absolute;left:-35px;top:30px;width:13px;height:13px;border-radius:50%;background:var(--paper-2);border:1.5px solid var(--stone);box-sizing:border-box;z-index:1;transition:background-color .3s ease,border-color .3s ease}\n.pg--werkwijze .fz > li.is-on::before{background:var(--bronze);border-color:var(--bronze)}\n.pg--werkwijze .fz.is-anim h3{color:var(--ink-2);transition:color .3s ease}\n.pg--werkwijze .fz.is-anim > li.is-on h3{color:var(--ink)}\n.pg--werkwijze .fz.is-anim > li.dm .u{background:var(--paper);transition:background-color .5s ease}\n.pg--werkwijze .fz.is-anim > li.dm.is-on .u{background:color-mix(in srgb,var(--stone) 45%,var(--paper))}\n@media (max-width:900px){\n  .pg--werkwijze .fz{padding-left:32px}\n  .pg--werkwijze .fz::before{left:7px}.pg--werkwijze .fz::after{left:6px}\n  .pg--werkwijze .fz > li::before{left:-31px;top:27px}\n}\n@media (prefers-reduced-motion:reduce){.pg--werkwijze .fz *,.pg--werkwijze .fz > li::before{transition:none!important}}\n" }} />{" "}<section className="ph wrap" aria-labelledby="ph-h">{" "}<nav className="bc" aria-label="Kruimelpad"><ol><li><a href="/">Home</a></li><li><span aria-current="page">Werkwijze</span></li></ol></nav>{" "}<div className="ph-grid">{" "}<div>{" "}<h1 id="ph-h">Zo verloopt uw project</h1>{" "}<p className="lead">Pouya leidt uw project en staat zelf op de bouw. Als u belt, hoeft hij niets na te vragen.</p>{" "}<div className="acts"><a className="btn" href="/start-uw-project">Start uw project</a><a className="tl" href="tel:+31644052905">Bel Pouya: 06 44052905</a></div>{" "}</div>{" "}<div className="ph-media ph-wb"><div className="wbx" data-wb="" role="group" aria-label="Voorbeeld van drie weekberichten van Pouya">{" "}<div className="wbx-tabs" role="tablist" aria-label="Weekberichten"><button type="button" role="tab" id="wbt-4" aria-controls="wbp-4" aria-selected="false" tabIndex={-1}>Week 4</button><button type="button" role="tab" id="wbt-5" aria-controls="wbp-5" aria-selected="false" tabIndex={-1}>Week 5</button><button type="button" role="tab" id="wbt-6" aria-controls="wbp-6" aria-selected="true" tabIndex={0}>Week 6</button></div>{" "}<div className="wbx-st" data-d="2"><p className="wbx-typ" aria-hidden="true"><img src="/img/team/pouya-sq-160.webp" alt="" width="160" height="160" />Pouya typt<span className="dots"><i></i><i></i><i></i></span></p>{" "}<article className="msg" role="tabpanel" id="wbp-4" aria-labelledby="wbt-4" hidden><header className="msg-h"><img src="/img/team/pouya-sq-160.webp" alt="" width="160" height="160" /><div><strong>Pouya Ghasemi</strong><span>Nederdam · week 4</span></div><time>vr 16:10</time></header><div className="msg-b"><p>Goedemiddag Sandra, de stand van week 4.</p><p><b>Gedaan.</b>{" De keuken is eruit, de vloer is afgedekt en de stempels staan."}</p><p><b>Volgende week.</b>{" Slopen en de balk plaatsen."}</p><div className="msg-task"><p className="k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5 3.5 10 10.5 3l2.5 2.5-7 7-3.5 1ZM9 4.5 11.5 7"></path></svg>Van u nodig</p><p>Mogen we het oude keukenblok afvoeren? Een kort ‘ja’ is genoeg.</p></div></div></article><article className="msg" role="tabpanel" id="wbp-5" aria-labelledby="wbt-5" hidden><header className="msg-h"><img src="/img/team/pouya-sq-160.webp" alt="" width="160" height="160" /><div><strong>Pouya Ghasemi</strong><span>Nederdam · week 5</span></div><time>vr 17:05</time></header><div className="msg-b"><p>Goedemiddag Sandra, de stand van week 5.</p><p><b>Gedaan.</b>{" De muur tussen keuken en kamer is eruit en de stalen balk is geplaatst. De stempels blijven staan tot de constructeur heeft gekeken."}</p><figure className="msg-att"><img src="/img/opt/vak-bouw-800.webp" alt="De balk op de stempels, woensdag" width="800" height="533" loading="lazy" decoding="async" /><figcaption>De balk op de stempels, woensdag</figcaption></figure><p><b>Volgende week.</b>{" Stempels eruit en de nieuwe groepen in de meterkast."}</p><div className="msg-task msg-task--0"><p className="k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5 3.5 10 10.5 3l2.5 2.5-7 7-3.5 1ZM9 4.5 11.5 7"></path></svg>Van u nodig</p><p>Niets deze week.</p></div></div></article><article className="msg" role="tabpanel" id="wbp-6" aria-labelledby="wbt-6"><header className="msg-h"><img src="/img/team/pouya-sq-160.webp" alt="" width="160" height="160" /><div><strong>Pouya Ghasemi</strong><span>Nederdam · week 6</span></div><time>vr 16:30</time></header><div className="msg-b"><p>Goedemiddag Sandra, de stand van week 6.</p><p><b>Gedaan.</b>{" De stalen balk ligt erin en de stempels zijn weg. De nieuwe groepen in de meterkast zijn aangelegd."}</p><figure className="msg-att"><img src="/img/opt/hero-voor-800.webp" alt="De woonkamer zonder stempels, vrijdag" width="800" height="533" loading="lazy" decoding="async" /><figcaption>De woonkamer zonder stempels, vrijdag</figcaption></figure><p><b>Volgende week.</b>{" Stucwerk in de woonkamer. Dinsdagochtend is de stroom een paar uur af, dat laat ik u maandag precies weten."}</p><div className="msg-task"><p className="k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5 3.5 10 10.5 3l2.5 2.5-7 7-3.5 1ZM9 4.5 11.5 7"></path></svg>Van u nodig</p><p>Uw keuze voor de vloertegels, vóór vrijdag. Dan zijn ze op tijd binnen.</p></div></div></article></div>{" "}<p className="wbx-cap">Een voorbeeld. Elke week stuurt Pouya u zo’n bericht, via WhatsApp, e-mail of het kanaal dat u wilt.</p>{" "}</div></div>{" "}</div>{" "}</section>{" "}<section className="sec sec--alt" aria-labelledby="fz-h">{" "}<div className="wrap">{" "}<h2 className="h2 fz-h" id="fz-h">Wat er per fase gebeurt</h2>{" "}<div className="fz-k" aria-hidden="true"><span>Wat Nederdam doet</span><span>Wat u doet</span></div>{" "}<ol className="fz">{" "}<li>{" "}<h3>Kennismaken en inmeten</h3>{" "}<p><span className="lb">Wat Nederdam doet</span>Pouya loopt met u door het huis, kijkt naar de constructie en de leidingen en meet alles op. Tekeningen van een architect neemt hij mee.</p>{" "}<p className="u"><span className="lb">Wat u doet</span>U vertelt wat u wilt veranderen. Foto's van wat u mooi vindt helpen.</p>{" "}</li>{" "}<li>{" "}<h3>Ontwerp en vergunning</h3>{" "}<p><span className="lb">Wat Nederdam doet</span>We tekenen de nieuwe indeling. Moet er een dragende muur weg of komt er een aanbouw, dan rekent een constructeur mee en vragen wij de vergunning aan als die nodig is.</p>{" "}<p className="u"><span className="lb">Wat u doet</span>U bekijkt de tekeningen. Meestal volgen er een paar versies.</p>{" "}</li>{" "}<li>{" "}<h3>Ontwerp van het interieur</h3>{" "}<p><span className="lb">Wat Nederdam doet</span>Tegelijk tekent de werkplaats de kasten op dezelfde bouwtekening, zodat de kast in de nis past en het stopcontact goed zit.</p>{" "}<p className="u"><span className="lb">Wat u doet</span>U kiest de indeling: planken, laden, een kledingroede of een bureau.</p>{" "}</li>{" "}<li className="dm">{" "}<h3>Akkoord op het ontwerp</h3>{" "}<p><span className="lb">Wat Nederdam doet</span>We sturen u de tekeningen en de offerte samen. Na uw akkoord zetten we de planning vast en bestelt de werkplaats het materiaal.</p>{" "}<p className="u"><span className="lb">Wat u doet</span><strong>U geeft akkoord.</strong>{" Wilt u later iets veranderen, dan hoort u eerst wat het kost en wat het met de planning doet."}</p>{" "}</li>{" "}<li>{" "}<h3>Slopen en bouwen</h3>{" "}<p><span className="lb">Wat Nederdam doet</span>Na de stofschotten volgen slopen, stempelen, balken, wanden en leidingen. Pouya werkt zelf mee. Installatie en vloeren doen vaste vakmensen uit ons netwerk, en wij zijn verantwoordelijk voor hun werk.</p>{" "}<p className="u"><span className="lb">Wat u doet</span>U weet vooraf welke ruimtes u kunt gebruiken en wanneer water of stroom af is.</p>{" "}</li>{" "}<li>{" "}<h3>Maken in de werkplaats</h3>{" "}<p><span className="lb">Wat Nederdam doet</span>Ondertussen maakt de werkplaats in Barneveld de kasten. Zodra de wanden staan, meten ze na, zodat de kast ook past als een muur niet recht staat.</p>{" "}<p className="u u--niets"><span className="lb">Wat u doet</span>Hier hoeft u niets te doen.</p>{" "}</li>{" "}<li className="dm">{" "}<h3>Keuze van materialen en fronten</h3>{" "}<p><span className="lb">Wat Nederdam doet</span>We zeggen ruim vooraf wanneer we uw keuze nodig hebben. Wat in de offerte een stelpost was, krijgt daarna een vaste prijs.</p>{" "}<p className="u"><span className="lb">Wat u doet</span><strong>U kiest uit monsters:</strong>{" tegels, vloer, kranen, de houtsoort of kleur van de kasten, fronten en grepen."}</p>{" "}</li>{" "}<li>{" "}<h3>Afbouw</h3>{" "}<p><span className="lb">Wat Nederdam doet</span>Stucwerk, plafonds, vloeren, tegelwerk en schilderwerk. Daarna gaan de stofschotten weg.</p>{" "}<p className="u"><span className="lb">Wat u doet</span>Valt u iets op, zeg het nu. Een stopcontact verplaatsen gaat makkelijker vóór het schilderen.</p>{" "}</li>{" "}<li>{" "}<h3>Interieur plaatsen</h3>{" "}<p><span className="lb">Wat Nederdam doet</span>Wie de kasten maakte, plaatst ze ook en stelt deuren en laden af.</p>{" "}<p className="u"><span className="lb">Wat u doet</span>U zorgt dat de ruimte leeg is. Moeten er meubels tijdelijk weg, dan regelen we een verhuizer uit ons netwerk.</p>{" "}</li>{" "}<li className="dm">{" "}<h3>Samen alles nalopen</h3>{" "}<p><span className="lb">Wat Nederdam doet</span>Wat nog niet goed is, zoals een deur die aanloopt of een kitnaad, zetten we op een lijst met wie het oplost en wanneer. Is die lijst af, dan is het project klaar en geldt de garantie uit uw offerte.</p>{" "}<p className="u"><span className="lb">Wat u doet</span><strong>U loopt mee</strong>, ruimte voor ruimte, en wijst aan wat u opvalt.</p>{" "}</li>{" "}</ol>{" "}</div>{" "}</section>{" "}<section className="sec sec--alt of" aria-labelledby="of-h">{" "}<div className="wrap split split--top">{" "}<div className="txt">{" "}<h2 className="h2" id="of-h">Hoe de offerte is opgebouwd</h2>{" "}<p>De offerte is verdeeld in onderdelen. Wat vastligt, krijgt een vaste prijs, en die verandert alleen als u zelf iets wijzigt.</p>{" "}<p>Voor keuzes die nog open staan, zoals tegels of fronten, reserveren we een stelpost. Kiest u iets duurders of goedkopers, dan verrekenen we het verschil, en dat ziet u voordat er besteld wordt.</p>{" "}<p>Komt er tijdens het werk iets bij, dan beginnen we er pas aan na uw akkoord. De garantie op ons werk staat ook in de offerte, met de termijn en de voorwaarden.</p>{" "}</div>{" "}<div className="prose">{" "}<table><caption>Voorbeeld: een verbouwing met een wandkast</caption><thead><tr><th scope="col">Onderdeel</th><th scope="col">Hoe het geprijsd is</th></tr></thead><tbody><tr><td>Sloopwerk en afvoer</td><td>Vaste prijs</td></tr><tr><td>Constructeur en stalen balk</td><td>Vaste prijs</td></tr><tr><td>Leidingen en elektra</td><td>Vaste prijs</td></tr><tr><td>Tegels en sanitair</td><td>Stelpost tot u kiest</td></tr><tr><td>Stucwerk en schilderwerk</td><td>Vaste prijs</td></tr><tr><td>Wandkast: kast en indeling</td><td>Vaste prijs</td></tr><tr><td>Wandkast: fronten en grepen</td><td>Stelpost tot u kiest</td></tr></tbody></table>{" "}</div>{" "}</div>{" "}</section>{" "}<section className="faq sec" aria-labelledby="fq-h">{" "}<div className="wrap faq-in">{" "}<div className="faq-side"><h2 className="h2" id="fq-h">Vragen over de werkwijze</h2><p>{"Meer antwoorden staan bij de "}<a className="nb" href="/#vragen">vragen op de homepage</a>.</p></div>{" "}<div className="faq-list">{" "}<details className="qa"><summary>Kan ik alleen de bouw of alleen het interieur laten doen?<svg className="pm" viewBox="0 0 16 16" aria-hidden="true"><path className="h" d="M1 8h14"></path><path className="v" d="M8 1v14"></path></svg></summary><p>Ja. Dan maken we de planning voor dat deel. Bouwen we niet zelf, dan meet de werkplaats in zodra de ruimte klaar is.</p></details>{" "}<details className="qa"><summary>Moet ik thuis zijn als jullie werken?<svg className="pm" viewBox="0 0 16 16" aria-hidden="true"><path className="h" d="M1 8h14"></path><path className="v" d="M8 1v14"></path></svg></summary><p>Nee. U kunt ons een sleutel geven. We spreken af hoe laat we beginnen en hoe we het huis achterlaten.</p></details>{" "}</div>{" "}</div>{" "}</section>{" "}<section className="sec wrap" aria-labelledby="mr-h">{" "}<h2 className="h2" id="mr-h" style={{ "marginBottom": "28px" } as React.CSSProperties}>Verder lezen</h2>{" "}<ul className="go" style={{ "--n": "3" } as React.CSSProperties}>{" "}<li><a href="/over-ons"><span className="t">Over ons</span><span className="d">Pouya, de bouwploeg en de werkplaats</span><svg viewBox="0 0 22 12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.5"></path></svg></a></li>{" "}<li><a href="/projecten"><span className="t">Projecten</span><span className="d">Zo zag het eruit bij andere klanten</span><svg viewBox="0 0 22 12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.5"></path></svg></a></li>{" "}<li><a href="/kennisbank"><span className="t">Kennisbank</span><span className="d">Over vergunningen, dragende muren en kasten</span><svg viewBox="0 0 22 12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.5"></path></svg></a></li>{" "}</ul>{" "}</section>{" "}<section className="endcta" aria-labelledby="end-h"><div className="wrap endcta-in"><div><h2 className="h2" id="end-h">Bespreek uw plan met Pouya</h2><p>Drie korte vragen, en binnen 3 werkdagen belt of mailt hij u. Het eerste gesprek is vrijblijvend.</p></div><div className="acts"><a className="btn" href="/start-uw-project">Start uw project</a><p className="pg-tel">Of bel Pouya direct<a href="tel:+31644052905">06 44052905</a></p></div></div></section>{" "}{" "}{" "}
+    </Shell>
   );
 }

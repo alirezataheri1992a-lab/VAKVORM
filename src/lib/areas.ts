@@ -1,7 +1,6 @@
 // Werkgebied. Nederdam works throughout the Netherlands; Utrecht, Rotterdam and Amsterdam
 // are the focus cities and get their own page. City pages carry only general, verifiable
-// context about building in that city — never invented projects, counts or local claims.
-// Projects published in a city appear on its page automatically (matched on location).
+// context about building in that city, never invented projects, counts or local claims.
 
 export interface Area {
   slug: string;
@@ -25,7 +24,7 @@ export const areas: Area[] = [
     name: 'Utrecht',
     province: 'Utrecht',
     intro:
-      'Verbouw, renovatie en maatwerk interieur in Utrecht en omgeving — met één vast aanspreekpunt en een eigen werkplaats voor het maatwerk.',
+      'Verbouwing, aanbouw, badkamer of maatwerk interieur in Utrecht en omgeving. Pouya leidt uw project van het eerste gesprek tot de oplevering, en de kasten maken we in onze eigen werkplaats in Barneveld.',
     housing:
       'Van negentiende-eeuwse arbeiderswoningen en jaren-30-huizen tot naoorlogse wijken en nieuwbouw: elke woning vraagt een eigen aanpak, van fundering en installaties tot indeling en afwerking.',
     notes: [
@@ -49,7 +48,7 @@ export const areas: Area[] = [
     name: 'Rotterdam',
     province: 'Zuid-Holland',
     intro:
-      'Verbouw, renovatie en maatwerk interieur in Rotterdam en omgeving — met één vast aanspreekpunt en een eigen werkplaats voor het maatwerk.',
+      'Verbouwing, aanbouw, badkamer of maatwerk interieur in Rotterdam en omgeving. Pouya leidt uw project van het eerste gesprek tot de oplevering, en de kasten maken we in onze eigen werkplaats in Barneveld.',
     housing:
       'Van vooroorlogse herenhuizen en portiekwoningen tot wederopbouwwijken en nieuwbouw: Rotterdam kent een breed woningbestand, elk met eigen aandachtspunten.',
     notes: [
@@ -73,7 +72,7 @@ export const areas: Area[] = [
     name: 'Amsterdam',
     province: 'Noord-Holland',
     intro:
-      'Verbouw, renovatie en maatwerk interieur in Amsterdam en omgeving — met één vast aanspreekpunt en een eigen werkplaats voor het maatwerk.',
+      'Verbouwing, aanbouw, badkamer of maatwerk interieur in Amsterdam en omgeving. Pouya leidt uw project van het eerste gesprek tot de oplevering, en de kasten maken we in onze eigen werkplaats in Barneveld.',
     housing:
       'Van grachtenpanden en negentiende-eeuwse etagewoningen tot Amsterdamse School en nieuwbouw: veel woningen zijn compact, waardoor slimme indeling en maatwerk het verschil maken.',
     notes: [

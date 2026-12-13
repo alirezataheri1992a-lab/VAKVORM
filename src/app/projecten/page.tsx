@@ -1,95 +1,18 @@
+// Generated from design/mock by scripts/port-mock.mjs. Edit the mock and re-run, or edit here and stop re-running.
+import type React from 'react';
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import { workSlots } from '@/lib/projects';
-import { getPublishedProjects, getServiceTitle } from '@/lib/content';
-import { Breadcrumbs } from '@/components/primitives/Breadcrumbs';
-import { ProjectMedia } from '@/components/primitives/ProjectMedia';
-import { ContactPanel } from '@/components/sections/ContactPanel';
-import styles from './projecten.module.css';
+import Shell from '@/components/site/Shell';
 
 export const metadata: Metadata = {
-  title: 'Projecten',
-  description:
-    'Gerealiseerde bouw-, renovatie- en interieurprojecten van Nederdam Bouw in Utrecht, Rotterdam, Amsterdam en heel Nederland.',
-  alternates: { canonical: '/projecten' },
+  title: { absolute: "Projecten | Nederdam Bouw & Interieur" },
+  description: "Een verbouwing, een badkamer, een uitbouw en twee kasten uit onze werkplaats in Barneveld.",
+  alternates: { canonical: "/projecten" },
 };
 
-export const revalidate = 60;
-
-/* The index alternates three compositions so the page reads as a sequence, not a grid:
-   a wide landscape on its own row; a portrait beside a text reference; a pair. */
-const PATTERN = ['wide', 'portrait', 'pair', 'pair'] as const;
-
-export default async function ProjectenPage() {
-  const projects = await getPublishedProjects();
-  const items = await Promise.all(
-    projects.map(async (p) => ({ p, svcTitle: await getServiceTitle(p.meta.services[0] ?? '') })),
-  );
-
+export default function Page() {
   return (
-    <>
-      <section className={`container ${styles.open}`}>
-        <Breadcrumbs items={[{ name: 'Projecten', path: '/projecten' }]} />
-        <div className={`grid12 ${styles.openGrid}`}>
-          <h1 className={`display ${styles.title}`}>Projecten</h1>
-          <p className={`lede ${styles.lede}`}>
-            Elk project als volledige case: de opgave, onze aanpak en het resultaat — in Utrecht,
-            Rotterdam, Amsterdam en de rest van Nederland.
-          </p>
-        </div>
-      </section>
-
-      {projects.length > 0 ? (
-        <section className={`container ${styles.index}`}>
-          {items.map(({ p, svcTitle }, i) => {
-            const kind = PATTERN[i % PATTERN.length];
-            return (
-              <Link
-                key={p.slug}
-                href={`/projecten/${p.slug}`}
-                className={styles.item}
-                data-kind={kind}
-                data-pillar={p.pillar}
-              >
-                <ProjectMedia
-                  media={{ ...p.hero, ratio: kind === 'portrait' ? '4:5' : '3:2' }}
-                  sizes={kind === 'wide' ? '100vw' : '(max-width: 900px) 100vw, 50vw'}
-                />
-                <span className={styles.itemMeta}>
-                  <span className={`title ${styles.itemTitle}`}>{p.title}</span>
-                  <span className="label">
-                    {svcTitle} · {p.meta.location}
-                  </span>
-                  <span className={`label ${styles.itemPillar}`}>{p.pillar === 'bouw' ? 'Bouw' : 'Interieur'}</span>
-                </span>
-              </Link>
-            );
-          })}
-        </section>
-      ) : (
-        <section className={`container ${styles.index}`}>
-          <div className={styles.pendingHead}>
-            <span className="label">In voorbereiding</span>
-            <p className={`heading ${styles.pendingText}`}>
-              De eerste projecten worden op dit moment voorbereid. Ze verschijnen hier als volledig
-              uitgewerkte cases, met beeld van het echte werk.
-            </p>
-          </div>
-          <div className={styles.pendingRow}>
-            {workSlots.slice(0, 3).map((w, i) => (
-              <ProjectMedia
-                key={w.slot}
-                media={{ alt: '', ratio: w.ratio }}
-                tone={i === 1 ? 'linen' : 'stone'}
-                drawing={(['section', 'joinery', 'joint'] as const)[i]}
-                sizes="(max-width: 900px) 100vw, 32vw"
-              />
-            ))}
-          </div>
-        </section>
-      )}
-
-      <ContactPanel />
-    </>
+    <Shell className="pg pg--projecten" nav="projecten" script="/js/p/projecten.js">
+      {" "}<section className="ph ph--tight wrap">{" "}<nav className="bc" aria-label="Kruimelpad"><ol><li><a href="/">Home</a></li><li><span aria-current="page">Projecten</span></li></ol></nav>{" "}<h1>Projecten</h1>{" "}<p className="lead">Een verbouwing, een badkamer, een uitbouw en twee kasten uit onze werkplaats in Barneveld.</p>{" "}</section>{" "}<section className="sec wrap" aria-labelledby="lst-h">{" "}<h2 className="vh" id="lst-h">Alle projecten</h2>{" "}<ul className="pgrid">{" "}<li className="wide"><a className="pc" href="/projecten/open-benedenverdieping"><figure className="pic" style={{ "--ar": "16/9" } as React.CSSProperties} data-ph="P1-01"><img src="/img/opt/hero-na-1536.webp" alt="De open benedenverdieping na de oplevering, met de stalen balk, de lichtstraat en de kast rond de haard" loading="lazy" decoding="async" /></figure><span><span className="tt">Open benedenverdieping in een jaren-dertigwoning</span><span className="mt"><span className="ds ds--b">Nederdam Bouw</span><span className="ds ds--i">Nederdam Interieur</span></span><span className="ex">Twee dragende muren eruit en een lichtstraat boven de eettafel. De werkplaats maakte de kasten terwijl er gestuct werd. Klaar in veertien weken.</span></span></a></li>{" "}</ul>{" "}<ul className="pj-list">{" "}<li><a href="/projecten/badkamer-bovenwoning"><span><span className="tt">Badkamer in een bovenwoning</span><span className="ds ds--b">Nederdam Bouw</span></span><span className="ex">Op drie hoog, met alles via een smal trappenhuis.</span><svg viewBox="0 0 22 12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.5"></path></svg></a></li>{" "}<li><a href="/projecten/kastenwand-werkplek"><span><span className="tt">Kastenwand met werkplek</span><span className="ds ds--i">Nederdam Interieur</span></span><span className="ex">Een bureau achter twee deuren, tegen een muur die uit het lood staat.</span><svg viewBox="0 0 22 12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.5"></path></svg></a></li>{" "}<li><a href="/projecten/uitbouw-lichtstraat"><span><span className="tt">Uitbouw met lichtstraat</span><span className="ds ds--b">Nederdam Bouw</span></span><span className="ex">Licht in het donkere midden van een rijtjeshuis.</span><svg viewBox="0 0 22 12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.5"></path></svg></a></li>{" "}<li><a href="/projecten/inloopkast-zolder"><span><span className="tt">Inloopkast op zolder</span><span className="ds ds--i">Nederdam Interieur</span></span><span className="ex">Onder de schuine kap, met laden achter het knieschot.</span><svg viewBox="0 0 22 12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.5"></path></svg></a></li>{" "}</ul>{" "}</section>{" "}<section className="endcta" aria-labelledby="end-h"><div className="wrap endcta-in"><div><h2 className="h2" id="end-h">Vertel ons wat u wilt laten maken</h2><p>Drie korte vragen, dan belt of mailt Pouya u binnen 3 werkdagen.</p></div><div className="acts"><a className="btn" href="/start-uw-project">Start uw project</a><p className="pg-tel">Of bel Pouya direct<a href="tel:+31644052905">06 44052905</a></p></div></div></section>{" "}
+    </Shell>
   );
 }

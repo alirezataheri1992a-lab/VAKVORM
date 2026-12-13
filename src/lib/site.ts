@@ -10,6 +10,10 @@ import type { SiteSettings } from './types';
 //   shortName "Nederdam"       inside a running sentence
 //
 // NOTE: the business address is omitted until confirmed.
+// Search engines stay out while the site shows demo content (docs/content-status.md).
+// Set to true once every demo item is replaced by real content.
+export const SITE_INDEXABLE = false;
+
 export const site: SiteSettings = {
   name: 'Nederdam Bouw',
   wordmark: 'NEDERDAM',

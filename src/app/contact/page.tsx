@@ -1,80 +1,18 @@
+// Generated from design/mock by scripts/port-mock.mjs. Edit the mock and re-run, or edit here and stop re-running.
+import type React from 'react';
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import { InstagramLink } from '@/components/primitives/InstagramLink';
-import { getSiteSettings } from '@/lib/content';
-import { Breadcrumbs } from '@/components/primitives/Breadcrumbs';
-import { ContactForm } from '@/components/sections/ContactForm';
-import { LocalBusinessJsonLd } from '@/components/seo/JsonLd';
-import styles from './contact.module.css';
+import Shell from '@/components/site/Shell';
 
 export const metadata: Metadata = {
-  title: 'Contact & offerte aanvragen',
-  description:
-    'Bespreek uw bouw-, renovatie- of interieurproject met Nederdam Bouw. Vraag vrijblijvend een offerte aan — in Utrecht, Rotterdam, Amsterdam en heel Nederland.',
-  alternates: { canonical: '/contact' },
+  title: { absolute: "Contact | Nederdam Bouw & Interieur" },
+  description: "Bel Pouya Ghasemi direct of stuur een vraag via het formulier. Nederdam is gevestigd in Utrecht, met een werkplaats in Barneveld.",
+  alternates: { canonical: "/contact" },
 };
 
-export const revalidate = 60;
-
-export default async function ContactPage() {
-  const site = await getSiteSettings();
+export default function Page() {
   return (
-    <>
-      <LocalBusinessJsonLd settings={site} />
-      <section className={`container ${styles.open}`}>
-        <Breadcrumbs items={[{ name: 'Contact', path: '/contact' }]} />
-        <div className={`grid12 ${styles.grid}`}>
-          <div className={styles.intro}>
-            <h1 className={`display ${styles.title}`}>Uw project bespreken.</h1>
-            <p className={`lede ${styles.lede}`}>
-              Vertel ons kort over uw plannen. We denken graag mee — vrijblijvend en zonder verkooppraat.
-            </p>
-
-            <dl className={styles.details}>
-              <div>
-                <dt className="label">E-mail</dt>
-                <dd>
-                  <a href={`mailto:${site.email}`} className={styles.detailLink}>
-                    {site.email}
-                  </a>
-                </dd>
-              </div>
-              <div>
-                <dt className="label">Telefoon</dt>
-                <dd>
-                  <a href={`tel:${site.phoneHref}`} className={styles.detailLink}>
-                    {site.phoneDisplay}
-                  </a>
-                </dd>
-              </div>
-              <div>
-                <dt className="label">Werkgebied</dt>
-                <dd>{site.serviceArea}</dd>
-              </div>
-              {site.instagram && (
-                <div>
-                  <dt className="label">Instagram</dt>
-                  <dd>
-                    <InstagramLink handle={site.instagram} label="Volg ons werk" />
-                  </dd>
-                </div>
-              )}
-            </dl>
-
-            <p className={styles.journey}>
-              Liever stap voor stap? Met de projectaanvraag stellen we een paar gerichte vragen en kunt u
-              tekeningen of foto&apos;s meesturen.{' '}
-              <Link href="/start-uw-project" className="textlink">
-                Start een project
-              </Link>
-            </p>
-          </div>
-
-          <div className={styles.formCol}>
-            <ContactForm email={site.email} phoneHref={site.phoneHref} phoneDisplay={site.phoneDisplay} />
-          </div>
-        </div>
-      </section>
-    </>
+    <Shell className="pg pg--contact" script="/js/p/contact.js">
+      {" "}<style dangerouslySetInnerHTML={{ __html: "\n.pg--contact .ph-grid{align-items:end}\n.pg--contact .ph .lead{margin-top:0}\n.pg--contact .ct-sec{padding-top:0}\n@media (min-width:901px){.pg--contact .ct{grid-template-columns:repeat(2,minmax(0,1fr))}}\n.pg--contact .ct .em{display:inline-block;margin-top:10px;font:500 18px/1.3 var(--sans);color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;overflow-wrap:anywhere}\n.pg--contact .ct .em:hover{text-decoration-color:currentColor}\n.pg--contact .ct .loc{margin:10px 0 0;font:500 22px/1.3 var(--sans);color:var(--ink)}\n.pg--contact .ct .loc + .loc{margin-top:2px}\n.pg--contact .ct .loc + p:not(.loc){margin-top:14px}\n.pg--contact .ctf{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-areas:\"txt form\";gap:40px 96px;align-items:start}\n.pg--contact .ctf-txt{grid-area:txt}\n.pg--contact .ctf-txt .h2{margin:0}\n.pg--contact .ctf-txt > p{margin:16px 0 0;color:var(--ink-2);max-width:30em}\n.pg--contact .ctf-form{grid-area:form}\n.pg--contact .ctform .flds{margin-top:0;grid-template-columns:minmax(0,1fr)}\n.pg--contact .ctform textarea[aria-invalid=true]{box-shadow:inset 0 0 0 2px var(--err)}\n.pg--contact .ctform .btn{border:0;cursor:pointer;margin-top:24px}\n.pg--contact #ct-ok{padding-top:20px;border-top:1px solid var(--line)}\n.pg--contact #ct-ok h3{margin:0;font:500 26px/1.2 var(--sans);letter-spacing:-.015em}\n.pg--contact #ct-ok h3:focus{outline:none}\n.pg--contact #ct-ok p{margin:14px 0 0;color:var(--ink-2);max-width:30em}\n@media (max-width:900px){\n  .pg--contact .ctf{grid-template-columns:minmax(0,1fr);grid-template-areas:\"txt\" \"form\";gap:32px}\n  .pg--contact .ctform .btn{width:100%}\n}\n.pg--contact .ct h2{font:500 19px/1.3 var(--sans);color:var(--ink)}\n.pg--contact .ct .wa{display:flex;width:max-content;align-items:center;gap:10px;min-height:44px;margin-top:6px;font:500 17px/1 var(--sans);color:var(--ink);text-decoration:none}\n.pg--contact .ct .wa .wa-g{width:20px;height:20px;color:var(--bronze-text)}\n@media (hover:hover) and (pointer:fine){.pg--contact .ct .wa:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}}\n.pg--contact .ct .wa + p{margin-top:6px}\n" }} />{" "}<section className="ph wrap" aria-labelledby="ct-h1">{" "}<nav className="bc" aria-label="Kruimelpad"><ol><li><a href="/">Home</a></li><li><span aria-current="page">Contact</span></li></ol></nav>{" "}<div className="ph-grid">{" "}<h1 id="ct-h1">Contact</h1>{" "}<p className="lead">Voor een project belt u Pouya. Voor andere vragen kunt u het formulier gebruiken.</p>{" "}</div>{" "}</section>{" "}<section className="sec wrap ct-sec" aria-label="Contactgegevens">{" "}<div className="ct">{" "}<div>{" "}<h2>Pouya direct</h2>{" "}<a className="big" href="tel:+31644052905">06 44052905</a>{" "}<a className="wa" href="https://wa.me/31644052905" target="_blank" rel="noopener"><svg className="wa-g" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg>Stuur een WhatsApp</a>{" "}<p>Kan hij niet opnemen, dan belt hij u terug.</p>{" "}</div>{" "}<div>{" "}<h2>Waar we zitten</h2>{" "}<p className="loc">Gevestigd in Utrecht</p>{" "}<p className="loc">Werkplaats in Barneveld</p>{" "}<p>We werken door heel Nederland. Het eerste gesprek is meestal bij u thuis.</p>{" "}</div>{" "}</div>{" "}</section>{" "}<section className="sec sec--alt" aria-labelledby="vr-h">{" "}<div className="wrap ctf">{" "}<div className="ctf-txt">{" "}<h2 className="h2" id="vr-h">Een vraag stellen</h2>{" "}<p>Over een project dat al loopt, een factuur of samenwerken.</p>{" "}</div>{" "}<div className="ctf-form">{" "}<form id="ctform" className="ctform" noValidate>{" "}<div className="flds">{" "}<div className="fld"><label htmlFor="c-nm">Naam</label><input id="c-nm" name="naam" autoComplete="name" required aria-describedby="c-nm-e" data-err="Vul uw naam in." /><p className="err" id="c-nm-e" role="alert"></p></div>{" "}<div className="fld"><label htmlFor="c-em">E-mailadres</label><input id="c-em" name="email" type="email" autoComplete="email" inputMode="email" required aria-describedby="c-em-e" data-err="Vul een e-mailadres in zoals naam@voorbeeld.nl, zodat we u kunnen antwoorden." /><p className="err" id="c-em-e" role="alert"></p></div>{" "}<div className="fld"><label htmlFor="c-vr">Uw vraag</label><textarea id="c-vr" name="vraag" rows={5} required aria-describedby="c-vr-e" data-err="Schrijf kort wat uw vraag is."></textarea><p className="err" id="c-vr-e" role="alert"></p></div>{" "}</div>{" "}<p className="consent">{"We gebruiken uw gegevens alleen om uw vraag te beantwoorden. Zie onze "}<a href="/privacy">privacyverklaring</a>.</p>{" "}<button className="btn" type="submit">Verstuur uw vraag</button>{" "}</form>{" "}<div id="ct-ok" hidden>{" "}<h3 tabIndex={-1}>Bedankt, we hebben uw vraag</h3>{" "}<p>{"Binnen 3 werkdagen belt of mailt iemand van Nederdam u terug. Is het dringend, bel dan Pouya op "}<a className="nb" href="tel:+31644052905">06 44052905</a>.</p>{" "}</div>{" "}</div>{" "}</div>{" "}</section>{" "}<section className="endcta" aria-labelledby="end-h"><div className="wrap endcta-in"><div><h2 className="h2" id="end-h">Plannen voor uw huis?</h2><p>Drie korte vragen, en binnen 3 werkdagen belt of mailt Pouya u voor een vrijblijvend gesprek.</p></div><div className="acts"><a className="btn" href="/start-uw-project">Start uw project</a><p className="pg-tel">Of bel Pouya direct<a href="tel:+31644052905">06 44052905</a></p></div></div></section>{" "}
+    </Shell>
   );
 }

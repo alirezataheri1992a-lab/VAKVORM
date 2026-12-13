@@ -1,20 +1,24 @@
-import Link from 'next/link';
+import Shell from '@/components/site/Shell';
 
 export default function NotFound() {
   return (
-    <section className="container section" style={{ minHeight: '60vh' }}>
-      <span className="label">404 — pagina niet gevonden</span>
-      <h1 className="display" style={{ marginTop: '32px', maxWidth: '12ch' }}>
-        Deze pagina bestaat niet.
-      </h1>
-      <p className="lede" style={{ marginTop: '24px' }}>
-        Mogelijk is de link verouderd of verplaatst.
-      </p>
-      <p style={{ marginTop: '36px' }}>
-        <Link href="/" className="textlink">
-          Terug naar home
-        </Link>
-      </p>
-    </section>
+    <Shell className="pg pg--404" script="/js/site.js">
+      <section className="ph wrap">
+        <div className="ph-grid">
+          <div>
+            <h1>Deze pagina bestaat niet</h1>
+            <p className="lead">De link is misschien oud, of de pagina is verhuisd.</p>
+            <div className="acts">
+              <a className="btn" href="/">
+                Naar de homepage
+              </a>
+              <a className="tl" href="/contact">
+                Neem contact op
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </Shell>
   );
 }

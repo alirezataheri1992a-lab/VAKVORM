@@ -1,33 +1,18 @@
+// Generated from design/mock by scripts/port-mock.mjs. Edit the mock and re-run, or edit here and stop re-running.
+import type React from 'react';
 import type { Metadata } from 'next';
-import { Breadcrumbs } from '@/components/primitives/Breadcrumbs';
-import { getSiteSettings } from '@/lib/content';
+import Shell from '@/components/site/Shell';
 
 export const metadata: Metadata = {
-  title: 'Algemene voorwaarden',
-  description: 'Algemene voorwaarden van Nederdam Bouw.',
-  alternates: { canonical: '/algemene-voorwaarden' },
-  robots: { index: false, follow: true },
+  title: { absolute: "Algemene voorwaarden | Nederdam Bouw & Interieur" },
+  description: "Nederdam stuurt de algemene voorwaarden mee met de offerte. Hier leest u welke onderwerpen erin staan, van meerwerk en planning tot betaling en garantie.",
+  alternates: { canonical: "/algemene-voorwaarden" },
 };
 
-export const revalidate = 60;
-
-export default async function VoorwaardenPage() {
-  const site = await getSiteSettings();
+export default function Page() {
   return (
-    <section className="container section" style={{ minHeight: '50vh' }}>
-      <Breadcrumbs items={[{ name: 'Algemene voorwaarden', path: '/algemene-voorwaarden' }]} />
-      <h1 className="display" style={{ margin: '48px 0 32px', maxWidth: '12ch' }}>
-        Algemene voorwaarden
-      </h1>
-      <span className="label">Nog toe te voegen</span>
-      <p className="body" style={{ marginTop: '20px' }}>
-        De algemene voorwaarden worden hier gepubliceerd zodra deze zijn vastgesteld. Voor vragen kunt
-        u contact opnemen via{' '}
-        <a href={`mailto:${site.email}`} style={{ borderBottom: '1px solid currentColor' }}>
-          {site.email}
-        </a>
-        .
-      </p>
-    </section>
+    <Shell className="pg pg--voorwaarden" script="/js/p/voorwaarden.js">
+      {" "}<section className="ph ph--tight wrap" aria-labelledby="vw-h1">{" "}<nav className="bc" aria-label="Kruimelpad"><ol><li><a href="/">Home</a></li><li><span aria-current="page">Algemene voorwaarden</span></li></ol></nav>{" "}<h1 id="vw-h1">Algemene voorwaarden</h1>{" "}<p className="lead">U krijgt onze algemene voorwaarden met de offerte, zodat u ze kunt lezen voordat u akkoord geeft.</p>{" "}</section>{" "}<section className="sec wrap" aria-label="Algemene voorwaarden" style={{ "paddingTop": "clamp(24px,3vw,40px)" } as React.CSSProperties}>{" "}<div className="prose">{" "}<p>De volledige tekst staat nog niet op deze website. Wat er precies geldt, zoals de garantie- en betaaltermijnen, leest u in de voorwaarden en de offerte. Ze gaan over:</p>{" "}<ul>{" "}<li><strong>Offerte en opdracht.</strong>{" Wat er in de offerte staat, hoe lang die geldig is en vanaf wanneer de opdracht vastligt."}</li>{" "}<li><strong>Meerwerk en minderwerk.</strong>{" Wat er gebeurt als u tijdens het werk iets anders wilt, of als er bij het slopen iets tevoorschijn komt dat vooraf niet te zien was, en hoe dat met de prijs wordt verrekend."}</li>{" "}<li><strong>Planning.</strong>{" Hoe de planning wordt gemaakt en wat er gebeurt als die verschuift door iets waar niemand invloed op heeft, zoals een vergunning die langer duurt."}</li>{" "}<li><strong>Betaling in termijnen.</strong>{" In welke delen en op welke momenten u betaalt, en hoe een stelpost wordt afgerekend."}</li>{" "}<li><strong>Oplevering.</strong>{" Hoe we het werk samen met u nalopen en wat er gebeurt met punten die dan nog niet in orde zijn."}</li>{" "}<li><strong>Garantie en klachten.</strong>{" Op welk werk u garantie heeft, voor hoe lang en onder welke voorwaarden, en hoe u een klacht meldt."}</li>{" "}</ul>{" "}<p>{"Een vraag over de voorwaarden? Mail naar "}<a href="mailto:info@nederdambouw.nl">info@nederdambouw.nl</a>{" of bel Pouya op "}<a href="tel:+31644052905">06 44052905</a>, of vraag het tijdens het eerste gesprek.</p>{" "}</div>{" "}</section>{" "}<section className="sec sec--alt" aria-labelledby="mr-h">{" "}<div className="wrap">{" "}<h2 className="h2" id="mr-h" style={{ "marginBottom": "28px" } as React.CSSProperties}>Verder lezen</h2>{" "}<ul className="go" style={{ "--n": "3" } as React.CSSProperties}>{" "}<li><a href="/werkwijze"><span className="t">Werkwijze</span><span className="d">Wanneer u wat beslist, van inmeten tot oplevering</span><svg viewBox="0 0 22 12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.5"></path></svg></a></li>{" "}<li><a href="/privacy"><span className="t">Privacyverklaring</span><span className="d">Wat we met uw gegevens doen</span><svg viewBox="0 0 22 12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.5"></path></svg></a></li>{" "}<li><a href="/start-uw-project"><span className="t">Start uw project</span><span className="d">Drie korte vragen voor een vrijblijvend gesprek</span><svg viewBox="0 0 22 12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.5"></path></svg></a></li>{" "}</ul>{" "}</div>{" "}</section>{" "}
+    </Shell>
   );
 }
