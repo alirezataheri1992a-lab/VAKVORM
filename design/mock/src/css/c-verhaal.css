@@ -97,3 +97,7 @@
   .pg--art .art-aside .art-ct{padding-top:0;border-top:0}
 }
 @media (max-width:560px){.pg--art .prose table{font-size:15px}.pg--art .prose th,.pg--art .prose td{padding-right:10px}}
+
+/* over ons: the matching brand mark after each discipline name (supplied files, scaled on height only) */
+.vk-hd{display:flex;align-items:center;gap:8px}
+.vk-mk{flex:none;height:1.5em;width:auto;margin:-.2em 0}

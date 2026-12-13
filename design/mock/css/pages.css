@@ -466,6 +466,10 @@ figcaption.cap2{margin-top:10px;font-size:14px;line-height:1.45;color:var(--ink-
 }
 @media (max-width:560px){.pg--art .prose table{font-size:15px}.pg--art .prose th,.pg--art .prose td{padding-right:10px}}
 
+/* over ons: the matching brand mark after each discipline name (supplied files, scaled on height only) */
+.vk-hd{display:flex;align-items:center;gap:8px}
+.vk-mk{flex:none;height:1.5em;width:auto;margin:-.2em 0}
+
 /* ---- d-projecten.css ---- */
 /* Group D: the projects overview and the five project pages.
    Project pages carry body class pg--pj (meta "body"). Replaces the five identical inline <style> blocks. */
