@@ -23,3 +23,7 @@ and concept copy in this folder may not go live (see `docs/content-status.md`).
 `{{plh|CODE|ratio|description}}` photo placeholder, `{{pic|CODE|ratio|src|alt}}` photo,
 `{{endcta|Title|Text}}` closing block, `{{arrow}}`, `{{arrow_btn}}`, `{{intake}}`, `{{plan}}`,
 `{{reviews}}`, `{{vak}}` partials taken from the homepage.
+
+## Preview on Vercel
+
+Set the Vercel project's Root Directory to `design/mock`. `vercel.json` runs `node vercel-build.mjs`, which copies the site into `dist/`, wraps the homepage fragment in a full HTML document and marks every page `noindex` (plus `robots.txt` and an `X-Robots-Tag` header). The mock holds demo content, so keep the deployment behind Vercel Authentication and do not put it on the public domain.
