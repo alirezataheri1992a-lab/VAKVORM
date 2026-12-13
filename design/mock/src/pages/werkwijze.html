@@ -15,15 +15,7 @@
 .pg--werkwijze .fz .u strong{font-weight:600}
 .pg--werkwijze .fz .lb{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .pg--werkwijze .ph-wb{align-self:start}
-.pg--werkwijze .wb-cap{margin:14px 0 0;font-size:15px;color:var(--ink-2);max-width:34em}
-.pg--werkwijze .wb{margin:0;padding:clamp(22px,2.4vw,32px);background:var(--paper);border:1px solid var(--line);border-radius:2px}
-.pg--werkwijze .wb-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding-bottom:16px;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink-2)}
-.pg--werkwijze .wb-h strong{font-weight:500;color:var(--ink)}
-.pg--werkwijze .wb dl{margin:0}
-.pg--werkwijze .wb dl div{padding:14px 0;border-bottom:1px solid var(--line)}
-.pg--werkwijze .wb dl div:last-child{border-bottom:0;padding-bottom:0}
-.pg--werkwijze .wb dt{font-size:15px;font-weight:500;color:var(--ink)}
-.pg--werkwijze .wb dd{margin:4px 0 0;color:var(--ink-2);font-size:16px}
+.pg--werkwijze .ph-wb .wbx{margin-top:0}
 .pg--werkwijze .of .prose{max-width:none}
 .pg--werkwijze .of table{margin-top:0}
 .pg--werkwijze .of caption{caption-side:top;text-align:left;padding-bottom:12px;font-size:15px;color:var(--ink-2)}
@@ -67,14 +59,12 @@
       <p class="lead">Pouya leidt uw project en staat zelf op de bouw. Als u belt, hoeft hij niets na te vragen.</p>
       <div class="acts"><a class="btn" href="aanvraag.html">Start uw project{{arrow_btn}}</a><a class="tl" href="tel:+31644052905">Bel Pouya: 06 44052905</a></div>
     </div>
-    <div class="ph-media ph-wb"><figure class="wb" aria-label="Voorbeeld van een weekbericht van Pouya">
-      <div class="wb-h"><strong>Weekbericht, week 6</strong><span>Van Pouya Ghasemi</span></div>
-      <dl>
-        <div><dt>Gedaan</dt><dd>De stalen balk ligt erin en de stempels zijn weg. De nieuwe groepen in de meterkast zijn aangelegd.</dd></div>
-        <div><dt>Volgende week</dt><dd>Stucwerk in de woonkamer. Dinsdagochtend is de stroom een paar uur af, dat laat ik u maandag precies weten.</dd></div>
-        <div><dt>Van u nodig</dt><dd>Uw keuze voor de vloertegels voor vrijdag. Dan zijn ze op tijd binnen.</dd></div>
-      </dl>
-    </figure><p class="wb-cap">Elke week stuurt Pouya u zo'n bericht. Loopt iets uit, zoals een vergunning of een levering, dan leest u ook wat het voor de planning betekent.</p></div>
+    <div class="ph-media ph-wb"><div class="wbx" data-wb role="group" aria-label="Voorbeeld van drie weekberichten van Pouya">
+        <div class="wbx-tabs" role="tablist" aria-label="Weekberichten"><button type="button" role="tab" id="wbt-4" aria-controls="wbp-4" aria-selected="false" tabindex="-1">Week 4</button><button type="button" role="tab" id="wbt-5" aria-controls="wbp-5" aria-selected="false" tabindex="-1">Week 5</button><button type="button" role="tab" id="wbt-6" aria-controls="wbp-6" aria-selected="true" tabindex="0">Week 6</button></div>
+        <div class="wbx-st" data-d="2"><p class="wbx-typ" aria-hidden="true"><img src="img/team/pouya-sq-160.webp" alt="" width="160" height="160">Pouya typt<span class="dots"><i></i><i></i><i></i></span></p>
+        <article class="msg" role="tabpanel" id="wbp-4" aria-labelledby="wbt-4" hidden><header class="msg-h"><img src="img/team/pouya-sq-160.webp" alt="" width="160" height="160"><div><strong>Pouya Ghasemi</strong><span>Nederdam · week 4</span></div><time>vr 16:10</time></header><div class="msg-b"><p>Goedemiddag Sandra, de stand van week 4.</p><p><b>Gedaan.</b> De keuken is eruit, de vloer is afgedekt en de stempels staan.</p><p><b>Volgende week.</b> Slopen en de balk plaatsen.</p><div class="msg-task"><p class="k">Van u nodig</p><p>Mogen we het oude keukenblok afvoeren? Een kort ‘ja’ is genoeg.</p></div></div></article><article class="msg" role="tabpanel" id="wbp-5" aria-labelledby="wbt-5" hidden><header class="msg-h"><img src="img/team/pouya-sq-160.webp" alt="" width="160" height="160"><div><strong>Pouya Ghasemi</strong><span>Nederdam · week 5</span></div><time>vr 17:05</time></header><div class="msg-b"><p>Goedemiddag Sandra, de stand van week 5.</p><p><b>Gedaan.</b> De muur tussen keuken en kamer is eruit en de stalen balk is geplaatst. De stempels blijven staan tot de constructeur heeft gekeken.</p><figure class="msg-att"><img src="img/opt/vak-bouw-800.webp" alt="De balk op de stempels, woensdag" width="800" height="533" loading="lazy" decoding="async"><figcaption>De balk op de stempels, woensdag</figcaption></figure><p><b>Volgende week.</b> Stempels eruit en de nieuwe groepen in de meterkast.</p><div class="msg-task msg-task--0"><p class="k">Van u nodig</p><p>Niets deze week.</p></div></div></article><article class="msg" role="tabpanel" id="wbp-6" aria-labelledby="wbt-6"><header class="msg-h"><img src="img/team/pouya-sq-160.webp" alt="" width="160" height="160"><div><strong>Pouya Ghasemi</strong><span>Nederdam · week 6</span></div><time>vr 16:30</time></header><div class="msg-b"><p>Goedemiddag Sandra, de stand van week 6.</p><p><b>Gedaan.</b> De stalen balk ligt erin en de stempels zijn weg. De nieuwe groepen in de meterkast zijn aangelegd.</p><figure class="msg-att"><img src="img/opt/hero-voor-800.webp" alt="De woonkamer zonder stempels, vrijdag" width="800" height="533" loading="lazy" decoding="async"><figcaption>De woonkamer zonder stempels, vrijdag</figcaption></figure><p><b>Volgende week.</b> Stucwerk in de woonkamer. Dinsdagochtend is de stroom een paar uur af, dat laat ik u maandag precies weten.</p><div class="msg-task"><p class="k">Van u nodig</p><p>Uw keuze voor de vloertegels, vóór vrijdag. Dan zijn ze op tijd binnen.</p></div></div></article></div>
+        <p class="wbx-cap">Een voorbeeld. Elke week stuurt Pouya u zo’n bericht, via WhatsApp, e-mail of het kanaal dat u wilt.</p>
+      </div></div>
   </div>
 </section>
 
@@ -199,4 +189,20 @@
   rm.addEventListener&&rm.addEventListener('change',up);
   up();
 })();
+</script>
+<script>
+/* Weekly messages: tabs between weeks; the newest message arrives once, after a short "typing" line. */
+document.querySelectorAll('[data-wb]').forEach(function(w){
+  var tabs=[].slice.call(w.querySelectorAll('[role=tab]')),pans=[].slice.call(w.querySelectorAll('[role=tabpanel]')),st=w.querySelector('.wbx-st');
+  function sel(i,f){tabs.forEach(function(t,k){t.setAttribute('aria-selected',k==i?'true':'false');t.tabIndex=k==i?0:-1});
+    pans.forEach(function(p,k){p.hidden=k!=i});st.dataset.d=i;if(f)tabs[i].focus()}
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){sel(i)});
+    t.addEventListener('keydown',function(e){var d=e.key=='ArrowRight'?1:e.key=='ArrowLeft'?-1:0;if(e.key=='Home')d=-i;if(e.key=='End')d=tabs.length-1-i;
+      if(d){e.preventDefault();sel((i+d+tabs.length)%tabs.length,true)}})});
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  w.classList.add('is-wait');
+  var io=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io.disconnect();
+    w.classList.add('is-typing');setTimeout(function(){w.classList.remove('is-typing','is-wait')},1100)},{threshold:.35});
+  io.observe(st);
+});
 </script>

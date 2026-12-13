@@ -733,15 +733,49 @@ html.pw-on .plan2.in .ms{opacity:1;transition:opacity .4s ease calc(var(--d,0ms)
 .pw-ph{margin:0;aspect-ratio:4/5;overflow:hidden;background:var(--paper-2)}
 .pw-ph img{width:100%;height:100%;object-fit:cover;display:block}
 .pw-txt .lead{margin:20px 0 0;color:var(--ink-2)}
-.pw .wb{margin:32px 0 0;padding:clamp(22px,2.4vw,32px);background:var(--paper);border:1px solid var(--line);border-radius:2px;max-width:560px}
-.pw .wb-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding-bottom:16px;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink-2)}
-.pw .wb-h strong{font-weight:500;color:var(--ink)}
-.pw .wb dl{margin:0}
-.pw .wb dl div{padding:14px 0;border-bottom:1px solid var(--line)}
-.pw .wb dl div:last-child{border-bottom:0;padding-bottom:0}
-.pw .wb dt{font-size:15px;font-weight:500;color:var(--ink)}
-.pw .wb dd{margin:4px 0 0;color:var(--ink-2);font-size:16px}
-.pw .wb figcaption{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--ink-2)}
+/* weekly message from Pouya: a received message, three weeks stacked, one arrival moment */
+.wbx{margin:32px 0 0;max-width:560px}
+.wbx-tabs{display:flex;gap:2px;border-bottom:1px solid var(--line)}
+.wbx-tabs button{min-height:44px;padding:0 14px;margin-bottom:-1px;border:0;border-bottom:2px solid transparent;background:none;font:inherit;font-size:15px;color:var(--ink-2);cursor:pointer;font-variant-numeric:tabular-nums}
+.wbx-tabs button:first-child{padding-left:0}
+.wbx-tabs [aria-selected=true]{color:var(--ink);border-bottom-color:var(--bronze)}
+@media (hover:hover) and (pointer:fine){.wbx-tabs button:hover{color:var(--ink)}}
+.wbx-st{position:relative;margin-top:16px;padding-bottom:12px}
+.wbx-st::before,.wbx-st::after{content:"";position:absolute;height:12px;background:var(--paper);border:1px solid var(--line);border-top:0;transition:opacity .3s ease}
+.wbx-st::before{left:10px;right:10px;bottom:6px;z-index:0}
+.wbx-st::after{left:20px;right:20px;bottom:0;z-index:-1}
+.wbx-st[data-d="1"]::after,.wbx-st[data-d="0"]::after,.wbx-st[data-d="0"]::before{opacity:0}
+.msg{position:relative;z-index:1;background:var(--paper);border:1px solid var(--line);box-shadow:0 1px 2px rgba(14,14,14,.04),0 12px 28px -18px rgba(14,14,14,.28);padding:18px 22px 22px;transition:opacity .45s var(--ease-out),transform .55s var(--ease-out)}
+.msg-h{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:0 12px;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.msg-h img{display:block;width:40px;height:40px;object-fit:cover;object-position:50% 20%}
+.msg-h strong{display:block;font-weight:500;font-size:15px;line-height:1.3;color:var(--ink)}
+.msg-h span{display:block;font-size:14px;line-height:1.3;color:var(--ink-2)}
+.msg-h time{align-self:start;font-size:14px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.msg-b{padding-top:16px;font-size:16px;line-height:1.55;color:var(--ink-2)}
+.msg-b p{margin:0 0 12px}
+.msg-b b{font-weight:500;color:var(--ink)}
+.msg-att{margin:2px 0 14px;width:min(100%,240px)}
+.msg-att img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.msg-att figcaption{margin-top:6px;font-size:13px;line-height:1.4;color:var(--ink-2)}
+.msg-task{margin-top:16px;padding:12px 14px 14px;background:var(--paper-2)}
+.msg-task .k{display:flex;align-items:center;gap:8px;margin:0;font-size:13px;font-weight:500;color:var(--bronze-text)}
+.msg-task .k::before{content:"";width:9px;height:9px;border:1.5px solid var(--bronze-text);background:var(--paper)}
+.msg-task p:last-child{margin:4px 0 0;color:var(--ink)}
+.msg-task--0 .k{color:var(--ink-2)}
+.msg-task--0 .k::before{border-color:var(--stone)}
+.msg-task--0 p:last-child{color:var(--ink-2)}
+.wbx-cap{margin:14px 0 0;font-size:14px;color:var(--ink-2);max-width:36em}
+.wbx-typ{position:absolute;top:0;left:0;z-index:2;display:flex;align-items:center;gap:10px;margin:0;font-size:14px;color:var(--ink-2);opacity:0;transition:opacity .2s ease;pointer-events:none}
+.wbx-typ img{width:28px;height:28px;object-fit:cover;object-position:50% 20%}
+.wbx-typ .dots{display:inline-flex;gap:3px;margin-left:2px}
+.wbx-typ i{width:4px;height:4px;background:var(--bronze-text);animation:wbdot 1s linear infinite}
+.wbx-typ i:nth-child(2){animation-delay:.15s}.wbx-typ i:nth-child(3){animation-delay:.3s}
+@keyframes wbdot{0%,60%,100%{opacity:.25}30%{opacity:1}}
+.wbx.is-wait .msg{opacity:0;transform:translateY(12px)}
+.wbx.is-wait .wbx-st::before,.wbx.is-wait .wbx-st::after{opacity:0}
+.wbx.is-typing .wbx-typ{opacity:1}
+@media (max-width:520px){.msg{padding:16px 16px 18px}.wbx-tabs button{padding:0 12px}}
+@media (prefers-reduced-motion:reduce){.msg,.wbx-st::before,.wbx-st::after,.wbx-typ{transition:none}.wbx-typ i{animation:none}}
 @media (max-width:900px){.pw-in{grid-template-columns:minmax(0,1fr)}.pw-ph{aspect-ratio:4/3;max-height:420px}.pw-ph img{object-position:50% 22%}}
 .rev-head .rev-note{margin:10px 0 0;font-size:15px;color:var(--ink-2)}
 .nb3{padding:clamp(48px,5vw,72px) 0 0}
