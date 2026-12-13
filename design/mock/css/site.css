@@ -758,11 +758,11 @@ html.pw-on .plan2.in .ms{opacity:1;transition:opacity .4s ease calc(var(--d,0ms)
 .msg-att img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
 .msg-att figcaption{margin-top:6px;font-size:13px;line-height:1.4;color:var(--ink-2)}
 .msg-task{margin-top:16px;padding:12px 14px 14px;background:var(--paper-2)}
-.msg-task .k{display:flex;align-items:center;gap:8px;margin:0;font-size:13px;font-weight:500;color:var(--bronze-text)}
-.msg-task .k::before{content:"";width:9px;height:9px;border:1.5px solid var(--bronze-text);background:var(--paper)}
+.msg-task .k{display:flex;align-items:center;gap:6px;margin:0;font-size:13px;font-weight:500;color:var(--bronze-text)}
+.msg-task .k svg{flex:none;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round}
 .msg-task p:last-child{margin:4px 0 0;color:var(--ink)}
 .msg-task--0 .k{color:var(--ink-2)}
-.msg-task--0 .k::before{border-color:var(--stone)}
+
 .msg-task--0 p:last-child{color:var(--ink-2)}
 .wbx-cap{margin:14px 0 0;font-size:14px;color:var(--ink-2);max-width:36em}
 .wbx-typ{position:absolute;top:0;left:0;z-index:2;display:flex;align-items:center;gap:10px;margin:0;font-size:14px;color:var(--ink-2);opacity:0;transition:opacity .2s ease;pointer-events:none}
