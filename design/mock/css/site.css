@@ -120,7 +120,7 @@ html.hd-moved .hd{box-shadow:0 1px 0 var(--line)}
 .cmp.is-jump .na{transition:clip-path .25s var(--ease-out)}
 .cmp.is-jump .seam{transition:left .25s var(--ease-out)}
 .seam{position:absolute;top:0;bottom:0;left:var(--x,50%);width:0;z-index:3}
-.seam::before{content:"";position:absolute;top:0;bottom:0;left:-5px;width:10px;background:#141412;box-shadow:inset 3px 0 0 #2E2D29}
+.seam::before{content:"";position:absolute;top:0;bottom:0;left:-1px;width:2px;background:var(--paper);box-shadow:0 0 0 1px rgba(14,14,14,.16)}
 .grip{position:absolute;top:50%;left:-22px;width:44px;height:64px;margin-top:-32px;display:flex;align-items:center;justify-content:center;gap:2px;background:#141412;color:var(--on-dark);border-radius:2px;cursor:ew-resize}
 .grip svg{width:8px;height:12px}
 .grip:focus-visible{outline:2px solid var(--on-dark);outline-offset:3px}
@@ -130,16 +130,7 @@ html.hd-moved .hd{box-shadow:0 1px 0 var(--line)}
 .hero .lead{color:var(--ink)}
 .hero .acts{margin-top:28px;display:flex;align-items:center;gap:28px;flex-wrap:wrap}
 .hero .after{margin-top:16px;font-size:15px;color:var(--ink-2)}
-/* Pinned hero: the first screen holds still while the photo turns from "tijdens" into "na", then the page moves on.
-   Fill mode (wide screens): photo + text fill the viewport exactly. Otherwise the hero keeps its natural size and is pinned
-   just under the header, so the photo stays whole and the rest of the text waits below the fold. Set by script. */
-html.hero-pinned .hero{padding-bottom:0;height:var(--heroh)}
-html.hero-pinned .hero-pin{position:sticky;top:var(--hdh,76px);padding-bottom:36px}
-html.hero-fill .hero-pin{height:calc(100svh - var(--hdh,76px));display:flex;flex-direction:column}
-html.hero-fill .cmp{flex:1 1 auto;height:auto;min-height:0;aspect-ratio:auto}
 .seam{transition:opacity .2s ease}
-.cmp.is-end .seam{opacity:0}
-.cmp.is-end .seam:focus-within{opacity:1}
 .cap{display:flex;justify-content:space-between;gap:16px;padding-top:12px;font-size:15px;color:var(--ink-2)}
 
 /* ---------- two disciplines: two doors, nothing else ---------- */
@@ -428,7 +419,6 @@ html.cs-on .case-media.in{opacity:1;clip-path:inset(0 0 0 0);transition:opacity 
    Inside a beat the spacing is tight (16-40px); between beats it is generous (--sec). */
 :root{--sec:clamp(56px,6vw,88px)}
 .hero{padding-bottom:0}
-html.hero-pinned .hero-pin{padding-bottom:24px}
 .dis{padding-block:var(--sec)}
 .dis .tiles{margin-top:40px;gap:32px}
 .tiles > :nth-child(2){margin-top:0}
@@ -583,8 +573,12 @@ html.rv-on .sd.in{opacity:1;transform:none;transition:opacity .7s var(--ease-out
 /* hero: the two states named on the photo itself, fading out as their side closes */
 .cmp .side{position:absolute;top:16px;z-index:3;font:500 13px/1 var(--sans);letter-spacing:.02em;background:rgba(14,14,14,.74);color:var(--paper);padding:8px 10px;border-radius:2px;pointer-events:none;transition:opacity .2s ease}
 .cmp .side--v{left:16px}.cmp .side--n{right:16px}
+/* Opening reveal (script): both photos start 4% larger and settle while the seam sweeps; labels wait for the end */
+.cmp img{transform-origin:50% 40%}
+.cmp.is-zoom img{transform:scale(1.04)}
+.cmp.is-intro .side{opacity:0;transition:none}
+.cmp .side{transition:opacity .3s ease}
 .cmp.v-off .side--v,.cmp.n-off .side--n{opacity:0}
-.cmp.is-end .seam{opacity:1}
 .cap{justify-content:flex-start}
 .cap a{color:var(--ink-2);text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:1px;text-underline-offset:4px}
 @media (hover:hover) and (pointer:fine){.cap a:hover{color:var(--ink);text-decoration-color:currentColor}}
@@ -883,7 +877,6 @@ html.pw-on .plan2.in .ms{opacity:1;transition:opacity .4s ease calc(var(--d,0ms)
 }
 /* Touch targets: standalone links are at least 44px tall */
 .more,.ig,.rq-lnk,.close .bigtel{min-height:44px;display:inline-flex;align-items:center}
-.ft2 .f2-contact a{gap:.3em}
 .rq-lnk{margin-top:2px}
 .ft2 .legal{align-items:center;row-gap:0;padding-top:12px}
 .cap a{display:inline-block;padding:11px 0;margin:-11px 0}

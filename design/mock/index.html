@@ -123,7 +123,7 @@ html.hd-moved .hd{box-shadow:0 1px 0 var(--line)}
 .cmp.is-jump .na{transition:clip-path .25s var(--ease-out)}
 .cmp.is-jump .seam{transition:left .25s var(--ease-out)}
 .seam{position:absolute;top:0;bottom:0;left:var(--x,50%);width:0;z-index:3}
-.seam::before{content:"";position:absolute;top:0;bottom:0;left:-5px;width:10px;background:#141412;box-shadow:inset 3px 0 0 #2E2D29}
+.seam::before{content:"";position:absolute;top:0;bottom:0;left:-1px;width:2px;background:var(--paper);box-shadow:0 0 0 1px rgba(14,14,14,.16)}
 .grip{position:absolute;top:50%;left:-22px;width:44px;height:64px;margin-top:-32px;display:flex;align-items:center;justify-content:center;gap:2px;background:#141412;color:var(--on-dark);border-radius:2px;cursor:ew-resize}
 .grip svg{width:8px;height:12px}
 .grip:focus-visible{outline:2px solid var(--on-dark);outline-offset:3px}
@@ -133,16 +133,7 @@ html.hd-moved .hd{box-shadow:0 1px 0 var(--line)}
 .hero .lead{color:var(--ink)}
 .hero .acts{margin-top:28px;display:flex;align-items:center;gap:28px;flex-wrap:wrap}
 .hero .after{margin-top:16px;font-size:15px;color:var(--ink-2)}
-/* Pinned hero: the first screen holds still while the photo turns from "tijdens" into "na", then the page moves on.
-   Fill mode (wide screens): photo + text fill the viewport exactly. Otherwise the hero keeps its natural size and is pinned
-   just under the header, so the photo stays whole and the rest of the text waits below the fold. Set by script. */
-html.hero-pinned .hero{padding-bottom:0;height:var(--heroh)}
-html.hero-pinned .hero-pin{position:sticky;top:var(--hdh,76px);padding-bottom:36px}
-html.hero-fill .hero-pin{height:calc(100svh - var(--hdh,76px));display:flex;flex-direction:column}
-html.hero-fill .cmp{flex:1 1 auto;height:auto;min-height:0;aspect-ratio:auto}
 .seam{transition:opacity .2s ease}
-.cmp.is-end .seam{opacity:0}
-.cmp.is-end .seam:focus-within{opacity:1}
 .cap{display:flex;justify-content:space-between;gap:16px;padding-top:12px;font-size:15px;color:var(--ink-2)}
 
 /* ---------- two disciplines: two doors, nothing else ---------- */
@@ -431,7 +422,6 @@ html.cs-on .case-media.in{opacity:1;clip-path:inset(0 0 0 0);transition:opacity 
    Inside a beat the spacing is tight (16-40px); between beats it is generous (--sec). */
 :root{--sec:clamp(56px,6vw,88px)}
 .hero{padding-bottom:0}
-html.hero-pinned .hero-pin{padding-bottom:24px}
 .dis{padding-block:var(--sec)}
 .dis .tiles{margin-top:40px;gap:32px}
 .tiles > :nth-child(2){margin-top:0}
@@ -586,8 +576,12 @@ html.rv-on .sd.in{opacity:1;transform:none;transition:opacity .7s var(--ease-out
 /* hero: the two states named on the photo itself, fading out as their side closes */
 .cmp .side{position:absolute;top:16px;z-index:3;font:500 13px/1 var(--sans);letter-spacing:.02em;background:rgba(14,14,14,.74);color:var(--paper);padding:8px 10px;border-radius:2px;pointer-events:none;transition:opacity .2s ease}
 .cmp .side--v{left:16px}.cmp .side--n{right:16px}
+/* Opening reveal (script): both photos start 4% larger and settle while the seam sweeps; labels wait for the end */
+.cmp img{transform-origin:50% 40%}
+.cmp.is-zoom img{transform:scale(1.04)}
+.cmp.is-intro .side{opacity:0;transition:none}
+.cmp .side{transition:opacity .3s ease}
 .cmp.v-off .side--v,.cmp.n-off .side--n{opacity:0}
-.cmp.is-end .seam{opacity:1}
 .cap{justify-content:flex-start}
 .cap a{color:var(--ink-2);text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:1px;text-underline-offset:4px}
 @media (hover:hover) and (pointer:fine){.cap a:hover{color:var(--ink);text-decoration-color:currentColor}}
@@ -886,7 +880,6 @@ html.pw-on .plan2.in .ms{opacity:1;transition:opacity .4s ease calc(var(--d,0ms)
 }
 /* Touch targets: standalone links are at least 44px tall */
 .more,.ig,.rq-lnk,.close .bigtel{min-height:44px;display:inline-flex;align-items:center}
-.ft2 .f2-contact a{gap:.3em}
 .rq-lnk{margin-top:2px}
 .ft2 .legal{align-items:center;row-gap:0;padding-top:12px}
 .cap a{display:inline-block;padding:11px 0;margin:-11px 0}
@@ -936,7 +929,7 @@ html.pw-on .plan2.in .ms{opacity:1;transition:opacity .4s ease calc(var(--d,0ms)
 <main id="main" tabindex="-1">
 
 <section class="hero" aria-labelledby="h1"><div class="hero-pin">
-  <figure class="cmp sb" id="cmp" style="--x:50%" aria-label="Dezelfde woonkamer tijdens en na de verbouwing">
+  <figure class="cmp sb" id="cmp" style="--x:100%" aria-label="Dezelfde woonkamer tijdens en na de verbouwing">
     <img class="voor" src="img/opt/hero-voor-1536.webp" srcset="img/opt/hero-voor-800.webp 800w, img/opt/hero-voor-1536.webp 1536w" sizes="100vw" alt="De benedenverdieping tijdens de verbouwing: stalen balken, open houten plafond, een bouwtekening op de werktafel" width="1536" height="1024" fetchpriority="high">
     <img class="na" src="img/opt/hero-na-1536.webp" srcset="img/opt/hero-na-800.webp 800w, img/opt/hero-na-1536.webp 1536w" sizes="100vw" alt="Dezelfde ruimte afgewerkt, met maatwerkkasten en een open keuken" width="1536" height="1024">
     <span class="side side--v" aria-hidden="true">Tijdens</span><span class="side side--n" aria-hidden="true">Na</span>
@@ -1199,8 +1192,7 @@ html.pw-on .plan2.in .ms{opacity:1;transition:opacity .4s ease calc(var(--d,0ms)
       </nav>
       <div class="f2-contact">
         <p class="f2-h">Contact</p>
-        <a href="tel:+31644052905">Pouya <span class="nb">06 44052905</span></a>
-        <a href="tel:+31642241075">Kantoor <span class="nb">06 42241075</span></a>
+        <a href="tel:+31642241075" class="nb">06 42241075</a>
         <a href="mailto:info@nederdambouw.nl">info@nederdambouw.nl</a>
         <ul class="soc" aria-label="Volg Nederdam">
           <li><a href="#" aria-label="Nederdam op Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a></li>
@@ -1225,7 +1217,7 @@ html.pw-on .plan2.in .ms{opacity:1;transition:opacity .4s ease calc(var(--d,0ms)
 (function(){
   var cmp=document.getElementById('cmp'),grip=document.getElementById('grip');if(!cmp||!grip)return;
   var x=50,user=false,drag=false,id=null,sx=0,sy=0,decided=false,raf=0,hint=null;
-  function set(v,announce){x=Math.max(0,Math.min(100,v));if(announce!==false){user=true;cmp.classList.remove('is-end')}cmp.style.setProperty('--x',x+'%');var cw=cmp.clientWidth;cmp.classList.toggle('v-off',x*cw/100<96);cmp.classList.toggle('n-off',(100-x)*cw/100<72);
+  function set(v,announce){x=Math.max(0,Math.min(100,v));if(announce!==false)user=true;cmp.style.setProperty('--x',x+'%');var cw=cmp.clientWidth;cmp.classList.toggle('v-off',x*cw/100<96);cmp.classList.toggle('n-off',(100-x)*cw/100<72);
     if(announce!==false){grip.setAttribute('aria-valuenow',Math.round(x));
       grip.setAttribute('aria-valuetext',x<10?'Afgewerkt':x>90?'Tijdens de verbouwing':Math.round(100-x)+' procent afgewerkt')}}
   function pct(e){var r=cmp.getBoundingClientRect();return (e.clientX-r.left)/r.width*100}
@@ -1257,41 +1249,24 @@ html.pw-on .plan2.in .ms{opacity:1;transition:opacity .4s ease calc(var(--d,0ms)
     else if(k==='PageDown')v=x-25;else if(k==='PageUp')v=x+25;else if(k==='Home')v=0;else if(k==='End')v=100;
     if(v!==null){e.preventDefault();set(v)}
   });
-  /* Scroll tells the story. Where the hero fits on screen it is pinned for most of a screen of scrolling:
-     hold on "tijdens" (0-12%), sweep to "na" (12-70%, smoothstep), hold on "na" (70-100%), then the page moves on.
-     Elsewhere (short screens) the seam sweeps while the hero scrolls away. Seam follows scroll 1:1; after a drag,
-     tap or key press it eases back to the scroll position on the next scroll instead of jumping.
-     Reduced motion: no pin, frame stays at 50/50 and works by hand only. */
-  var rm=matchMedia('(prefers-reduced-motion:reduce)'),root=document.documentElement,hd=document.querySelector('.hd'),
-      X0=86,q=0,catchUp=false,pinned=false;
-  var hero=cmp.closest('.hero'),pin=cmp.closest('.hero-pin'),lw=0,lh=0;
-  function layout(force){
-    if(!force&&innerWidth===lw&&Math.abs(innerHeight-lh)<120)return; /* ignore mobile address-bar resizes */
-    lw=innerWidth;lh=innerHeight;
-    root.classList.remove('hero-pinned','hero-fill');pinned=false;hero.style.removeProperty('--heroh');
-    if(rm.matches||innerWidth<=760)return;
-    root.style.setProperty('--hdh',(hd?hd.offsetHeight:0)+'px');
-    var natural=cmp.offsetHeight;
-    root.classList.add('hero-pinned','hero-fill');
-    if(cmp.offsetHeight<natural*.85)root.classList.remove('hero-fill');
-    hero.style.setProperty('--heroh',(pin.offsetHeight+Math.round(innerHeight*.8))+'px');pinned=true;
+  /* Opening reveal, once: open on "tijdens", hold half a second, sweep the seam to 25% in 1.4s while both photos
+     settle from 104% to 100%, then fade in the labels. Any touch, click or key on the slider stops it and hands over.
+     Loaded scrolled past the hero, or reduced motion: no reveal, the frame rests (at 25%, or 50/50 for reduced motion). */
+  var rm=matchMedia('(prefers-reduced-motion:reduce)'),X1=25,DUR=1400,DELAY=500,t0=0;
+  function ease(t){/* cubic-bezier(0.77,0,0.175,1) */var a=0,b=1;for(var k=0;k<20;k++){var m=(a+b)/2,
+    bx=3*m*(1-m)*(1-m)*.77+3*m*m*(1-m)*.175+m*m*m;if(bx<t)a=m;else b=m}var u=(a+b)/2;return 3*u*u*(1-u)+u*u*u}
+  function finish(){stopHint();zoom(0);cmp.classList.remove('is-zoom','is-intro');grip.setAttribute('aria-valuenow',Math.round(x));
+    grip.setAttribute('aria-valuetext',Math.round(100-x)+' procent afgewerkt')}
+  var imgs=cmp.querySelectorAll('img');function zoom(z){for(var k=0;k<imgs.length;k++)imgs[k].style.transform=z?'scale('+z+')':''}
+  function frame(now){if(!hint)return;if(!t0)t0=now;var t=Math.min(1,(now-t0)/DUR),e=ease(t);set(100-(100-X1)*e,false);zoom(1+.04*(1-e));
+    if(t<1)hint.raf=requestAnimationFrame(frame);else{hint=null;finish()}}
+  if(rm.matches)set(50,false);
+  else if(cmp.getBoundingClientRect().bottom<innerHeight*.3)set(X1,false);
+  else{
+    cmp.classList.add('is-zoom','is-intro');set(100,false);
+    hint={cancel:function(){clearTimeout(hint.to);cancelAnimationFrame(hint.raf);for(var k=0;k<imgs.length;k++)imgs[k].style.transition='transform .25s cubic-bezier(0.23,1,0.32,1)';zoom(0);cmp.classList.remove('is-zoom','is-intro')}};
+    hint.to=setTimeout(function(){if(!hint)return;zoom(1.04);cmp.classList.remove('is-zoom');hint.raf=requestAnimationFrame(frame)},DELAY);
   }
-  function target(){
-    if(pinned){var trk=hero.offsetHeight-pin.offsetHeight;
-      var p=Math.max(0,Math.min(1,scrollY/Math.max(1,trk))),t=Math.max(0,Math.min(1,(p-.12)/.58));
-      return X0*(1-t*t*(3-2*t))}
-    var r=Math.max(0,Math.min(1,scrollY/Math.max(cmp.offsetHeight*.62,innerHeight*.45)));return X0*(1-r);
-  }
-  function scrub(){q=0;if(rm.matches)return;
-    var t=target(),v=t;
-    if(catchUp){v=x+(t-x)*.2;if(Math.abs(t-v)<.4){v=t;catchUp=false}else q=requestAnimationFrame(scrub)}
-    set(v,false);
-    var n=Math.round(x);grip.setAttribute('aria-valuenow',n);grip.setAttribute('aria-valuetext',n<10?'Afgewerkt':n>90?'Tijdens de verbouwing':(100-n)+' procent afgewerkt')}
-  function req(){if(user)return;if(!q)q=requestAnimationFrame(scrub)}
-  addEventListener('scroll',req,{passive:true});
-  var rz=0;addEventListener('resize',function(){cancelAnimationFrame(rz);rz=requestAnimationFrame(function(){layout();scrub()})});
-  rm.addEventListener&&rm.addEventListener('change',function(){layout(true);if(rm.matches){set(50,false);cmp.classList.remove('is-end')}else scrub()});
-  layout(true);scrub();
 })();
 </script>
 
