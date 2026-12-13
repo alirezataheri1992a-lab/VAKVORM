@@ -93,6 +93,26 @@
   .pg--werkwijze .fz .lb{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal;display:block;margin-bottom:4px;font-size:15px;font-weight:600;line-height:1.3;color:var(--ink)}
 }
 @media (max-width:420px){.pg--werkwijze .of td:last-child{white-space:normal}}
+/* Progress line: a bronze line down the phases fills while scrolling; each phase lights up as it reaches the middle
+   of the screen, and the decision rows take their darker ground only then. Text stays readable throughout.
+   Without script or with reduced motion the line is full and every phase is on. */
+.pg--werkwijze .fz-k,.pg--werkwijze .fz{padding-left:40px}
+.pg--werkwijze .fz{position:relative;--p:1}
+.pg--werkwijze .fz::before,.pg--werkwijze .fz::after{content:"";position:absolute;left:11px;top:0;bottom:0;width:1px;background:var(--line)}
+.pg--werkwijze .fz::after{left:10px;width:3px;background:var(--bronze);transform-origin:50% 0;transform:scaleY(var(--p))}
+.pg--werkwijze .fz > li{position:relative}
+.pg--werkwijze .fz > li::before{content:"";position:absolute;left:-35px;top:30px;width:13px;height:13px;border-radius:50%;background:var(--paper-2);border:1.5px solid var(--stone);box-sizing:border-box;z-index:1;transition:background-color .3s ease,border-color .3s ease}
+.pg--werkwijze .fz > li.is-on::before{background:var(--bronze);border-color:var(--bronze)}
+.pg--werkwijze .fz.is-anim h3{color:var(--ink-2);transition:color .3s ease}
+.pg--werkwijze .fz.is-anim > li.is-on h3{color:var(--ink)}
+.pg--werkwijze .fz.is-anim > li.dm .u{background:var(--paper);transition:background-color .5s ease}
+.pg--werkwijze .fz.is-anim > li.dm.is-on .u{background:color-mix(in srgb,var(--stone) 45%,var(--paper))}
+@media (max-width:900px){
+  .pg--werkwijze .fz{padding-left:32px}
+  .pg--werkwijze .fz::before{left:7px}.pg--werkwijze .fz::after{left:6px}
+  .pg--werkwijze .fz > li::before{left:-31px;top:27px}
+}
+@media (prefers-reduced-motion:reduce){.pg--werkwijze .fz *,.pg--werkwijze .fz > li::before{transition:none!important}}
 </style>
 <section class="ph wrap" aria-labelledby="ph-h">
   <nav class="bc" aria-label="Kruimelpad"><ol><li><a href="index.html">Home</a></li><li><span aria-current="page">Werkwijze</span></li></ol></nav>
@@ -218,6 +238,23 @@
 </section>
 
 <section class="endcta" aria-labelledby="end-h"><div class="wrap endcta-in"><div><h2 class="h2" id="end-h">Bespreek uw plan met Pouya</h2><p>Drie korte vragen, en binnen 3 werkdagen belt of mailt hij u. Het eerste gesprek is vrijblijvend.</p></div><div class="acts"><a class="btn" href="aanvraag.html">Start uw project</a><p class="pg-tel">Of bel Pouya direct<a href="tel:+31644052905">06 44052905</a></p></div></div></section>
+
+<script>
+/* Werkwijze: progress line along the phases, linked to scroll (see the style block above). */
+(function(){
+  var fz=document.querySelector('.pg--werkwijze .fz');if(!fz)return;
+  var lis=[].slice.call(fz.children),rm=matchMedia('(prefers-reduced-motion:reduce)'),q=0;
+  function all(){fz.classList.remove('is-anim');fz.style.setProperty('--p',1);lis.forEach(function(l){l.classList.add('is-on')})}
+  function up(){q=0;if(rm.matches)return all();fz.classList.add('is-anim');
+    var r=fz.getBoundingClientRect(),c=innerHeight*.55;
+    fz.style.setProperty('--p',Math.max(0,Math.min(1,(c-r.top)/r.height)).toFixed(4));
+    lis.forEach(function(l){l.classList.toggle('is-on',l.getBoundingClientRect().top+30<c)})}
+  addEventListener('scroll',function(){if(!q)q=requestAnimationFrame(up)},{passive:true});
+  addEventListener('resize',function(){if(!q)q=requestAnimationFrame(up)});
+  rm.addEventListener&&rm.addEventListener('change',up);
+  up();
+})();
+</script>
 
 </main>
 
