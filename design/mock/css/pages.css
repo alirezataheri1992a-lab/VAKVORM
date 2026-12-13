@@ -379,12 +379,63 @@ figcaption.cap2{margin-top:10px;font-size:14px;line-height:1.45;color:var(--ink-
 .fz-tabs [role=tab][aria-selected=true] .n{color:var(--ink)}
 .fz-body h3{margin-top:0}
 
-/* the six points before the closing date: a plain ruled list */
-.nb-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.nb-list li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:6px 64px;padding:20px 0 22px;border-bottom:1px solid var(--line)}
-.nb-list h3{margin:0;font:500 19px/1.35 var(--sans)}
-.nb-list p{margin:0;color:var(--ink-2);max-width:40em}
-.nb-reg .sec-head .lead{max-width:none}
+/* the six points before the closing date: a legend in the line language of the room drawing, with a tick box per point */
+.nb-reg .sec-head .lead{max-width:44em}
+.nb-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(40px,5vw,80px)}
+.nb-list li{position:relative;display:grid;grid-template-columns:80px minmax(0,1fr) 44px;gap:0 24px;align-items:start;padding:24px 0 26px;border-bottom:1px solid var(--line)}
+.nb-list li:nth-child(-n+2){border-top:1px solid var(--line)}
+.nb-tx label{display:block;font:500 19px/1.35 var(--sans);color:var(--ink);cursor:pointer}
+/* the whole row toggles the box */
+.nb-tx label::after{content:"";position:absolute;inset:0}
+.nb-tx p{margin:6px 0 0;color:var(--ink-2);max-width:36em;transition:color .2s ease}
+.nb-sym{box-sizing:border-box;width:80px;height:56px;padding:8px;margin-top:-4px;background:var(--paper);border:1px solid var(--line);overflow:visible}
+.nb-sym path,.nb-sym rect,.nb-sym circle{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.nb-sym .w{stroke:var(--ink);stroke-width:1.6}
+.nb-sym .s{stroke:var(--stone);stroke-width:1}
+.nb-sym .p{stroke:var(--bronze-text);stroke-width:1.4;stroke-dasharray:4 3}
+.nb-sym .b{fill:var(--paper);stroke:var(--bronze-text);stroke-width:1.4}
+.nb-sym .b2{stroke:var(--bronze-text);stroke-width:1.4}
+.nb-sym .d{stroke:var(--bronze-text);stroke-width:1}
+.nb-sym .h{stroke:var(--bronze-text);stroke-width:1}
+.nb-sym .pl{fill:var(--paper);stroke:var(--bronze-text);stroke-width:1.2}
+.nb-sym .oak{fill:color-mix(in srgb,var(--olive) 16%,var(--paper));stroke:var(--olive);stroke-width:1.4}
+.nb-sym .tv{fill:var(--taupe);stroke:var(--taupe)}
+/* tick box: drawn like the boxes in the drawing, bronze when done */
+.nb-ck{appearance:none;-webkit-appearance:none;position:relative;z-index:1;justify-self:end;width:44px;height:44px;margin:-10px -10px 0 0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.nb-ck::before{content:"";width:22px;height:22px;box-sizing:border-box;border:1.5px solid var(--bronze-text);background:var(--paper);transition:background-color .15s ease,border-color .15s ease}
+.nb-ck::after{content:"";position:absolute;width:6px;height:11px;border:solid var(--ink);border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg) scale(.6);opacity:0;transition:opacity .15s ease,transform .2s var(--ease-out)}
+.nb-ck:checked::before{background:var(--bronze);border-color:var(--bronze)}
+.nb-ck:checked::after{opacity:1;transform:translateY(-1px) rotate(45deg) scale(1)}
+.nb-ck:focus-visible{outline:none}
+.nb-ck:focus-visible::before{outline:2px solid var(--ink);outline-offset:3px}
+.nb-list li:has(.nb-ck:checked) .nb-tx p{color:color-mix(in srgb,var(--ink-2) 70%,var(--paper-2))}
+@media (hover:hover) and (pointer:fine){.nb-list li:hover .nb-ck:not(:checked)::before{border-color:var(--ink)}}
+.nb-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:24px}
+.nb-count{margin:0;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.nb-count span{color:var(--ink);font-weight:500}
+.nb-print{min-height:44px;padding:0;border:0;background:none;font:inherit;color:var(--ink);cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:var(--bronze)}
+@media (hover:hover) and (pointer:fine){.nb-print:hover{text-decoration-color:var(--ink)}}
+@media (max-width:1100px){.nb-list{grid-template-columns:minmax(0,1fr)}.nb-list li:nth-child(2){border-top:0}}
+@media (max-width:520px){
+  .nb-list li{grid-template-columns:64px minmax(0,1fr) 44px;gap:0 16px;align-items:center;padding:20px 0 22px}
+  .nb-sym{width:64px;height:46px;padding:6px;margin:0}
+  .nb-tx{display:contents}
+  .nb-sym{grid-row:1}
+  .nb-tx label{grid-column:2;grid-row:1}
+  .nb-ck{grid-column:3;grid-row:1;margin:0 -10px 0 0}
+  .nb-tx p{grid-column:1/-1;margin-top:14px}
+}
+@media (prefers-reduced-motion:reduce){.nb-ck::before,.nb-ck::after,.nb-tx p{transition:none}}
+/* print: only the list, with empty boxes to tick by pen */
+@media print{
+  html.pr-list body > *:not(main),html.pr-list main > *:not(.nb-reg){display:none!important}
+  html.pr-list .nb-reg{background:#fff;padding:0}
+  html.pr-list .nb-foot{display:none}
+  html.pr-list .nb-list{grid-template-columns:minmax(0,1fr)}
+  html.pr-list .nb-list li{break-inside:avoid;padding:14px 0}
+  html.pr-list .nb-list li:nth-child(2){border-top:0}
+  html.pr-list .nb-ck,html.pr-list .nb-sym{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 
 @media (max-width:900px){
   /* phone and tablet: no tabs, the five phases one under the other */
@@ -394,7 +445,6 @@ figcaption.cap2{margin-top:10px;font-size:14px;line-height:1.45;color:var(--ink-
   .fz-panel + .fz-panel{margin-top:56px}
   .fz-panel.is-in .fz-ph,.fz-panel.is-in .fz-body{animation:none}
   .fz-panel:focus-visible{outline-offset:2px}
-  .nb-list li{grid-template-columns:minmax(0,1fr);padding:18px 0 20px}
 }
 
 /* ---------- kennisbank index ---------- */
